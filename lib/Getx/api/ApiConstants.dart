@@ -1,0 +1,13 @@
+class ApiConstants {
+  static String baseUrl = 'https://reqres.in/api/';
+  static String usersEndpoint = 'users?page=2';
+
+  static String LexbaseUrl = 'http://ridewithlex.com/api/';
+  static String img_baseurl = 'http://ridewithlex.com/public/uploads/car_image/';
+  static String Lexregister = LexbaseUrl+'register';
+  static String userDetails = LexbaseUrl+'userDetails/';
+  static String addCarDetail = LexbaseUrl+'addCarDetail';
+  static String previous_booking = LexbaseUrl+'previous_booking';
+  static String custumerlogin = LexbaseUrl+'custumerlogin';
+  static String bookFuture = LexbaseUrl+'bookFuture';
+}

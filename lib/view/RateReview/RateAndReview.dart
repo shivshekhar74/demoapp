@@ -1,0 +1,454 @@
+import 'package:demoapp/constants.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+
+class RateAndReview extends StatefulWidget {
+  @override
+  _SendFeedbackPageState createState() => _SendFeedbackPageState();
+}
+
+class _SendFeedbackPageState extends State<RateAndReview> {
+  @override
+  Widget build(BuildContext context) {
+    Size size = MediaQuery.of(context).size;
+    return Scaffold(
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        elevation: 0,
+        backgroundColor: Colors.transparent,
+        // backgroundColor: orange_box_backgound_color,
+        centerTitle: true,
+        iconTheme: const IconThemeData(
+          color: Colors.black,
+        ),
+        // the App.build method, and use it to set our appbar title.
+        title: Text(
+          "Rate & Review",
+          style: TextStyle(
+              color: Colors.black,
+              fontFamily: "FontMain",
+              fontWeight: FontWeight.bold),
+        ),
+      ),
+      body: Container(
+        height: double.infinity,
+        color: Colors.black,
+        child: Stack(
+          children: [
+            Container(
+              height: size.height * 0.35,
+              width: double.infinity,
+              decoration: const BoxDecoration(
+                color: Color(0xFFf8c102),
+                borderRadius: BorderRadius.only(
+                  bottomLeft: Radius.circular(30),
+                  bottomRight: Radius.circular(30),
+                ),
+              ),
+            ),
+            SingleChildScrollView(
+              child: Column(
+                children: [
+                  Container(
+                    margin: EdgeInsets.only(top: size.height * 0.18),
+                    child: Stack(
+                      children: [
+                        Center(
+                          child: Container(
+                            height: size.height * .75,
+                            width: size.width * 0.9,
+                            decoration: BoxDecoration(
+                              color: Color(0xFF3c3c3c),
+                              borderRadius: BorderRadius.circular(30),
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.all(15),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  SizedBox(
+                                    height: 25,
+                                  ),
+                                  Center(
+                                    child: Row(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [
+                                        Text(
+                                          "Order ",
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 20,
+                                            fontFamily: "FontMain",
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                        ),
+                                        Text(
+                                          "#32146800",
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 16,
+                                            fontFamily: "FontMain",
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  const SizedBox(
+                                    height: 15,
+                                  ),
+                                  Container(
+                                    width: size.width,
+                                    height: 55,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(5),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color:
+                                              primary_black.withOpacity(0.5),
+                                        ),
+                                        const BoxShadow(
+                                          color: secodary_black,
+                                          spreadRadius: -2.0,
+                                          blurRadius: 2.0,
+                                        ),
+                                      ],
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        const SizedBox(
+                                          width: 20,
+                                        ),
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.center,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: [
+                                              Text(
+                                                "How was the rides?",
+                                                style: TextStyle(
+                                                    color: Colors.amber,
+                                                    fontFamily: "FontMain",
+                                                    fontSize: 18,
+                                                    fontWeight:
+                                                        FontWeight.bold),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  const SizedBox(
+                                    height: 20,
+                                  ),
+                                  Container(
+                                    width: size.width,
+                                    height: 55,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(5),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color:
+                                              primary_black.withOpacity(0.5),
+                                        ),
+                                        const BoxShadow(
+                                          color: secodary_black,
+                                          spreadRadius: -2.0,
+                                          blurRadius: 2.0,
+                                        ),
+                                      ],
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        const SizedBox(
+                                          width: 20,
+                                        ),
+                                        SizedBox(
+                                          width: 30,
+                                          height: 30,
+                                          child: ClipRRect(
+                                            borderRadius:
+                                                BorderRadius.circular(80),
+                                            child: Image.network(
+                                              'https://oflutter.com/wp-content/uploads/2021/02/girl-profile.png',
+                                              fit: BoxFit.cover,
+                                            ),
+                                          ),
+                                        ),
+                                        const SizedBox(
+                                          width: 20,
+                                        ),
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: [
+                                              Text(
+                                                "Shekhar Patel",
+                                                style: TextStyle(
+                                                    color: Colors.white,
+                                                    fontFamily: "FontMain",
+                                                    fontWeight:
+                                                        FontWeight.bold,
+                                                    fontSize: 14),
+                                              ),
+                                              Text("Driver",
+                                                  style: TextStyle(
+                                                    color: Colors.white,
+                                                    fontFamily: "FontMain",
+                                                    fontSize: 11,
+                                                  )),
+                                            ],
+                                          ),
+                                        ),
+                                        SizedBox(
+                                          child: Align(
+                                            alignment: Alignment.topRight,
+                                            child: Center(
+                                              child: Row(
+                                                children: [
+                                                  Icon(
+                                                    Icons.call,
+                                                    color: Colors.white,
+                                                    size: 20,
+                                                  ),
+                                                  SizedBox(
+                                                    height: 20,
+                                                  ),
+                                                  Padding(
+                                                    padding:
+                                                        const EdgeInsets.all(
+                                                            10),
+                                                    child: Icon(
+                                                      Icons.message,
+                                                      color: Colors.white,
+                                                      size: 20,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  SizedBox(
+                                    height: 20,
+                                  ),
+                                  Container(
+                                    width: size.width,
+                                    height: 230,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(5),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color:
+                                              primary_black.withOpacity(0.5),
+                                        ),
+                                        const BoxShadow(
+                                          color: secodary_black,
+                                          spreadRadius: -2.0,
+                                          blurRadius: 2.0,
+                                        ),
+                                      ],
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        const SizedBox(
+                                          width: 20,
+                                        ),
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.start,
+                                            children: [
+                                              SizedBox(
+                                                height: 15,
+                                              ),
+                                              Center(
+                                                child: Text(
+                                                  "Rate the driver",
+                                                  style: TextStyle(
+                                                      color: Colors.white,
+                                                      fontFamily: "FontMain",
+                                                      fontSize: 16,
+                                                      fontWeight:
+                                                          FontWeight.bold),
+                                                ),
+                                              ),
+                                              SizedBox(
+                                                height: 5,
+                                              ),
+                                              Center(
+                                                child: RatingBar.builder(
+                                                  initialRating: 3,
+                                                  minRating: 1,
+                                                  direction: Axis.horizontal,
+                                                  allowHalfRating: true,
+                                                  itemCount: 5,
+                                                  itemBuilder: (context, _) =>
+                                                      Icon(
+                                                    Icons.star,
+                                                    color: Colors.amber,
+                                                  ),
+                                                  onRatingUpdate: (rating) {
+                                                    print(rating);
+                                                  },
+                                                ),
+                                              ),
+                                              SizedBox(
+                                                height: 10,
+                                              ),
+                                              Container(
+                                                margin: EdgeInsets.only(right: 20),
+                                                width: size.width,
+                                                height: 100,
+                                                decoration: BoxDecoration(
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          5),
+                                                  boxShadow: [
+                                                    BoxShadow(
+                                                      color: primary_black
+                                                          .withOpacity(0.5),
+                                                    ),
+                                                    const BoxShadow(
+                                                      color: secodary_black,
+                                                      spreadRadius: -2.0,
+                                                      blurRadius: 6.0,
+                                                    ),
+                                                  ],
+                                                ),
+                                                child: Row(
+                                                  children: [
+                                                    const SizedBox(
+                                                      width: 20,
+                                                    ),
+                                                    Expanded(
+                                                      child: Column(
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .start,
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .start,
+                                                        children: [
+                                                          SizedBox(
+                                                            height: 10,
+                                                          ),
+                                                          Text(
+                                                            "Comment",
+                                                            style: TextStyle(
+                                                                color: Colors
+                                                                    .white,
+                                                                fontFamily:
+                                                                    "FontMain",
+                                                                fontSize:
+                                                                    13,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .bold),
+                                                          ),
+                                                          SizedBox(
+                                                            height: 50.0,
+                                                            child: TextField(
+                                                              style: TextStyle(
+                                                                  fontSize: 16, color: Colors.white),
+                                                              decoration: InputDecoration(
+                                                                hintText: "Enter your comment",
+                                                                hintStyle: TextStyle(
+                                                                    fontSize: 12.0,
+                                                                    fontFamily: "FontMain",
+                                                                    color: Colors.white),
+
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                        Container(
+                          margin: EdgeInsets.only(top: size.height * .70),
+                          child: Align(
+                            alignment: Alignment.bottomCenter,
+                            child: MaterialButton(
+                              color: yellow_box_color,
+                              height: 45,
+                              minWidth: size.width * 0.5,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                              onPressed: () {},
+                              child: const Text(
+                                "CONFIRM",
+                                textAlign: TextAlign.left,
+                                style: TextStyle(
+                                    color: Colors.black,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                    fontFamily: "FontMain"
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        Container(
+                          margin: EdgeInsets.only(top: size.height * .77),
+                          child: Align(
+                            alignment: Alignment.bottomCenter,
+                            child:  GestureDetector(
+                              onTap: () {
+                                Get.toNamed("/navmain",
+                                    arguments: ['parameter1', 'parameter2']);
+                              },
+                              child: Text(
+                                "Skip",
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w700,
+                                  fontFamily: "FontMain",
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

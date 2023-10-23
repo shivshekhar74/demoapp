@@ -1,0 +1,363 @@
+import 'dart:math';
+
+import 'package:demoapp/constants.dart';
+import 'package:demoapp/view/Booking/ConfirmTripStart/ConfirmTripStartController.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_polyline_points/flutter_polyline_points.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+
+class CompleteTrip extends StatefulWidget {
+  @override
+  _EndRides createState() => _EndRides();
+}
+
+class _EndRides extends State<CompleteTrip> {
+  GoogleMapController? mapController; //contrller for Google map
+  PolylinePoints polylinePoints = PolylinePoints();
+
+  String googleAPiKey = "AIzaSyAPEGKCy6iKs1aV9YBh7z53UX5p0kQkrvA";
+
+  Set<Marker> markers = Set(); //markers for google map
+  Map<PolylineId, Polyline> polylines = {}; //polylines to show direction
+
+  LatLng startLocation = LatLng(pickulattidude, pickulongitude);
+  LatLng endLocation = LatLng(droplattidude, droplongitude);
+
+  double distance = 0.0;
+
+  void initState() {
+    super.initState();
+    markers.add(Marker(
+      //add start location marker
+      markerId: MarkerId(startLocation.toString()),
+      position: startLocation, //position of marker
+      infoWindow: InfoWindow(
+        //popup info
+        title: 'Starting Point ',
+        snippet: 'Start Marker',
+      ),
+      icon: BitmapDescriptor.defaultMarker, //Icon for Marker
+    ));
+
+    markers.add(Marker(
+      //add distination location marker
+      markerId: MarkerId(endLocation.toString()),
+      position: endLocation, //position of marker
+      infoWindow: InfoWindow(
+        //popup info
+        title: 'Destination Point ',
+        snippet: 'Destination Marker',
+      ),
+      icon: BitmapDescriptor.defaultMarker, //Icon for Marker
+    ));
+
+    getDirections(); //fetch direction polylines from Google API
+
+    super.initState();
+  }
+
+  getDirections() async {
+    List<LatLng> polylineCoordinates = [];
+
+    PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
+      googleAPiKey,
+      PointLatLng(startLocation.latitude, startLocation.longitude),
+      PointLatLng(endLocation.latitude, endLocation.longitude),
+      // travelMode: TravelMode.driving,
+    );
+
+    if (result.points.isNotEmpty) {
+      result.points.forEach((PointLatLng point) {
+        polylineCoordinates.add(LatLng(point.latitude, point.longitude));
+      });
+    } else {
+      print(result.errorMessage);
+    }
+
+    //polulineCoordinates is the List of longitute and latidtude.
+    double totalDistance = 0;
+    for (var i = 0; i < polylineCoordinates.length - 1; i++) {
+      totalDistance += calculateDistance(
+          polylineCoordinates[i].latitude,
+          polylineCoordinates[i].longitude,
+          polylineCoordinates[i + 1].latitude,
+          polylineCoordinates[i + 1].longitude);
+    }
+    print(totalDistance);
+
+    setState(() {
+      distance = totalDistance;
+    });
+
+    //add to the list of poly line coordinates
+    addPolyLine(polylineCoordinates);
+  }
+
+  addPolyLine(List<LatLng> polylineCoordinates) {
+    PolylineId id = PolylineId("poly");
+    Polyline polyline = Polyline(
+      polylineId: id,
+      color: Colors.deepPurpleAccent,
+      points: polylineCoordinates,
+      width: 8,
+    );
+    polylines[id] = polyline;
+    setState(() {});
+  }
+
+  double calculateDistance(lat1, lon1, lat2, lon2) {
+    var p = 0.017453292519943295;
+    var a = 0.5 -
+        cos((lat2 - lat1) * p) / 2 +
+        cos(lat1 * p) * cos(lat2 * p) * (1 - cos((lon2 - lon1) * p)) / 2;
+    return 12742 * asin(sqrt(a));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    Size size = MediaQuery.of(context).size;
+    final ConfirmTripStartController ConfirmTripStartControllerobj =
+    Get.put(ConfirmTripStartController());
+
+    return Scaffold(
+        extendBodyBehindAppBar: true,
+        appBar: AppBar(
+          elevation: 0,
+          backgroundColor: Colors.transparent,
+          // backgroundColor: orange_box_backgound_color,
+          centerTitle: true,
+          iconTheme: const IconThemeData(
+            color: Colors.black,
+          ),
+          // the App.build method, and use it to set our appbar title.
+          title: const Text(
+            "Complete Ride ",
+            style: TextStyle(
+                color: Colors.white,
+                fontFamily: "FontMain",
+                fontWeight: FontWeight.bold),
+          ),
+        ),
+        body: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Expanded(
+              flex: 3,
+              child: GoogleMap(
+                //Map widget from google_maps_flutter package
+                zoomGesturesEnabled: true,
+                //enable Zoom in, out on map
+                initialCameraPosition: CameraPosition(
+                  //innital position in map
+                  target: startLocation, //initial position
+                  zoom: 14.0, //initial zoom level
+                ),
+                markers: markers,
+                //markers to show on map
+                polylines: Set<Polyline>.of(polylines.values),
+                //polylines
+                mapType: MapType.normal,
+                //map type
+                onMapCreated: (controller) {
+                  //method called when map is created
+                  setState(() {
+                    mapController = controller;
+                  });
+                },
+              ),
+            ),
+            Expanded(
+              flex: 2,
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(25),
+                      topRight: Radius.circular(25)),
+                  color: Colors.black,
+                ),
+                child: Column(children: [
+                  Container(
+                    margin: const EdgeInsets.all(30),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Row(
+                          children: [
+                            Row(
+                              children: [
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(80),
+                                  child: Image.network(
+                                    'https://oflutter.com/wp-content/uploads/2021/02/girl-profile.png',
+                                    height: 60,
+                                  ),
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                    CrossAxisAlignment.start,
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        ConfirmTripStartControllerobj
+                                            .customer_name,
+                                        style: TextStyle(
+                                          fontSize: 20,
+                                          fontFamily: "FontMain",
+                                          color: Color(0xfff6bf02),
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      Row(
+                                        children: [
+                                          Icon(Icons.star,
+                                              size: 15, color: Colors.amber),
+                                          Text(
+                                            "4.8",
+                                            style: TextStyle(
+                                              fontSize: 11,
+                                              fontFamily: "FontMain",
+                                              color: Color(0xffffffff),
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                        Column(
+                          children: [
+                            Icon(Icons.report,
+                                size: 30, color: Colors.amber),
+                            Text(
+                              "Reports",
+                              style: TextStyle(
+                                fontSize: 13,
+                                color: Colors.amber,
+                                fontFamily: "FontMain",
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  Row(
+                    children: [
+                      Expanded(
+                        flex: 1,
+                        child: Column(
+                          children: [
+                            Text(
+                              "Distance Traveled",
+                              textAlign: TextAlign.left,
+                              style: TextStyle(
+                                color: Colors.white54,
+                                fontSize: 12,
+                                fontFamily: "FontMain",
+                              ),
+                            ),
+                            SizedBox(height: 10),
+                            Text(
+                              ConfirmTripStartControllerobj.distance+" km",
+                              textAlign: TextAlign.left,
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 16,
+                                fontFamily: "FontMain",
+                                fontWeight: FontWeight.bold,
+                              ),
+                            )
+                          ],
+                        ),
+                      ),
+                      Container(
+                        height: 30,
+                        width: 1,
+                        color: Colors.white,
+                      ),
+                      Expanded(
+                        flex: 1,
+                        child: Column(
+                          children: [
+                            Text(
+                              "Time Taken",
+                              textAlign: TextAlign.left,
+                              style: TextStyle(
+                                color: Colors.white54,
+                                fontSize: 12,
+                                fontFamily: "FontMain",
+                              ),
+                            ),
+                            SizedBox(height: 10),
+                            Text(
+                              "15 Mins",
+                              textAlign: TextAlign.left,
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 16,
+                                fontFamily: "FontMain",
+                                fontWeight: FontWeight.bold,
+                              ),
+                            )
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  SizedBox(
+                    height: 15,
+                  ),
+                  Text(
+                    "Arrival at the destination",
+                    textAlign: TextAlign.left,
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontFamily: "FontMain",
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  SizedBox(
+                    height: 15,
+                  ),
+                  MaterialButton(
+                    color: Color(0xFFf8c102),
+                    height: 45,
+                    minWidth: size.width * 0.6,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(25),
+                    ),
+                    onPressed: () {
+
+                      Get.toNamed("/RateAndReview", arguments: ['parameter1', 'parameter2']);
+
+                    },
+                    child: const Text(
+                      "COMPLETE TRIP",
+                      textAlign: TextAlign.left,
+                      style: TextStyle(
+                        color: Colors.black87,
+                        fontSize: 14,
+                        fontFamily: "FontMain",
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ]),
+              ),
+            )
+          ],
+        ));
+  }
+}
