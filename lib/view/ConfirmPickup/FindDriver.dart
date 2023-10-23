@@ -34,7 +34,6 @@ class _EventsPageState extends State<FindDriver> {
       else if(response == "driverBidBookingRequest_resp"){
         var data = jsonResponse['data'];
         var bid_amount = data['bid_amount'].toString();
-
         Get.dialog(
           Column(
             mainAxisAlignment: MainAxisAlignment.center,

@@ -15,50 +15,14 @@ class ConfirmTripStartController extends GetxController {
   var jsonResponse;
   ///****Validation****//
   RxString password = "".obs;
-  void ConfirmPickup() async {
-    try {
-      /* jsonString = {
-        "request": "requestBookingAccepted",
-        "data": {"prev_booking_id": prev_booking_id, "d_id" :d_id }
-      };
-      String convertedJsonStr = json.encode(jsonString);
-      final wsUrl = Uri.parse('wss://ridewithlex.com:7070');
-      channel = WebSocketChannel.connect(wsUrl);
-      channel.sink.add(convertedJsonStr);
-      channel.stream.listen((message) {
-        // channel.sink.close(status.goingAway);
-        jsonResponse = json.decode(message);
-        var response = jsonResponse['response'];
-        var data = jsonResponse['data'];
-        if (response == "requestBookingAccepted_resp") {
-          Get.toNamed("/ConfirmPickup", arguments: {
-            'data': jsonResponse['data'],
-          });
-
-
-        }
-      });
-*/
-
-    } catch (e) {
-      GetSnackBar(
-        title: "Error",
-        message: 'Error while getting data is $e',
-        duration: const Duration(seconds: 3),
-      );
-    } finally {
-      isLoading(false);
-    }
-
-  }
 
   @override
   void onInit() {
     super.onInit();
     var data = Get.arguments['data'] ?? "";
     if(data!="") {
-      customer_name = data['customer_details']["full_name"].toString();
-      phone = data['customer_details']["phone"].toString();
+      customer_name = data['driver_details']["full_name"].toString();
+      phone = data['driver_details']["phone"].toString();
       distance = data["distance"].toString();
     }
   }
