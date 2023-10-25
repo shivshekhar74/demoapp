@@ -4,6 +4,7 @@ import 'package:demoapp/Controller/BookingController.dart';
 import 'package:demoapp/Controller/HomeController.dart';
 import 'package:demoapp/Getx/api/ApiConstants.dart';
 import 'package:demoapp/SharedPref.dart';
+import 'package:demoapp/constants.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:web_socket_channel/web_socket_channel.dart';
@@ -23,12 +24,17 @@ class ConfirmPickupController extends GetxController {
 
   onclick(String DIST) async {
     int userid = await SharedPref.getcustmerid();
+    var lat = lattidude;
+    var long = longitude;
+
     jsonString = {
       "request": "requestBooking",
       "data": {
         "user_id": userid,
         "from": PostPickupLocation,
         "to": PostDestiLocation,
+        "customer_longitude": long,
+        "customer_latitude": lat,
         "km": DIST,
         "bid": price
       }
@@ -125,4 +131,6 @@ class ConfirmPickupController extends GetxController {
       isLoading(false);
     }
   }
+
+
 }

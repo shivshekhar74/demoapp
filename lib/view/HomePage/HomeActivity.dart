@@ -229,7 +229,7 @@ class Home1 extends StatelessWidget {
                                                                 Component(
                                                                     Component
                                                                         .country,
-                                                                    'CH')
+                                                                    'IN')
                                                               ],
                                                               //google_map_webservice package
                                                               onError: (err) {
@@ -347,7 +347,7 @@ class Home1 extends StatelessWidget {
                                                                 Component(
                                                                     Component
                                                                         .country,
-                                                                    'CH')
+                                                                    'IN')
                                                               ],
                                                               //google_map_webservice package
                                                               onError: (err) {
@@ -429,10 +429,7 @@ class Home1 extends StatelessWidget {
                                                           title: Obx(
                                                             () {
                                                               return Text(
-                                                                Get.find<
-                                                                        HomeController>()
-                                                                    .Desti_location
-                                                                    .toString(),
+                                                                Get.find<HomeController>().Desti_location.toString(),
                                                                 style: TextStyle(
                                                                     color: Colors
                                                                         .white,
