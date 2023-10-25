@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:demoapp/Getx/api/ApiConstants.dart';
@@ -9,7 +10,7 @@ import 'package:flutter_polyline_points/flutter_polyline_points.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-
+import 'package:http/http.dart' as http;
 
 class ConfirmPickup extends StatefulWidget {
   @override
@@ -29,7 +30,67 @@ class _SendFeedbackPageState extends State<ConfirmPickup> {
   LatLng endLocation = LatLng(droplattidude, droplongitude);
 
   double distance = 0.0;
+  String driveTime = "";
+  Future<int> getDriveTime(double startLat, double startLng, double endLat, double endLng) async {
+    final apiKey = "AIzaSyAPEGKCy6iKs1aV9YBh7z53UX5p0kQkrvA"; // Replace with your API key
+    final url = "https://maps.googleapis.com/maps/api/directions/json?origin=$startLat,$startLng&destination=$endLat,$endLng&key=$apiKey";
 
+    final response = await http.get(Uri.parse(url));
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body);
+      final routes = data['routes'] as List;
+      if (routes.isNotEmpty) {
+        final legs = routes[0]['legs'] as List;
+        if (legs.isNotEmpty) {
+          final duration = legs[0]['duration']['value'] as int;
+          return duration;
+        }
+      }
+    }
+
+    throw Exception('Failed to fetch drive time');
+  }
+
+  addPolyLine(List<LatLng> polylineCoordinates) {
+    PolylineId id = PolylineId("poly");
+    Polyline polyline = Polyline(
+      polylineId: id,
+      color: Colors.deepPurpleAccent,
+      points: polylineCoordinates,
+      width: 8,
+    );
+    polylines[id] = polyline;
+    setState(() {});
+  }
+  double calculateDistance(lat1, lon1, lat2, lon2) {
+    var p = 0.017453292519943295;
+    var a = 0.5 - cos((lat2 - lat1) * p) / 2 +
+        cos(lat1 * p) * cos(lat2 * p) *
+            (1 - cos((lon2 - lon1) * p)) / 2;
+    return 12742 * asin(sqrt(a));
+  }
+
+  void calculateDriveTime() async {
+    try {
+      final duration = await getDriveTime(startLocation.latitude,startLocation.longitude,endLocation.latitude, endLocation.longitude);
+      setState(() {
+        final now = Duration(seconds: duration);
+        driveTime =  _printDuration(now);
+        TotaldriveTime = driveTime;
+      });
+    } catch (e) {
+      print("Error: $e");
+    }
+  }
+  String _printDuration(Duration duration) {
+    String negativeSign = duration.isNegative ? '-' : '';
+    String twoDigits(int n) => n.toString().padLeft(2, "0");
+    String twoDigitMinutes = twoDigits(duration.inMinutes.remainder(60).abs());
+    String twoDigitSeconds = twoDigits(duration.inSeconds.remainder(60).abs());
+    return "$negativeSign${twoDigits(duration.inHours)}:$twoDigitMinutes:$twoDigitSeconds";
+  }
+
+  @override
   void initState() {
     super.initState();
     markers.add(Marker( //add start location marker
@@ -41,7 +102,6 @@ class _SendFeedbackPageState extends State<ConfirmPickup> {
       ),
       icon: BitmapDescriptor.defaultMarker, //Icon for Marker
     ));
-
     markers.add(Marker( //add distination location marker
       markerId: MarkerId(endLocation.toString()),
       position: endLocation, //position of marker
@@ -51,12 +111,10 @@ class _SendFeedbackPageState extends State<ConfirmPickup> {
       ),
       icon: BitmapDescriptor.defaultMarker, //Icon for Marker
     ));
-
     getDirections(); //fetch direction polylines from Google API
-
+    calculateDriveTime();
     super.initState();
   }
-
   getDirections() async {
     List<LatLng> polylineCoordinates = [];
 
@@ -77,48 +135,25 @@ class _SendFeedbackPageState extends State<ConfirmPickup> {
 
     //polulineCoordinates is the List of longitute and latidtude.
     double totalDistance = 0;
-    for(var i = 0; i < polylineCoordinates.length-1; i++){
+    for (var i = 0; i < polylineCoordinates.length - 1; i++) {
       totalDistance += calculateDistance(
           polylineCoordinates[i].latitude,
           polylineCoordinates[i].longitude,
-          polylineCoordinates[i+1].latitude,
-          polylineCoordinates[i+1].longitude);
+          polylineCoordinates[i + 1].latitude,
+          polylineCoordinates[i + 1].longitude);
     }
     print(totalDistance);
 
     setState(() {
       distance = totalDistance;
     });
-
-    //add to the list of poly line coordinates
     addPolyLine(polylineCoordinates);
-  }
-
-  addPolyLine(List<LatLng> polylineCoordinates) {
-    PolylineId id = PolylineId("poly");
-    Polyline polyline = Polyline(
-      polylineId: id,
-      color: Colors.deepPurpleAccent,
-      points: polylineCoordinates,
-      width: 8,
-    );
-    polylines[id] = polyline;
-    setState(() {});
-  }
-
-  double calculateDistance(lat1, lon1, lat2, lon2) {
-    var p = 0.017453292519943295;
-    var a = 0.5 - cos((lat2 - lat1) * p) / 2 +
-        cos(lat1 * p) * cos(lat2 * p) *
-            (1 - cos((lon2 - lon1) * p)) / 2;
-    return 12742 * asin(sqrt(a));
   }
 
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
     final ConfirmPickupController ConfirmPickupControllerobj = Get.put(ConfirmPickupController());
-
 
     return Scaffold(
       extendBodyBehindAppBar: true,
@@ -227,7 +262,7 @@ class _SendFeedbackPageState extends State<ConfirmPickup> {
                               Row(
                                 children: [
                                   Expanded(
-                                    child: Text("12:20 pm Dropof time",
+                                    child: Text("Time: "+driveTime.toString(),
                                       textAlign: TextAlign.left,
                                       style: TextStyle(
                                           color: Colors.white,
@@ -364,4 +399,5 @@ class _SendFeedbackPageState extends State<ConfirmPickup> {
       ),
     );
   }
+
 }

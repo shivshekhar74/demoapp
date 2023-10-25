@@ -120,7 +120,7 @@ class _EndRides extends State<CompleteTrip> {
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
     final ConfirmTripStartController ConfirmTripStartControllerobj =
-    Get.put(ConfirmTripStartController());
+        Get.put(ConfirmTripStartController());
 
     return Scaffold(
         extendBodyBehindAppBar: true,
@@ -199,7 +199,7 @@ class _EndRides extends State<CompleteTrip> {
                                   padding: const EdgeInsets.all(8.0),
                                   child: Column(
                                     crossAxisAlignment:
-                                    CrossAxisAlignment.start,
+                                        CrossAxisAlignment.start,
                                     mainAxisAlignment: MainAxisAlignment.start,
                                     children: [
                                       Text(
@@ -236,8 +236,7 @@ class _EndRides extends State<CompleteTrip> {
                         ),
                         Column(
                           children: [
-                            Icon(Icons.report,
-                                size: 30, color: Colors.amber),
+                            Icon(Icons.report, size: 30, color: Colors.amber),
                             Text(
                               "Reports",
                               style: TextStyle(
@@ -257,7 +256,7 @@ class _EndRides extends State<CompleteTrip> {
                         flex: 1,
                         child: Column(
                           children: [
-                            Text(
+                            const Text(
                               "Distance Traveled",
                               textAlign: TextAlign.left,
                               style: TextStyle(
@@ -268,7 +267,7 @@ class _EndRides extends State<CompleteTrip> {
                             ),
                             SizedBox(height: 10),
                             Text(
-                              ConfirmTripStartControllerobj.distance+" km",
+                              ConfirmTripStartControllerobj.distance + " km",
                               textAlign: TextAlign.left,
                               style: TextStyle(
                                 color: Colors.white,
@@ -300,7 +299,7 @@ class _EndRides extends State<CompleteTrip> {
                             ),
                             SizedBox(height: 10),
                             Text(
-                              "15 Mins",
+                              TotaldriveTime,
                               textAlign: TextAlign.left,
                               style: TextStyle(
                                 color: Colors.white,
@@ -314,11 +313,10 @@ class _EndRides extends State<CompleteTrip> {
                       ),
                     ],
                   ),
-
-                  SizedBox(
+                  const SizedBox(
                     height: 15,
                   ),
-                  Text(
+                  const Text(
                     "Arrival at the destination",
                     textAlign: TextAlign.left,
                     style: TextStyle(
@@ -328,7 +326,7 @@ class _EndRides extends State<CompleteTrip> {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: 15,
                   ),
                   MaterialButton(
@@ -339,9 +337,8 @@ class _EndRides extends State<CompleteTrip> {
                       borderRadius: BorderRadius.circular(25),
                     ),
                     onPressed: () {
-
-                      Get.toNamed("/RateAndReview", arguments: ['parameter1', 'parameter2']);
-
+                      Get.toNamed("/RateAndReview",
+                          arguments: ['parameter1', 'parameter2']);
                     },
                     child: const Text(
                       "COMPLETE TRIP",
