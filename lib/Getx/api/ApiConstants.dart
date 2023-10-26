@@ -1,6 +1,7 @@
 class ApiConstants {
   static String baseUrl = 'https://reqres.in/api/';
   static String usersEndpoint = 'users?page=2';
+  static String googleApi = 'AIzaSyAvu0uQmz4wQwGKs1ilGQR1lJSKGcijO6w';
 
   static String LexbaseUrl = 'http://ridewithlex.com/api/';
   static String img_baseurl = 'http://ridewithlex.com/public/uploads/car_image/';

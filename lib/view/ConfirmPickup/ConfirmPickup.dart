@@ -21,7 +21,7 @@ class _SendFeedbackPageState extends State<ConfirmPickup> {
   GoogleMapController? mapController; //contrller for Google map
   PolylinePoints polylinePoints = PolylinePoints();
 
-  String googleAPiKey = "AIzaSyAPEGKCy6iKs1aV9YBh7z53UX5p0kQkrvA";
+  String googleAPiKey = ApiConstants.googleApi;
 
   Set<Marker> markers = Set(); //markers for google map
   Map<PolylineId, Polyline> polylines = {}; //polylines to show direction
@@ -32,7 +32,7 @@ class _SendFeedbackPageState extends State<ConfirmPickup> {
   double distance = 0.0;
   String driveTime = "";
   Future<int> getDriveTime(double startLat, double startLng, double endLat, double endLng) async {
-    final apiKey = "AIzaSyAPEGKCy6iKs1aV9YBh7z53UX5p0kQkrvA"; // Replace with your API key
+    final apiKey = ApiConstants.googleApi; // Replace with your API key
     final url = "https://maps.googleapis.com/maps/api/directions/json?origin=$startLat,$startLng&destination=$endLat,$endLng&key=$apiKey";
 
     final response = await http.get(Uri.parse(url));

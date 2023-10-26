@@ -92,7 +92,7 @@ class HomeController extends GetxController implements GetxService {
       String _sesionValue = "12345";
       _sesionValue = uuid.v4();
       print("unikid=" + _sesionValue);
-      String kPLACES_API_KEY = "AIzaSyAPEGKCy6iKs1aV9YBh7z53UX5p0kQkrvA";
+      String kPLACES_API_KEY = ApiConstants.googleApi;
       String baseURL = 'https://maps.googleapis.com/maps/api/place/autocomplete/json';
       String input = "va";
       String request = '$baseURL?input=$input&key=$kPLACES_API_KEY&sessiontoken=$_sesionValue';

@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:demoapp/Getx/api/ApiConstants.dart';
 import 'package:demoapp/constants.dart';
 import 'package:demoapp/view/Booking/ConfirmTripStart/ConfirmTripStartController.dart';
 import 'package:flutter/cupertino.dart';
@@ -18,7 +19,7 @@ class _EndRides extends State<CompleteTrip> {
   GoogleMapController? mapController; //contrller for Google map
   PolylinePoints polylinePoints = PolylinePoints();
 
-  String googleAPiKey = "AIzaSyAPEGKCy6iKs1aV9YBh7z53UX5p0kQkrvA";
+  String googleAPiKey = ApiConstants.googleApi;
 
   Set<Marker> markers = Set(); //markers for google map
   Map<PolylineId, Polyline> polylines = {}; //polylines to show direction

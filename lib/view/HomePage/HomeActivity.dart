@@ -76,8 +76,7 @@ class Home1 extends StatelessWidget {
     Size size = MediaQuery.of(context).size;
     final HomeController HomeController_obj = Get.put(HomeController());
     GoogleMapController? mapController;
-    String googleApikey =
-        "AIzaSyAPEGKCy6iKs1aV9YBh7z53UX5p0kQkrvA"; //contrller for Google map
+    String googleApikey = ApiConstants.googleApi; //contrller for Google map
     ////********Map Related
     Completer<GoogleMapController> _controller = Completer();
     // on below line we have specified camera position
@@ -229,7 +228,7 @@ class Home1 extends StatelessWidget {
                                                                 Component(
                                                                     Component
                                                                         .country,
-                                                                    'IN')
+                                                                    'CH')
                                                               ],
                                                               //google_map_webservice package
                                                               onError: (err) {
@@ -347,7 +346,7 @@ class Home1 extends StatelessWidget {
                                                                 Component(
                                                                     Component
                                                                         .country,
-                                                                    'IN')
+                                                                    'CH')
                                                               ],
                                                               //google_map_webservice package
                                                               onError: (err) {

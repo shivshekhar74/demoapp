@@ -60,6 +60,4 @@ var pickulongitude = 0.00;
 
 var droplattidude = 0.00;
 var droplongitude = 0.00;
-
-String googleAPiKey = "AIzaSyAPEGKCy6iKs1aV9YBh7z53UX5p0kQkrvA";
 String TotaldriveTime = "";

@@ -17,7 +17,7 @@ class LiveTrackingController extends GetxController{
 
   GoogleMapController? mapController; //controller for Google map
   PolylinePoints polylinePoints = PolylinePoints();
-  String googleAPiKey = "AIzaSyAPEGKCy6iKs1aV9YBh7z53UX5p0kQkrvA";
+  String googleAPiKey = ApiConstants.googleApi;
   Set<Marker> markers = Set(); //markers for google map
   Map<PolylineId, Polyline> polylines = {}; //polylines to show direction
   late LatLng startLocation;
