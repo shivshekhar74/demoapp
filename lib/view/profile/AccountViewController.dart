@@ -18,10 +18,8 @@ class AccountViewController extends GetxController {
 
   @override
   void onInit() {
-
     SharedPref.getcustmerid().then((value) {
       fetchuserData(value.toString());
-
     });
 
     super.onInit();
@@ -60,6 +58,7 @@ class AccountViewController extends GetxController {
       isLoading(false);
     }
     update();
+
   }
 }
 

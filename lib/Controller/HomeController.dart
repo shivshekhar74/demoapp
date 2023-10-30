@@ -67,10 +67,10 @@ class HomeController extends GetxController implements GetxService {
         carData = CarModel.fromJson(resultdata);
       } else {
         Get.showSnackbar(
-          GetSnackBar(
+          const GetSnackBar(
             title: "Error",
             message: 'error fetching data',
-            duration: const Duration(seconds: 3),
+            duration: Duration(seconds: 3),
           ),
         );
       }

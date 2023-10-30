@@ -4,23 +4,17 @@ import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:demoapp/Controller/HomeController.dart';
 import 'package:demoapp/Getx/api/ApiConstants.dart';
 import 'package:demoapp/constants.dart';
-import 'package:demoapp/model/PickupLocation.dart';
-
 import 'package:demoapp/view/RidesPage/RidesPage.dart';
 import 'package:demoapp/view/profile/Account_view.dart';
-import 'package:demoapp/view/profile/profile.dart';
 import 'package:flutter/material.dart';
-import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:uuid/uuid.dart';
 import 'package:flutter_google_places_hoc081098/flutter_google_places_hoc081098.dart';
 import 'package:google_api_headers/google_api_headers.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_maps_webservice/places.dart';
 
 class HomeActivity extends StatelessWidget {
-  HomeActivity({Key? key}) : super(key: key);
+  const HomeActivity({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -68,9 +62,18 @@ class HomeActivity extends StatelessWidget {
   }
 }
 
-class Home1 extends StatelessWidget {
-  const Home1({super.key});
+class Home1 extends StatefulWidget {
+  const Home1({Key? key}) : super(key: key);
+  @override
+  _Home1 createState() => _Home1();
+}
 
+class _Home1 extends State<Home1> {
+  @override
+  void initState() {
+    super.initState();
+
+  }
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
@@ -466,31 +469,21 @@ class Home1 extends StatelessWidget {
                                   mainAxisSpacing: 10,
                                   crossAxisSpacing: 10,
                                 ),
-                                itemCount:
-                                    HomeController_obj.carData.data.length,
+                                itemCount: HomeController_obj.carData.data.length,
                                 itemBuilder: (BuildContext context, int index) {
+                                  HomeController_obj.categoryId.value = HomeController_obj.carData.data[index].id.toString();
+                                  HomeController_obj.userid.value = HomeController_obj.carData.data[index].uid.toString();
+                                  HomeController_obj.carcategoryname.value = HomeController_obj.carData.data[index].carName.toString();
+
+                                  HomeController_obj.carcategorphoto.value = HomeController_obj.carData.data[index].carImage.toString();
                                   return InkWell(onTap: () {
-                                    Get.find<HomeController>()
-                                        .tappedIndex
-                                        .value = index;
-                                    HomeController_obj.categoryId.value =
-                                        HomeController_obj
-                                            .carData.data[index].id
-                                            .toString();
-                                    HomeController_obj.userid.value =
-                                        HomeController_obj
-                                            .carData.data[index].uid
-                                            .toString();
+                                    Get.find<HomeController>().tappedIndex.value = index;
+                                    HomeController_obj.categoryId.value = HomeController_obj.carData.data[index].id.toString();
+                                    HomeController_obj.userid.value = HomeController_obj.carData.data[index].uid.toString();
 
-                                    HomeController_obj.carcategoryname.value =
-                                        HomeController_obj
-                                            .carData.data[index].carName
-                                            .toString();
+                                    HomeController_obj.carcategoryname.value = HomeController_obj.carData.data[index].carName.toString();
 
-                                    HomeController_obj.carcategorphoto.value =
-                                        HomeController_obj
-                                            .carData.data[index].carImage
-                                            .toString();
+                                    HomeController_obj.carcategorphoto.value = HomeController_obj.carData.data[index].carImage.toString();
 
                                   }, child: Obx(
                                     () {

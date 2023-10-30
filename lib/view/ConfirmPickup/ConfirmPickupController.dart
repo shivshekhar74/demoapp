@@ -45,29 +45,24 @@ class ConfirmPickupController extends GetxController {
       final wsUrl = Uri.parse('wss://ridewithlex.com:7070');
       var channel = WebSocketChannel.connect(wsUrl);
       channel.sink.add(convertedJsonStr);
-      print("dataPostforbook " + convertedJsonStr);
       channel.stream.listen((message) {
-        // channel.sink.close(status.goingAway);
-        print("reponcedataPostforbook " + message);
       });
 
       Get.toNamed("/FindDriver", arguments: ['parameter1', 'parameter2']);
     } on Exception catch (_) {
       // make it explicit that this function can throw exceptions
-      print("eorror " + _.toString());
       rethrow;
     }
   }
 
   @override
   void onInit() {
-    PostPickupLocation =
-        Get.find<HomeController>().PostPickupLocation.toString();
-    PostDestiLocation = Get.find<HomeController>().PostDestiLocation.toString();
-    categoryId = Get.find<HomeController>().categoryId.toString();
-    carcategoryname = Get.find<HomeController>().carcategoryname.toString();
-    carcategorphoto = Get.find<HomeController>().carcategorphoto.toString();
-    price = argumentData[0].toStringAsFixed(2).toString();
+    PostPickupLocation = Get.find<HomeController>().PostPickupLocation.toString();
+    PostDestiLocation  = Get.find<HomeController>().PostDestiLocation.toString();
+    categoryId         = Get.find<HomeController>().categoryId.toString();
+    carcategoryname    = Get.find<HomeController>().carcategoryname.toString();
+    carcategorphoto    = Get.find<HomeController>().carcategorphoto.toString();
+    price              = argumentData[0].toStringAsFixed(2).toString();
     super.onInit();
   }
 

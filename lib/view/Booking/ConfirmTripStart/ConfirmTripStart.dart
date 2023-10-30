@@ -18,6 +18,11 @@ class ConfirmTripStart extends StatefulWidget {
 }
 
 class _EndRides extends State<ConfirmTripStart> {
+  Future<bool> _onPop() async {
+    return false;
+  }
+
+
   GoogleMapController? mapController; //contrller for Google map
   PolylinePoints polylinePoints = PolylinePoints();
 
@@ -125,271 +130,273 @@ class _EndRides extends State<ConfirmTripStart> {
 
     final ConfirmTripStartController ConfirmTripStartControllerobj =
         Get.put(ConfirmTripStartController());
-
-    return Scaffold(
-        extendBodyBehindAppBar: true,
-        appBar: AppBar(
-          elevation: 0,
-          backgroundColor: Colors.transparent,
-          // backgroundColor: orange_box_backgound_color,
-          centerTitle: true,
-          iconTheme: const IconThemeData(
-            color: Colors.black,
-          ),
-          // the App.build method, and use it to set our appbar title.
-          title: const Text(
-            "Confirm Pickup ",
-            style: TextStyle(
-                color: Colors.white,
-                fontFamily: "FontMain",
-                fontWeight: FontWeight.bold),
-          ),
-        ),
-        body: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Expanded(
-              flex: 3,
-              child: GoogleMap(
-                //Map widget from google_maps_flutter package
-                zoomGesturesEnabled: true,
-                //enable Zoom in, out on map
-                initialCameraPosition: CameraPosition(
-                  //innital position in map
-                  target: startLocation, //initial position
-                  zoom: 14.0, //initial zoom level
-                ),
-                markers: markers,
-                //markers to show on map
-                polylines: Set<Polyline>.of(polylines.values),
-                //polylines
-                mapType: MapType.normal,
-                //map type
-                onMapCreated: (controller) {
-                  //method called when map is created
-                  setState(() {
-                    mapController = controller;
-                  });
-                },
+    return WillPopScope(
+        onWillPop: _onPop,
+        child:  Scaffold(
+            extendBodyBehindAppBar: true,
+            appBar: AppBar(
+              elevation: 0,
+              backgroundColor: Colors.transparent,
+              // backgroundColor: orange_box_backgound_color,
+              centerTitle: true,
+              iconTheme: const IconThemeData(
+                color: Colors.black,
+              ),
+              // the App.build method, and use it to set our appbar title.
+              title: const Text(
+                "Confirm Pickup ",
+                style: TextStyle(
+                    color: Colors.white,
+                    fontFamily: "FontMain",
+                    fontWeight: FontWeight.bold),
               ),
             ),
-            Expanded(
-              flex: 2,
-              child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(25),
-                      topRight: Radius.circular(25)),
-                  color: Colors.black,
+            body: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Expanded(
+                  flex: 3,
+                  child: GoogleMap(
+                    //Map widget from google_maps_flutter package
+                    zoomGesturesEnabled: true,
+                    //enable Zoom in, out on map
+                    initialCameraPosition: CameraPosition(
+                      //innital position in map
+                      target: startLocation, //initial position
+                      zoom: 14.0, //initial zoom level
+                    ),
+                    markers: markers,
+                    //markers to show on map
+                    polylines: Set<Polyline>.of(polylines.values),
+                    //polylines
+                    mapType: MapType.normal,
+                    //map type
+                    onMapCreated: (controller) {
+                      //method called when map is created
+                      setState(() {
+                        mapController = controller;
+                      });
+                    },
+                  ),
                 ),
-                child: Column(children: [
-                  Container(
-                    margin: const EdgeInsets.all(30),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Row(
+                Expanded(
+                  flex: 2,
+                  child: Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.only(
+                          topLeft: Radius.circular(25),
+                          topRight: Radius.circular(25)),
+                      color: Colors.black,
+                    ),
+                    child: Column(children: [
+                      Container(
+                        margin: const EdgeInsets.all(30),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Row(
                               children: [
-                                ClipRRect(
-                                  borderRadius: BorderRadius.circular(80),
-                                  child: Image.network(
-                                    'https://oflutter.com/wp-content/uploads/2021/02/girl-profile.png',
-                                    height: 60,
-                                  ),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.all(15),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        ConfirmTripStartControllerobj
-                                            .customer_name,
-                                        style: TextStyle(
-                                          fontSize: 20,
-                                          fontFamily: "FontMain",
-                                          color: Color(0xfff6bf02),
-                                          fontWeight: FontWeight.bold,
-                                        ),
+                                Row(
+                                  children: [
+                                    ClipRRect(
+                                      borderRadius: BorderRadius.circular(80),
+                                      child: Image.network(
+                                        'https://oflutter.com/wp-content/uploads/2021/02/girl-profile.png',
+                                        height: 60,
                                       ),
-                                      Row(
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.all(15),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                        mainAxisAlignment: MainAxisAlignment.start,
                                         children: [
-                                          Icon(Icons.star,
-                                              size: 15, color: Colors.amber),
                                           Text(
-                                            "4.8",
+                                            ConfirmTripStartControllerobj
+                                                .customer_name,
                                             style: TextStyle(
-                                              fontSize: 11,
+                                              fontSize: 20,
                                               fontFamily: "FontMain",
-                                              color: Color(0xffffffff),
+                                              color: Color(0xfff6bf02),
                                               fontWeight: FontWeight.bold,
                                             ),
                                           ),
+                                          Row(
+                                            children: [
+                                              Icon(Icons.star,
+                                                  size: 15, color: Colors.amber),
+                                              Text(
+                                                "4.8",
+                                                style: TextStyle(
+                                                  fontSize: 11,
+                                                  fontFamily: "FontMain",
+                                                  color: Color(0xffffffff),
+                                                  fontWeight: FontWeight.bold,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
                                         ],
                                       ),
-                                    ],
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                            Column(
+                              children: [
+                                Text(
+                                  "Driver",
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: Colors.white,
+                                    fontFamily: "FontMain",
+                                    fontWeight: FontWeight.bold,
                                   ),
                                 ),
                               ],
                             ),
                           ],
                         ),
-                        Column(
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.only(top: 5, left: 20),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "Driver",
+                              "Please confirm pickup",
+                              textAlign: TextAlign.left,
                               style: TextStyle(
-                                fontSize: 12,
                                 color: Colors.white,
+                                fontSize: 14,
                                 fontFamily: "FontMain",
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
+                            SizedBox(
+                              height: 13,
+                            ),
+                            Row(
+                              children: [
+                                Expanded(
+                                  flex: 1,
+                                  child: GestureDetector(
+                                    onTap: () async {
+                                      FlutterPhoneDirectCaller.callNumber(
+                                          ConfirmTripStartControllerobj.phone);
+                                    },
+                                    child: Row(
+                                      children: [
+                                        Icon(Icons.call,
+                                            size: 15, color: Colors.amber),
+                                        Text(
+                                          "  Call",
+                                          textAlign: TextAlign.left,
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 12,
+                                            fontFamily: "FontMain",
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                                Expanded(
+                                  flex: 1,
+                                  child: Row(
+                                    children: [
+                                      Icon(Icons.chat,
+                                          size: 15, color: Colors.amber),
+                                      Text(
+                                        "  Chat",
+                                        textAlign: TextAlign.left,
+                                        style: TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 12,
+                                          fontFamily: "FontMain",
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                Expanded(
+                                  flex: 1,
+                                  child: GestureDetector(
+                                    onTap: () {
+                                      Get.toNamed("/HomeActivity",
+                                          arguments: ['parameter1', 'parameter2']);
+                                    },
+                                    child: Row(
+                                      children: [
+                                        Icon(Icons.cancel,
+                                            size: 15, color: Colors.amber),
+                                        Text(
+                                          "  Cancel",
+                                          textAlign: TextAlign.left,
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 12,
+                                            fontFamily: "FontMain",
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                )
+                              ],
+                            ),
                           ],
                         ),
-                      ],
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(top: 5, left: 20),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "Please confirm pickup",
+                      ),
+                      SizedBox(
+                        height: 30,
+                      ),
+                      MaterialButton(
+                        color: Color(0xFFf8c102),
+                        height: 45,
+                        minWidth: size.width * 0.6,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(25),
+                        ),
+                        onPressed: () {
+                          Get.toNamed("/CompleteTrip",
+                              arguments: ['parameter1', 'parameter2']);
+                        },
+                        child: const Text(
+                          "CONFIRM TRIP START",
                           textAlign: TextAlign.left,
                           style: TextStyle(
-                            color: Colors.white,
+                            color: Colors.black87,
                             fontSize: 14,
                             fontFamily: "FontMain",
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                        SizedBox(
-                          height: 13,
-                        ),
-                        Row(
-                          children: [
-                            Expanded(
-                              flex: 1,
-                              child: GestureDetector(
-                                onTap: () async {
-                                  FlutterPhoneDirectCaller.callNumber(
-                                      ConfirmTripStartControllerobj.phone);
-                                },
-                                child: Row(
-                                  children: [
-                                    Icon(Icons.call,
-                                        size: 15, color: Colors.amber),
-                                    Text(
-                                      "  Call",
-                                      textAlign: TextAlign.left,
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 12,
-                                        fontFamily: "FontMain",
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                            Expanded(
-                              flex: 1,
-                              child: Row(
-                                children: [
-                                  Icon(Icons.chat,
-                                      size: 15, color: Colors.amber),
-                                  Text(
-                                    "  Chat",
-                                    textAlign: TextAlign.left,
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 12,
-                                      fontFamily: "FontMain",
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Expanded(
-                              flex: 1,
-                              child: GestureDetector(
-                                onTap: () {
-                                  Get.toNamed("/HomeActivity",
-                                      arguments: ['parameter1', 'parameter2']);
-                                },
-                                child: Row(
-                                  children: [
-                                    Icon(Icons.cancel,
-                                        size: 15, color: Colors.amber),
-                                    Text(
-                                      "  Cancel",
-                                      textAlign: TextAlign.left,
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 12,
-                                        fontFamily: "FontMain",
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            )
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                  SizedBox(
-                    height: 30,
-                  ),
-                  MaterialButton(
-                    color: Color(0xFFf8c102),
-                    height: 45,
-                    minWidth: size.width * 0.6,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(25),
-                    ),
-                    onPressed: () {
-                      Get.toNamed("/CompleteTrip",
-                          arguments: ['parameter1', 'parameter2']);
-                    },
-                    child: const Text(
-                      "CONFIRM TRIP START",
-                      textAlign: TextAlign.left,
-                      style: TextStyle(
-                        color: Colors.black87,
-                        fontSize: 14,
-                        fontFamily: "FontMain",
-                        fontWeight: FontWeight.bold,
                       ),
-                    ),
+                      SizedBox(
+                        height: 10,
+                      ),
+                      Text(
+                        "Please arrive within 05:00 mins",
+                        textAlign: TextAlign.left,
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 12,
+                          fontFamily: "FontMain",
+                        ),
+                      ),
+                    ]),
                   ),
-                  SizedBox(
-                    height: 10,
-                  ),
-                  Text(
-                    "Please arrive within 05:00 mins",
-                    textAlign: TextAlign.left,
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 12,
-                      fontFamily: "FontMain",
-                    ),
-                  ),
-                ]),
-              ),
-            )
-          ],
-        ));
+                )
+              ],
+            ))
+    );
   }
 }

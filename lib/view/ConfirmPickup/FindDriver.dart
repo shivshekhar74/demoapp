@@ -31,6 +31,8 @@ class _EventsPageState extends State<FindDriver> {
           'data': jsonResponse['data'],
         });
       }
+
+
       else if(response == "driverBidBookingRequest_resp"){
         var data = jsonResponse['data'];
         var bid_amount = data['bid_amount'].toString();
@@ -53,7 +55,7 @@ class _EventsPageState extends State<FindDriver> {
                       child: Column(
                         children: [
                           const SizedBox(height: 10),
-                           Text(
+                           const Text(
                             "Bid Request From Driver",
                             textAlign: TextAlign.center,
                               style: TextStyle(

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import '../../Getx/api/ApiConstants.dart';
@@ -13,7 +14,7 @@ class LoginController extends GetxController {
   RxString password = "".obs;
   RxString emailID = "".obs;
 
-  void nextClick(emailIdvalue, password_value) {
+  void nextClick( BuildContext context,emailIdvalue, password_value) {
     emailID.value = emailIdvalue;
     password.value = password_value;
 
@@ -32,7 +33,8 @@ class LoginController extends GetxController {
       return;
     }
 
-    loginDriver(emailIdvalue, password_value);
+    loginDriver(context,emailIdvalue, password_value);
+
   }
 
   void forgotPassword(emailIdvalue) {
@@ -48,7 +50,6 @@ class LoginController extends GetxController {
       return;
     }
 
-
   }
 
 
@@ -63,6 +64,7 @@ class LoginController extends GetxController {
   }
 
   Future<void> loginDriver(
+      BuildContext context,
     String email,
     String password_value,
   ) async {
@@ -102,7 +104,8 @@ class LoginController extends GetxController {
           );
           String uid = respo['uid'].toString();
           SharedPref.setcustmerid(int.parse(uid));
-          Get.toNamed("/navmain", arguments: ['parameter1', 'parameter2']);
+          Navigator.of(context) .pushNamedAndRemoveUntil("/navmain", (route) => false);
+
         }
       } else {
         Get.showSnackbar(
@@ -122,7 +125,9 @@ class LoginController extends GetxController {
     } finally {
       isLoading(false);
     }
+
   }
+
 }
 
 void validationAlert(String mgs) {

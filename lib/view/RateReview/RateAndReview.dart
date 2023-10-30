@@ -1,4 +1,5 @@
 import 'package:demoapp/constants.dart';
+import 'package:demoapp/view/RateReview/RateAndReviewController.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
@@ -10,10 +11,23 @@ class RateAndReview extends StatefulWidget {
   _SendFeedbackPageState createState() => _SendFeedbackPageState();
 }
 
+TextEditingController comment = TextEditingController();
+
+@override
+void initState() {
+  comment = TextEditingController();
+}
+
+void dispose() {
+  comment.dispose();
+
+}
 class _SendFeedbackPageState extends State<RateAndReview> {
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
+    final RateAndReviewController RateAndReviewControllerobj =
+        Get.put(RateAndReviewController());
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
@@ -89,7 +103,7 @@ class _SendFeedbackPageState extends State<RateAndReview> {
                                           ),
                                         ),
                                         Text(
-                                          "#32146800",
+                                          "#"+previous_booking_idshow,
                                           style: TextStyle(
                                             color: Colors.white,
                                             fontSize: 16,
@@ -109,8 +123,7 @@ class _SendFeedbackPageState extends State<RateAndReview> {
                                       borderRadius: BorderRadius.circular(5),
                                       boxShadow: [
                                         BoxShadow(
-                                          color:
-                                              primary_black.withOpacity(0.5),
+                                          color: primary_black.withOpacity(0.5),
                                         ),
                                         const BoxShadow(
                                           color: secodary_black,
@@ -156,8 +169,7 @@ class _SendFeedbackPageState extends State<RateAndReview> {
                                       borderRadius: BorderRadius.circular(5),
                                       boxShadow: [
                                         BoxShadow(
-                                          color:
-                                              primary_black.withOpacity(0.5),
+                                          color: primary_black.withOpacity(0.5),
                                         ),
                                         const BoxShadow(
                                           color: secodary_black,
@@ -194,15 +206,14 @@ class _SendFeedbackPageState extends State<RateAndReview> {
                                                 MainAxisAlignment.center,
                                             children: [
                                               Text(
-                                                "Shekhar Patel",
-                                                style: TextStyle(
+                                                drivernameShow,
+                                                style: const TextStyle(
                                                     color: Colors.white,
                                                     fontFamily: "FontMain",
-                                                    fontWeight:
-                                                        FontWeight.bold,
+                                                    fontWeight: FontWeight.bold,
                                                     fontSize: 14),
                                               ),
-                                              Text("Driver",
+                                              const Text("Driver",
                                                   style: TextStyle(
                                                     color: Colors.white,
                                                     fontFamily: "FontMain",
@@ -211,7 +222,7 @@ class _SendFeedbackPageState extends State<RateAndReview> {
                                             ],
                                           ),
                                         ),
-                                        SizedBox(
+                                        const SizedBox(
                                           child: Align(
                                             alignment: Alignment.topRight,
                                             child: Center(
@@ -227,7 +238,7 @@ class _SendFeedbackPageState extends State<RateAndReview> {
                                                   ),
                                                   Padding(
                                                     padding:
-                                                        const EdgeInsets.all(
+                                                        EdgeInsets.all(
                                                             10),
                                                     child: Icon(
                                                       Icons.message,
@@ -243,7 +254,7 @@ class _SendFeedbackPageState extends State<RateAndReview> {
                                       ],
                                     ),
                                   ),
-                                  SizedBox(
+                                  const SizedBox(
                                     height: 20,
                                   ),
                                   Container(
@@ -253,8 +264,7 @@ class _SendFeedbackPageState extends State<RateAndReview> {
                                       borderRadius: BorderRadius.circular(5),
                                       boxShadow: [
                                         BoxShadow(
-                                          color:
-                                              primary_black.withOpacity(0.5),
+                                          color: primary_black.withOpacity(0.5),
                                         ),
                                         const BoxShadow(
                                           color: secodary_black,
@@ -275,10 +285,10 @@ class _SendFeedbackPageState extends State<RateAndReview> {
                                             mainAxisAlignment:
                                                 MainAxisAlignment.start,
                                             children: [
-                                              SizedBox(
+                                              const SizedBox(
                                                 height: 15,
                                               ),
-                                              Center(
+                                              const Center(
                                                 child: Text(
                                                   "Rate the driver",
                                                   style: TextStyle(
@@ -289,7 +299,7 @@ class _SendFeedbackPageState extends State<RateAndReview> {
                                                           FontWeight.bold),
                                                 ),
                                               ),
-                                              SizedBox(
+                                              const SizedBox(
                                                 height: 5,
                                               ),
                                               Center(
@@ -300,7 +310,7 @@ class _SendFeedbackPageState extends State<RateAndReview> {
                                                   allowHalfRating: true,
                                                   itemCount: 5,
                                                   itemBuilder: (context, _) =>
-                                                      Icon(
+                                                      const Icon(
                                                     Icons.star,
                                                     color: Colors.amber,
                                                   ),
@@ -309,17 +319,17 @@ class _SendFeedbackPageState extends State<RateAndReview> {
                                                   },
                                                 ),
                                               ),
-                                              SizedBox(
+                                              const SizedBox(
                                                 height: 10,
                                               ),
                                               Container(
-                                                margin: EdgeInsets.only(right: 20),
+                                                margin:
+                                                    const EdgeInsets.only(right: 20),
                                                 width: size.width,
                                                 height: 100,
                                                 decoration: BoxDecoration(
                                                   borderRadius:
-                                                      BorderRadius.circular(
-                                                          5),
+                                                      BorderRadius.circular(5),
                                                   boxShadow: [
                                                     BoxShadow(
                                                       color: primary_black
@@ -346,18 +356,17 @@ class _SendFeedbackPageState extends State<RateAndReview> {
                                                             MainAxisAlignment
                                                                 .start,
                                                         children: [
-                                                          SizedBox(
+                                                          const SizedBox(
                                                             height: 10,
                                                           ),
-                                                          Text(
+                                                          const Text(
                                                             "Comment",
                                                             style: TextStyle(
                                                                 color: Colors
                                                                     .white,
                                                                 fontFamily:
                                                                     "FontMain",
-                                                                fontSize:
-                                                                    13,
+                                                                fontSize: 13,
                                                                 fontWeight:
                                                                     FontWeight
                                                                         .bold),
@@ -365,15 +374,23 @@ class _SendFeedbackPageState extends State<RateAndReview> {
                                                           SizedBox(
                                                             height: 50.0,
                                                             child: TextField(
-                                                              style: TextStyle(
-                                                                  fontSize: 16, color: Colors.white),
-                                                              decoration: InputDecoration(
-                                                                hintText: "Enter your comment",
+                                                              keyboardType: TextInputType.text,
+                                                              controller: comment,
+                                                              style: const TextStyle(
+                                                                  fontSize: 16,
+                                                                  color: Colors
+                                                                      .white),
+                                                              decoration:
+                                                                  const InputDecoration(
+                                                                hintText:
+                                                                    "Enter your comment",
                                                                 hintStyle: TextStyle(
-                                                                    fontSize: 12.0,
-                                                                    fontFamily: "FontMain",
-                                                                    color: Colors.white),
-
+                                                                    fontSize:
+                                                                        12.0,
+                                                                    fontFamily:
+                                                                        "FontMain",
+                                                                    color: Colors
+                                                                        .white),
                                                               ),
                                                             ),
                                                           ),
@@ -405,7 +422,15 @@ class _SendFeedbackPageState extends State<RateAndReview> {
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(20),
                               ),
-                              onPressed: () {},
+                              onPressed: () {
+
+                                RateAndReviewControllerobj.savereview(
+                                    context,
+                                    int.parse(d_idshow),
+                                    RateAndReviewControllerobj.rating,
+                                    comment.text.toString());
+
+                              },
                               child: const Text(
                                 "CONFIRM",
                                 textAlign: TextAlign.left,
@@ -413,8 +438,7 @@ class _SendFeedbackPageState extends State<RateAndReview> {
                                     color: Colors.black,
                                     fontSize: 16,
                                     fontWeight: FontWeight.bold,
-                                    fontFamily: "FontMain"
-                                ),
+                                    fontFamily: "FontMain"),
                               ),
                             ),
                           ),
@@ -423,12 +447,11 @@ class _SendFeedbackPageState extends State<RateAndReview> {
                           margin: EdgeInsets.only(top: size.height * .77),
                           child: Align(
                             alignment: Alignment.bottomCenter,
-                            child:  GestureDetector(
+                            child: GestureDetector(
                               onTap: () {
-                                Get.toNamed("/navmain",
-                                    arguments: ['parameter1', 'parameter2']);
+                                Navigator.of(context) .pushNamedAndRemoveUntil("/navmain", (route) => false);
                               },
-                              child: Text(
+                              child: const Text(
                                 "Skip",
                                 style: TextStyle(
                                   color: Colors.white,

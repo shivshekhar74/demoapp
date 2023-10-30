@@ -25,6 +25,10 @@ class ConfirmTripStartController extends GetxController {
       customer_name = data['driver_details']["full_name"].toString();
       phone = data['driver_details']["phone"].toString();
       distance = data["distance"].toString();
+      previous_booking_idshow = data["previous_booking_id"].toString();
+      d_idshow = data["d_id"].toString();
+      drivernameShow = customer_name;
+      phoneshow = phone;
     }
   }
 

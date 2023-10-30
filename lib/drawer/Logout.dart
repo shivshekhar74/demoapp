@@ -91,8 +91,10 @@ class _EventsPageState extends State<Logout> {
                           ),
                           onPressed: () {
                             SharedPref.clearSharedPref();
-                            Navigator.pushReplacement(
-                                context, MaterialPageRoute(builder: (context) => LoginPage()));
+
+                            Navigator.of(context) .pushNamedAndRemoveUntil("/LoginPage", (route) => false);
+                          //  Navigator.popAndPushNamed(context, '/LoginPage');
+
 
                           },
                           child: const Text(

@@ -1,3 +1,4 @@
+import 'package:demoapp/SharedPref.dart';
 import 'package:demoapp/constants.dart';
 import 'package:demoapp/view/profile/AccountViewController.dart';
 import 'package:demoapp/view/profile/ProfileController.dart';
@@ -15,10 +16,19 @@ class Account_view extends StatefulWidget {
 
 class _profileState extends State<Account_view> {
   @override
+  void initState() {
+    super.initState();
+    SharedPref.getcustmerid().then((value) {
+      AccountViewController AccountViewControllerobj = Get.put(AccountViewController());
+      AccountViewControllerobj.fetchuserData(value.toString());
+
+    });
+
+  }
+  @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
-    AccountViewController AccountViewControllerobj =
-        Get.put(AccountViewController());
+    AccountViewController AccountViewControllerobj = Get.put(AccountViewController());
 
     return Scaffold(
       backgroundColor: primary_black,
@@ -67,255 +77,252 @@ class _profileState extends State<Account_view> {
               child: Container(
                 margin: EdgeInsets.only(
                     top: size.height * 0.08, left: 20, right: 20),
-                child: GetBuilder<AccountViewController>(builder: (state) {
-                  return state.UserData_obj == null
-                      ? const SizedBox(
-                          child: Center(child: CircularProgressIndicator()),
-                          height: 50.0,
-                          width: 50.0,
-                        )
-                      : Column(
+
+                child: Obx(() {
+                  return AccountViewControllerobj.isLoading.value
+                      ? Center(child: CircularProgressIndicator()):
+                  Column(
+                    children: [
+                      Text(
+                        "Welcome, " + AccountViewControllerobj.UserData_obj!.data.fullName,
+                        textAlign: TextAlign.left,
+                        style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                            fontFamily: "FontMain"),
+                      ),
+                      SizedBox(
+                        height: 5,
+                      ),
+                      Text(
+                        AccountViewControllerobj.UserData_obj!.data.email ?? "",
+                        textAlign: TextAlign.left,
+                        style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 13,
+                            fontFamily: "FontMain"),
+                      ),
+                      Container(
+                        margin: EdgeInsets.only(top: 15),
+                        width: size.width,
+                        height: 55,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(20),
+                          boxShadow: [
+                            BoxShadow(
+                              color: primary_black.withOpacity(0.5),
+                            ),
+                            const BoxShadow(
+                              color: secodary_black,
+                              spreadRadius: -2.0,
+                              blurRadius: 2.0,
+                            ),
+                          ],
+                        ),
+                        child: Row(
                           children: [
-                            Text(
-                              "Welcome, " + state.UserData_obj!.data.fullName,
-                              textAlign: TextAlign.left,
-                              style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.bold,
-                                  fontFamily: "FontMain"),
-                            ),
-                            SizedBox(
-                              height: 5,
-                            ),
-                            Text(
-                              state.UserData_obj!.data.email ?? "",
-                              textAlign: TextAlign.left,
-                              style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 13,
-                                  fontFamily: "FontMain"),
-                            ),
-                            Container(
-                              margin: EdgeInsets.only(top: 15),
-                              width: size.width,
-                              height: 55,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(20),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: primary_black.withOpacity(0.5),
-                                  ),
-                                  const BoxShadow(
-                                    color: secodary_black,
-                                    spreadRadius: -2.0,
-                                    blurRadius: 2.0,
-                                  ),
-                                ],
-                              ),
-                              child: Row(
-                                children: [
-                                  const SizedBox(
-                                    width: 20,
-                                  ),
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        Text(
-                                          state.UserData_obj!.data.fullName ??
-                                              "",
-                                          style: const TextStyle(
-                                              color: Colors.white,
-                                              fontFamily: "FontMain",
-                                              fontSize: 14),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  SizedBox(
-                                    child: Align(
-                                      alignment: Alignment.topRight,
-                                      child: Center(
-                                        child: GestureDetector(
-                                          onTap: () {
-                                            Get.toNamed("/profile", arguments: [
-                                              'parameter1',
-                                              'parameter2'
-                                            ]);
-                                          },
-                                          child: Row(
-                                            children: [
-                                              Icon(
-                                                Icons.edit,
-                                                color: Colors.white,
-                                                size: 20,
-                                              ),
-                                              SizedBox(
-                                                width: 20,
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Container(
-                              margin: EdgeInsets.only(top: 15),
-                              width: size.width,
-                              height: 55,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(20),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: primary_black.withOpacity(0.5),
-                                  ),
-                                  const BoxShadow(
-                                    color: secodary_black,
-                                    spreadRadius: -2.0,
-                                    blurRadius: 2.0,
-                                  ),
-                                ],
-                              ),
-                              child: Row(
-                                children: [
-                                  const SizedBox(
-                                    width: 20,
-                                  ),
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        Text(
-                                          state.UserData_obj!.data.phone ?? "",
-                                          style: const TextStyle(
-                                              color: Colors.white,
-                                              fontFamily: "FontMain",
-                                              fontSize: 14),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                   SizedBox(
-                                    child: Align(
-                                      alignment: Alignment.topRight,
-                                      child: Center(
-                                        child: GestureDetector(
-                                          onTap: () {
-                                            Get.toNamed("/profile", arguments: [
-                                              'parameter1',
-                                              'parameter2'
-                                            ]);
-                                          },
-                                          child: Row(
-                                            children: [
-                                              Icon(
-                                                Icons.edit,
-                                                color: Colors.white,
-                                                size: 20,
-                                              ),
-                                              SizedBox(
-                                                width: 20,
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
                             const SizedBox(
-                              height: 30,
+                              width: 20,
                             ),
-                            Text(
-                              "Your Payment Methord",
-                              textAlign: TextAlign.left,
-                              style: TextStyle(
-                                  color: Colors.white,
-                                  fontFamily: "FontMain",
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 16),
-                            ),
-                            SizedBox(
-                              height: 10,
-                            ),
-                            Container(
-                              width: size.width,
-                              height: 70,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(20),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: primary_black.withOpacity(0.5),
-                                  ),
-                                  const BoxShadow(
-                                    color: secodary_black,
-                                    spreadRadius: -2.0,
-                                    blurRadius: 2.0,
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment:
+                                CrossAxisAlignment.start,
+                                mainAxisAlignment:
+                                MainAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    AccountViewControllerobj.UserData_obj!.data.fullName ??
+                                        "",
+                                    style: const TextStyle(
+                                        color: Colors.white,
+                                        fontFamily: "FontMain",
+                                        fontSize: 14),
                                   ),
                                 ],
                               ),
-                              child: Row(
-                                children: [
-                                  const SizedBox(
-                                    width: 20,
-                                  ),
-                                  Image.asset(
-                                    'assets/images/visa.png',
-                                    height: 35,
-                                    width: 35,
-                                  ),
-                                  const SizedBox(
-                                    width: 20,
-                                  ),
-                                  Expanded(
-                                    child: Text(
-                                      "************76",
-                                      style: TextStyle(color: Colors.white),
-                                    ),
-                                  ),
-                                  SizedBox(
-                                    child: Align(
-                                      alignment: Alignment.topRight,
-                                      child: Center(
-                                        child: GestureDetector(
-                                          onTap: () {
-                                            Get.toNamed("/paymentmethord", arguments: [
-                                              'parameter1',
-                                              'parameter2'
-                                            ]);
-                                          },
-                                          child: Text(
-                                            'Change',
-                                            style: TextStyle(
-                                              color: Colors.amber,
-                                              decoration:
-                                                  TextDecoration.underline,
-                                            ),
-                                          ),
+                            ),
+                            SizedBox(
+                              child: Align(
+                                alignment: Alignment.topRight,
+                                child: Center(
+                                  child: GestureDetector(
+                                    onTap: () {
+                                      Get.toNamed("/profile", arguments: [
+                                        'parameter1',
+                                        'parameter2'
+                                      ]);
+                                    },
+                                    child: Row(
+                                      children: [
+                                        Icon(
+                                          Icons.edit,
+                                          color: Colors.white,
+                                          size: 20,
                                         ),
-                                      ),
+                                        SizedBox(
+                                          width: 20,
+                                        ),
+                                      ],
                                     ),
                                   ),
-                                  const SizedBox(
-                                    width: 10,
-                                  ),
-                                ],
+                                ),
                               ),
                             ),
                           ],
-                        );
+                        ),
+                      ),
+                      Container(
+                        margin: EdgeInsets.only(top: 15),
+                        width: size.width,
+                        height: 55,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(20),
+                          boxShadow: [
+                            BoxShadow(
+                              color: primary_black.withOpacity(0.5),
+                            ),
+                            const BoxShadow(
+                              color: secodary_black,
+                              spreadRadius: -2.0,
+                              blurRadius: 2.0,
+                            ),
+                          ],
+                        ),
+                        child: Row(
+                          children: [
+                            const SizedBox(
+                              width: 20,
+                            ),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment:
+                                CrossAxisAlignment.start,
+                                mainAxisAlignment:
+                                MainAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    AccountViewControllerobj.UserData_obj!.data.phone ?? "",
+                                    style: const TextStyle(
+                                        color: Colors.white,
+                                        fontFamily: "FontMain",
+                                        fontSize: 14),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            SizedBox(
+                              child: Align(
+                                alignment: Alignment.topRight,
+                                child: Center(
+                                  child: GestureDetector(
+                                    onTap: () {
+                                      Get.toNamed("/profile", arguments: [
+                                        'parameter1',
+                                        'parameter2'
+                                      ]);
+                                    },
+                                    child: Row(
+                                      children: [
+                                        Icon(
+                                          Icons.edit,
+                                          color: Colors.white,
+                                          size: 20,
+                                        ),
+                                        SizedBox(
+                                          width: 20,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(
+                        height: 30,
+                      ),
+                      Text(
+                        "Your Payment Methord",
+                        textAlign: TextAlign.left,
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontFamily: "FontMain",
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16),
+                      ),
+                      SizedBox(
+                        height: 10,
+                      ),
+                      Container(
+                        width: size.width,
+                        height: 70,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(20),
+                          boxShadow: [
+                            BoxShadow(
+                              color: primary_black.withOpacity(0.5),
+                            ),
+                            const BoxShadow(
+                              color: secodary_black,
+                              spreadRadius: -2.0,
+                              blurRadius: 2.0,
+                            ),
+                          ],
+                        ),
+                        child: Row(
+                          children: [
+                            const SizedBox(
+                              width: 20,
+                            ),
+                            Image.asset(
+                              'assets/images/visa.png',
+                              height: 35,
+                              width: 35,
+                            ),
+                            const SizedBox(
+                              width: 20,
+                            ),
+                            Expanded(
+                              child: Text(
+                                "************76",
+                                style: TextStyle(color: Colors.white),
+                              ),
+                            ),
+                            SizedBox(
+                              child: Align(
+                                alignment: Alignment.topRight,
+                                child: Center(
+                                  child: GestureDetector(
+                                    onTap: () {
+                                      Get.toNamed("/paymentmethord", arguments: [
+                                        'parameter1',
+                                        'parameter2'
+                                      ]);
+                                    },
+                                    child: Text(
+                                      'Change',
+                                      style: TextStyle(
+                                        color: Colors.amber,
+                                        decoration:
+                                        TextDecoration.underline,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(
+                              width: 10,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  );
                 }),
               ),
             ),

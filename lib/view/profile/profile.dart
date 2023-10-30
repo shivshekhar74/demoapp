@@ -23,7 +23,6 @@ class _profileState extends State<profile> {
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
-
     return Scaffold(
       backgroundColor: primary_black,
       extendBodyBehindAppBar: true,
@@ -170,34 +169,6 @@ class _profileState extends State<profile> {
                     SizedBox(
                       height: 15,
                     ),
-                   /* Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: <Widget>[
-                        Text(
-                          "Join us vai",
-                          style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 15,
-                              fontFamily: "FontMain"),
-                        ),
-                        Image.asset(
-                          'assets/images/fb.png',
-                          height: 25,
-                          width: 25,
-                        ),
-                        Image.asset(
-                          'assets/images/insta.png',
-                          height: 25,
-                          width: 25,
-                        ),
-                        Image.asset(
-                          'assets/images/twitter.png',
-                          height: 25,
-                          width: 25,
-                        ),
-                      ],
-                    ),*/
                   ],
                 ),
               ),
@@ -254,7 +225,7 @@ class _profileState extends State<profile> {
                      String password=cltpassword.text.toString();
                      String confirmpassword=cltconfirmpassword.text.toString();
 
-                     ProfileControllerobj.nextClick(fullName,emailId,phoneNumber,password,confirmpassword);
+                     ProfileControllerobj.nextClick(context,fullName,emailId,phoneNumber,password,confirmpassword);
 
                   },
                   child: SizedBox(

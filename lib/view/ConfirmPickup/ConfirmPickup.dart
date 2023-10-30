@@ -96,7 +96,7 @@ class _SendFeedbackPageState extends State<ConfirmPickup> {
     markers.add(Marker( //add start location marker
       markerId: MarkerId(startLocation.toString()),
       position: startLocation, //position of marker
-      infoWindow: InfoWindow( //popup info
+      infoWindow: const InfoWindow( //popup info
         title: 'Starting Point ',
         snippet: 'Start Marker',
       ),
@@ -105,7 +105,7 @@ class _SendFeedbackPageState extends State<ConfirmPickup> {
     markers.add(Marker( //add distination location marker
       markerId: MarkerId(endLocation.toString()),
       position: endLocation, //position of marker
-      infoWindow: InfoWindow( //popup info
+      infoWindow: const InfoWindow( //popup info
         title: 'Destination Point ',
         snippet: 'Destination Marker',
       ),

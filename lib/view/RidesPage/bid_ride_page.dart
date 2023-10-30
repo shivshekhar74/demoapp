@@ -100,8 +100,8 @@ class BidARidesPage extends StatelessWidget {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: [
-                            Column(
-                              children: const [
+                            const Column(
+                              children: [
                                 Text(
                                   "Ride Fare",
                                   textAlign: TextAlign.left,

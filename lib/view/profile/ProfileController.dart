@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:demoapp/Getx/api/ApiConstants.dart';
 import 'package:demoapp/SharedPref.dart';
 import 'package:demoapp/view/profile/userModel.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 
@@ -19,7 +20,7 @@ class ProfileController extends GetxController {
       password = "".obs,
       confirmpassword = "".obs;
 
-  void nextClick(String fullNameValue, emailIdvalue, phoneNumbervalue,
+  void nextClick(BuildContext context,String fullNameValue, emailIdvalue, phoneNumbervalue,
       passwordvalue, confirmpasswordvalue) {
     fullName.value = fullNameValue;
     emailID.value = emailIdvalue;
@@ -58,18 +59,10 @@ class ProfileController extends GetxController {
       validationAlert("password mismatch");
       return;
     }
-    registrationOfuser(fullNameValue, emailIdvalue, phoneNumbervalue,
+    registrationOfuser(context,fullNameValue, emailIdvalue, phoneNumbervalue,
         passwordvalue, confirmpasswordvalue);
-    Get.showSnackbar(
-      GetSnackBar(
-        title: "User registered successfully ",
-        message: "User ID ",
-        duration: const Duration(seconds: 3),
-      ),
-    );
+
   }
-
-
   @override
   void onInit() {
     super.onInit();
@@ -81,6 +74,7 @@ class ProfileController extends GetxController {
   }
 
   Future<void> registrationOfuser(
+  BuildContext context,
     String full_name,
     String email,
     String phone,
@@ -128,7 +122,8 @@ class ProfileController extends GetxController {
             ),
           );
           SharedPref.setcustmerid(int.parse(uid));
-          Get.toNamed("/navmain", arguments: ['parameter1', 'parameter2']);
+          Navigator.of(context) .pushNamedAndRemoveUntil("/navmain", (route) => false);
+
         }
       } else {
         Get.showSnackbar(
@@ -204,6 +199,7 @@ class ProfileController extends GetxController {
     } finally {
       isLoading(false);
     }
+    update();
   }
 
   fetchuserData(String id) async {
@@ -239,6 +235,7 @@ class ProfileController extends GetxController {
     } finally {
       isLoading(false);
     }
+    update();
   }
 }
 

@@ -24,13 +24,15 @@ import 'my_drawer_header.dart';
 import 'dart:async';
 import 'package:geolocator/geolocator.dart';
 void main() {
-  runApp(navmain());
+  runApp(const navmain());
 }
 
 class navmain extends StatelessWidget {
+  const navmain({super.key});
+
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return const MaterialApp(
       debugShowCheckedModeBanner: false,
       home: HomePage(),
     );
@@ -38,11 +40,16 @@ class navmain extends StatelessWidget {
 }
 
 class HomePage extends StatefulWidget {
+  const HomePage({super.key});
+
   @override
   _HomePageState createState() => _HomePageState();
+
 }
 
+
 class _HomePageState extends State<HomePage> {
+
   var currentPage = DrawerSections.Home;
   bool servicestatus = false;
   bool haspermission = false;
@@ -308,6 +315,7 @@ class _HomePageState extends State<HomePage> {
   }
 }
 
+
 enum DrawerSections {
   Home,
   myrides,
@@ -324,6 +332,4 @@ enum DrawerSections {
   ratereview,
   logout
 }
-
-
 

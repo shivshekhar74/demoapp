@@ -61,3 +61,8 @@ var pickulongitude = 0.00;
 var droplattidude = 0.00;
 var droplongitude = 0.00;
 String TotaldriveTime = "";
+
+String drivernameShow = "";
+String phoneshow = "";
+String previous_booking_idshow = "";
+String d_idshow = "";

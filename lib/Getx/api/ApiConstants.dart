@@ -11,4 +11,8 @@ class ApiConstants {
   static String previous_booking = LexbaseUrl+'previous_booking';
   static String custumerlogin = LexbaseUrl+'custumerlogin';
   static String bookFuture = LexbaseUrl+'bookFuture';
+  static String addRate = LexbaseUrl+'addRate';
+
+  static String todayTask = LexbaseUrl+'addRate';
+  static String allTask = LexbaseUrl+'addRate';
 }
