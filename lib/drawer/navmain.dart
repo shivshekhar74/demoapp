@@ -1,10 +1,8 @@
 
-import 'dart:ffi';
-
 import 'package:demoapp/constants.dart';
-import 'package:demoapp/drawer/appreport.dart';
 import 'package:demoapp/drawer/helpandsupport.dart';
 import 'package:demoapp/drawer/promodcode.dart';
+import 'package:demoapp/view/AppReports/appreport.dart';
 import 'package:demoapp/view/HomePage/HomeActivity.dart';
 import 'package:demoapp/view/Loyalti/loyality.dart';
 import 'package:demoapp/view/RateReview/RateAndReview.dart';
@@ -13,7 +11,6 @@ import 'package:demoapp/view/RidesPage/bid_ride_page.dart';
 import 'package:demoapp/view/Setting/Setting.dart';
 import 'package:demoapp/view/ShareApp/ShareApp.dart';
 import 'package:demoapp/view/TrackingPage/TrackingPage.dart';
-import 'package:demoapp/view/profile/Account_view.dart';
 import 'package:demoapp/view/profile/profile.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

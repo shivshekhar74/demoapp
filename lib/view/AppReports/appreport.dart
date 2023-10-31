@@ -1,14 +1,17 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-import '../constants.dart';
+import '../../constants.dart';
 
 class appreport extends StatefulWidget {
+  const appreport({super.key});
+
   @override
   _SendFeedbackPageState createState() => _SendFeedbackPageState();
 }
 
 class _SendFeedbackPageState extends State<appreport> {
+
+
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
@@ -23,7 +26,7 @@ class _SendFeedbackPageState extends State<appreport> {
             color: Colors.black,
           ),
           // the App.build method, and use it to set our appbar title.
-          title: Text(
+          title: const Text(
             "App Reports",
             style: TextStyle(color: Colors.black,  fontFamily: "FontMain",fontWeight: FontWeight.bold),
           ),
@@ -63,11 +66,11 @@ class _SendFeedbackPageState extends State<appreport> {
                                     padding: const EdgeInsets.all(8.0),
                                     child: Column(
                                       children: [
-                                        SizedBox(
+                                        const SizedBox(
                                           height: 40,
                                         ),
                                         Padding(
-                                          padding: EdgeInsets.only(
+                                          padding: const EdgeInsets.only(
                                               left: 15, right: 15, bottom: 5),
                                           child: Center(
                                             child: Text("Explain Briefly",
@@ -78,32 +81,38 @@ class _SendFeedbackPageState extends State<appreport> {
                                                     fontWeight: FontWeight.bold)),
                                           ),
                                         ),
-                                        SizedBox(
+                                        const SizedBox(
                                           height: 30,
                                         ),
                                         Padding(
                                           padding: const EdgeInsets.all(8.0),
-                                          child: TextField(
-                                            style: TextStyle(
-                                              fontSize: 16,
-                                              color: Colors.white,
-                                            ),
-                                            decoration: InputDecoration(
-                                              hintText: "    Your feedback",
-                                              alignLabelWithHint: true,
-                                              contentPadding: EdgeInsets.symmetric(
-                                                  vertical: 100.0),
-                                              hintStyle: TextStyle(
-                                                  fontSize: 13.0,
-                                                  fontFamily: "FontMain",
-                                                  color: Colors.white),
-                                              border: OutlineInputBorder(borderRadius:
-                                                BorderRadius.circular(15),
+                                          child: SizedBox(
+                                            height: 250.0,
+                                            child: TextField(
+                                              keyboardType: TextInputType.multiline,
+                                              minLines: 1, // <-- SEE HERE
+                                              maxLines: 10,
+                                              style: const TextStyle(
+                                                fontSize: 16,
+                                                color: Colors.white,
+                                              ),
+                                              decoration: InputDecoration(
+                                                hintText: "    Your feedback",
+                                                alignLabelWithHint: true,
+                                                hintStyle: const TextStyle(
+                                                    fontSize: 13.0,
+                                                    fontFamily: "FontMain",
+                                                    color: Colors.white),
+                                                border: OutlineInputBorder(borderRadius:
+                                                  BorderRadius.circular(15),
+                                                ),
                                               ),
                                             ),
                                           ),
+
+
                                         ),
-                                        Row(
+                                        const Row(
                                           mainAxisAlignment: MainAxisAlignment.end,
                                           children: [
                                             Text(

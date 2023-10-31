@@ -28,8 +28,7 @@ class _profileState extends State<Account_view> {
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
-    AccountViewController AccountViewControllerobj = Get.put(AccountViewController());
-
+    final AccountViewController AccountViewControllerobj = Get.put(AccountViewController());
     return Scaffold(
       backgroundColor: primary_black,
       extendBodyBehindAppBar: true,
@@ -78,9 +77,10 @@ class _profileState extends State<Account_view> {
                 margin: EdgeInsets.only(
                     top: size.height * 0.08, left: 20, right: 20),
 
-                child: Obx(() {
-                  return AccountViewControllerobj.isLoading.value
-                      ? Center(child: CircularProgressIndicator()):
+                child:Obx(() {
+
+                  return AccountViewControllerobj.isLoading.value ==true?const Center(child: CircularProgressIndicator())
+                      : AccountViewControllerobj.UserData_obj!.data.fullName == ""?const Center(child: CircularProgressIndicator()):
                   Column(
                     children: [
                       Text(
@@ -322,6 +322,7 @@ class _profileState extends State<Account_view> {
                         ),
                       ),
                     ],
+
                   );
                 }),
               ),
