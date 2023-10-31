@@ -62,7 +62,7 @@ class _profileState extends State<profile> {
               height: size.height * 0.62,
               width: size.height * 0.9,
               margin:
-                  EdgeInsets.only(left: 20, right: 20, top: size.height * 0.25),
+              EdgeInsets.only(left: 20, right: 20, top: size.height * 0.25),
               decoration: const BoxDecoration(
                 color: grey_back,
                 borderRadius: BorderRadius.all(Radius.circular(30)),
@@ -184,8 +184,7 @@ class _profileState extends State<profile> {
                     height: 80,
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(80),
-                      child: Image.network(
-                        'https://oflutter.com/wp-content/uploads/2021/02/girl-profile.png',
+                      child: Image.asset('assets/images/dummyprofile.png',
                         fit: BoxFit.cover,
                       ),
                     ),
@@ -193,19 +192,26 @@ class _profileState extends State<profile> {
                 ],
               ),
             ),
-            Container(
-              width: 20,
-              height: 20,
-              margin: EdgeInsets.only(
-                  left: size.height * 0.26, top: size.height * 0.28),
-              decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(80), color: Colors.white),
-              child: const Icon(
-                Icons.add,
-                color: Colors.black87,
-                size: 20,
+            GestureDetector(
+              onTap: (){
+                ProfileControllerobj.alertShow(context,"test");
+
+              },
+              child: Container(
+                width: 20,
+                height: 20,
+                margin: EdgeInsets.only(
+                    left: size.height * 0.26, top: size.height * 0.28),
+                decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(80), color: Colors.white),
+                child: const Icon(
+                  Icons.add,
+                  color: Colors.black87,
+                  size: 20,
+                ),
               ),
             ),
+
             Container(
               margin: EdgeInsets.only(top: size.height * 0.82),
               child: Align(
@@ -219,13 +225,13 @@ class _profileState extends State<profile> {
                     borderRadius: BorderRadius.circular(20),
                   ),
                   onPressed: () {
-                     String fullName=cltFullName.text.toString();
-                     String emailId=cltEmailId.text.toString();
-                     String phoneNumber=cltphoneNumber.text.toString();
-                     String password=cltpassword.text.toString();
-                     String confirmpassword=cltconfirmpassword.text.toString();
+                    String fullName=cltFullName.text.toString();
+                    String emailId=cltEmailId.text.toString();
+                    String phoneNumber=cltphoneNumber.text.toString();
+                    String password=cltpassword.text.toString();
+                    String confirmpassword=cltconfirmpassword.text.toString();
 
-                     ProfileControllerobj.nextClick(context,fullName,emailId,phoneNumber,password,confirmpassword);
+                    ProfileControllerobj.nextClick(context,fullName,emailId,phoneNumber,password,confirmpassword);
 
                   },
                   child: SizedBox(

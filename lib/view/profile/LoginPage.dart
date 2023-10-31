@@ -66,7 +66,7 @@ class _profileState extends State<LoginPage> {
                             fontFamily: "FontMain"),
                       ),
                       Text(
-                        "Plese login to continue",
+                        "Please login to continue",
                         textAlign: TextAlign.left,
                         style: TextStyle(
                             color: Colors.black,
@@ -337,8 +337,7 @@ class _profileState extends State<LoginPage> {
                                     fontFamily: "FontMain")),
                             GestureDetector(
                               onTap: () {
-                                Get.toNamed("/profile",
-                                    arguments: ['parameter1', 'parameter2']);
+                                Get.toNamed("/profile", arguments: ['parameter1', 'parameter2']);
                               },
                               child: const Text("Sign up here",
                                   style: TextStyle(

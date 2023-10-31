@@ -24,6 +24,7 @@ import 'package:demoapp/view/bookForFuture/bookforfuture.dart';
 import 'package:demoapp/view/profile/Account_view.dart';
 import 'package:demoapp/view/profile/LoginPage.dart';
 import 'package:demoapp/view/profile/profile.dart';
+import 'package:demoapp/view/profile/updateProfile/UpdateProfile.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -71,7 +72,7 @@ class MyApp extends StatelessWidget {
         GetPage(name: "/HomeActivity", page: () => HomeActivity()),
         GetPage(name: "/RidesPage", page: () => RidesPage()),
         GetPage(name: "/BidARidesPage", page: () => BidARidesPage()),
-        GetPage(name: "/profile", page: () => profile()),
+        GetPage(name: "/UpdateProfile", page: () => UpdateProfile()),
         GetPage(name: "/loyality", page: () => loyality()),
         GetPage(name: "/paymentmethord", page: () => paymentmethord()),
         GetPage(name: "/TrackingPage", page: () => TrackingPage()),
@@ -92,6 +93,7 @@ class MyApp extends StatelessWidget {
         GetPage(name: "/Account_view", page: () => Account_view()),
         GetPage(name: "/ConfirmTripStart", page: () => ConfirmTripStart()),
         GetPage(name: "/CompleteTrip", page: () => CompleteTrip()),
+        GetPage(name: "/profile", page: () => profile()),
 
       ],
     );

@@ -15,4 +15,9 @@ class ApiConstants {
 
   static String todayTask = LexbaseUrl+'addRate';
   static String allTask = LexbaseUrl+'addRate';
+
+
+  static String multipart = 'https://ridewithlex.com/api/';
+  static String multipartdd = multipart + 'maltipartdd';
+
 }
