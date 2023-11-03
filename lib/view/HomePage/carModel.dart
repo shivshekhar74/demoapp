@@ -37,7 +37,6 @@ class Datum {
   String totalCustomer;
   String totalBag;
   String date;
-  String fullName;
 
   Datum({
     required this.id,
@@ -48,7 +47,6 @@ class Datum {
     required this.totalCustomer,
     required this.totalBag,
     required this.date,
-    required this.fullName,
   });
 
   factory Datum.fromJson(Map<String, dynamic> json) => Datum(
@@ -60,7 +58,6 @@ class Datum {
     totalCustomer: json["total_customer"],
     totalBag: json["total_bag"],
     date: json["date"],
-    fullName: json["full_name"],
   );
 
   Map<String, dynamic> toJson() => {
@@ -72,6 +69,5 @@ class Datum {
     "total_customer": totalCustomer,
     "total_bag": totalBag,
     "date": date,
-    "full_name": fullName,
   };
 }

@@ -240,10 +240,10 @@ class UpdateProfileController extends GetxController {
         // we set up a container inside which
         // Returning SizedBox instead of a Container
         return SizedBox(
-          height: 200,
+          height: 120,
           child: Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: <Widget>[
                 OutlinedButton(
                   child: Text("Camera"),
@@ -259,7 +259,7 @@ class UpdateProfileController extends GetxController {
                   },
                 ),
                 const SizedBox(
-                  height: 10,
+                  width: 30,
                 ),
                 OutlinedButton(
                   child: Text("Gallery"),
@@ -284,7 +284,7 @@ class UpdateProfileController extends GetxController {
 
   Future getImageCamera(String title) async {
     final ImagePicker pickedFile = ImagePicker();
-    final img = await pickedFile.pickImage(source: ImageSource.camera);
+    final img = await pickedFile.pickImage(source: ImageSource.camera,imageQuality: 20);
     if (img != null) {
       imgPick.value = img.path;
       cameraupload(img.path, title);
@@ -295,7 +295,7 @@ class UpdateProfileController extends GetxController {
 
   Future getImageGallery(String title) async {
     final ImagePicker pickedFile = ImagePicker();
-    final img = await pickedFile.pickImage(source: ImageSource.gallery);
+    final img = await pickedFile.pickImage(source: ImageSource.gallery,imageQuality: 20);
     if (img != null) {
       imgPick.value = img.path;
       galleryupload(img.path, title);

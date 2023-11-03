@@ -87,6 +87,8 @@ dependencies:
   location: ^5.0.0
   slider_button: ^2.0.0
   flutter_phone_direct_caller: ^2.1.1
+  social_share: ^2.3.1
+  share_plus: ^7.2.1
 
 
 

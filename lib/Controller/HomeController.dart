@@ -10,7 +10,7 @@ import 'package:http/http.dart' as http;
 import 'package:uuid/uuid.dart';
 
 class HomeController extends GetxController implements GetxService {
-  var tabIndex = 2.obs;
+  var tabIndex = 0.obs;
   RxString TITLE = 'HOME'.obs;
   late List<PickupLocation> PickupLocation_ = [];
   var isLoading = false.obs;

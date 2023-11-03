@@ -30,6 +30,7 @@ class UserData {
 
 class Data {
   int uid;
+  String profileImage;
   String fullName;
   String email;
   String phone;
@@ -39,6 +40,7 @@ class Data {
 
   Data({
     required this.uid,
+    required this.profileImage,
     required this.fullName,
     required this.email,
     required this.phone,
@@ -49,6 +51,7 @@ class Data {
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
     uid: json["uid"],
+    profileImage: json["profile_image"],
     fullName: json["full_name"],
     email: json["email"],
     phone: json["phone"],
@@ -59,6 +62,7 @@ class Data {
 
   Map<String, dynamic> toJson() => {
     "uid": uid,
+    "profile_image": profileImage,
     "full_name": fullName,
     "email": email,
     "phone": phone,

@@ -1,9 +1,10 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:demoapp/Getx/api/ApiConstants.dart';
 import 'package:demoapp/SharedPref.dart';
+import 'package:demoapp/view/profile/UserData.dart';
 import 'package:demoapp/view/profile/userModel.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
@@ -13,9 +14,12 @@ class ProfileController extends GetxController {
   var items = [].obs;
   var isLoading = false.obs;
   UserModel? UserModelobj;
+  UserData? UserData_obj;
   var userid_;
   RxString imgPick = "".obs;
-  String title="";
+  String title = "";
+  File imagePath = File("");
+  var finalpath = "";
 
   ///****Validation****//
   RxString fullName = "".obs;
@@ -24,8 +28,8 @@ class ProfileController extends GetxController {
       password = "".obs,
       confirmpassword = "".obs;
 
-  void nextClick(BuildContext context,String fullNameValue, emailIdvalue, phoneNumbervalue,
-      passwordvalue, confirmpasswordvalue) {
+  void nextClick(BuildContext context, String fullNameValue, emailIdvalue,
+      phoneNumbervalue, passwordvalue, confirmpasswordvalue) {
     fullName.value = fullNameValue;
     emailID.value = emailIdvalue;
     phoneNumber.value = phoneNumbervalue;
@@ -63,10 +67,14 @@ class ProfileController extends GetxController {
       validationAlert("password mismatch");
       return;
     }
-    registrationOfuser(context,fullNameValue, emailIdvalue, phoneNumbervalue,
-        passwordvalue, confirmpasswordvalue);
+    if (imgPick.value == "") {
+      validationAlert("Kindly select profile photo");
+      return;
+    }
 
+    customerRegistration(context, fullNameValue, emailIdvalue, phoneNumbervalue, passwordvalue, confirmpasswordvalue, finalpath);
   }
+
   @override
   void onInit() {
     super.onInit();
@@ -77,218 +85,50 @@ class ProfileController extends GetxController {
     super.dispose();
   }
 
-  Future<void> registrationOfuser(
-  BuildContext context,
-    String full_name,
-    String email,
-    String phone,
-    String password,
-    String confirmpasswordvalue,
-  ) async {
+
+  Future<void> customerRegistration(BuildContext context, String fullName, String email, String phone, String password, String confirmPassword, String file) async {
     try {
       isLoading(true);
-      var jsonResponse;
-      Map data = {
-        "full_name": full_name,
-        "email": email,
-        "phone": phone,
-        "password": password,
-        "confirm_password": confirmpasswordvalue
-      };
-      var url = ApiConstants.Lexregister;
-      String body = json.encode(data);
-      var response = await http.post(Uri.parse(url),
-          body: body, headers: {'Content-Type': 'application/json'});
-
-      if (response.statusCode == 200) {
-        jsonResponse = json.decode(response.body.toString());
-        String jsonTutorial = jsonEncode(jsonResponse);
-        var respo = jsonDecode(jsonTutorial);
-        String status = respo['status'].toString();
-        if (status == "404") {
-          String error = respo['error'].toString();
-          Get.showSnackbar(
-            GetSnackBar(
-              title: "ERROR",
-              message: error,
-              duration: Duration(seconds: 3),
-            ),
-          );
-        } else {
-          UserModelobj = UserModel.fromJson(jsonResponse);
-          var uid = UserModelobj?.uid.toString();
-          var message = UserModelobj?.message.toString();
-          Get.showSnackbar(
-            GetSnackBar(
-              title: "User registered successfully ",
-              message: "User ID -${uid!}",
-              duration: const Duration(seconds: 3),
-            ),
-          );
-          SharedPref.setcustmerid(int.parse(uid));
-          Navigator.of(context) .pushNamedAndRemoveUntil("/navmain", (route) => false);
-
-        }
-      } else {
-        Get.showSnackbar(
-          const GetSnackBar(
-            title: "Error",
-            message: 'error fetching data',
-            duration: Duration(seconds: 3),
-          ),
-        );
-      }
-    } catch (e) {
-      GetSnackBar(
-        title: "Error",
-        message: 'Error while getting data is $e',
-        duration: const Duration(seconds: 3),
-      );
-    } finally {
-      isLoading(false);
-    }
-  }
-
-  Future<void> getuserdetails(
-      String full_name,
-      String email,
-      String phone,
-      String password,
-      String confirmpasswordvalue,
-      ) async {
-    try {
-      isLoading(true);
-      var jsonResponse;
-      Map data = {
-        "full_name": full_name,
-        "email": email,
-        "phone": phone,
-        "password": password,
-        "confirm_password": confirmpasswordvalue
-      };
-      var url = ApiConstants.Lexregister;
-      String body = json.encode(data);
-      var response = await http.post(Uri.parse(url),
-          body: body, headers: {'Content-Type': 'application/json'});
-
-      if (response.statusCode == 200) {
-        jsonResponse = json.decode(response.body.toString());
-
-        UserModelobj = UserModel.fromJson(jsonResponse);
-        var uid = UserModelobj?.uid.toString();
-        var message = UserModelobj?.message.toString();
-        Get.showSnackbar(
-          GetSnackBar(
-            title: "User registered successfully ",
-            message: "User ID -${uid!}",
-            duration: const Duration(seconds: 3),
-          ),
-        );
-        SharedPref.setcustmerid(int.parse(uid));
-      } else {
-        Get.showSnackbar(
-          const GetSnackBar(
-            title: "Error",
-            message: 'error fetching data',
-            duration: Duration(seconds: 3),
-          ),
-        );
-      }
-    } catch (e) {
-      GetSnackBar(
-        title: "Error",
-        message: 'Error while getting data is $e',
-        duration: const Duration(seconds: 3),
-      );
-    } finally {
-      isLoading(false);
-    }
-    update();
-  }
-
-  fetchuserData(String id) async {
-    try {
-      isLoading(true);
-      var url = ApiConstants.userDetails+id;
-      http.Response response = await http.get(
-          Uri.parse(url));
-      if (response.statusCode == 200) {
-        var result = jsonDecode(response.body.toString());
-        Get.showSnackbar(
-          GetSnackBar(
-            title: "Error",
-            message: result.toString(),
-            duration: const Duration(seconds: 3),
-          ),
-        );
-      } else {
-        Get.showSnackbar(
-          GetSnackBar(
-            title: "Error",
-            message: 'error fetching data',
-            duration: const Duration(seconds: 3),
-          ),
-        );
-      }
-    } catch (e) {
-      GetSnackBar(
-        title: "Error",
-        message: 'Error while getting data is $e',
-        duration: const Duration(seconds: 3),
-      );
-    } finally {
-      isLoading(false);
-    }
-    update();
-  }
-
-
-  //// Profile
-  Future<void> galleryupload(String file, String title) async {
-    try {
-      isLoading(true);
-      var url = ApiConstants.multipartdd;
+      var url = ApiConstants.Lexregister.trim();
       var request = http.MultipartRequest('POST', Uri.parse(url));
-      request.fields.addAll({'title': '$title'});
-      request.files.add(await http.MultipartFile.fromPath('maltipart_file', file));
+      request.fields.addAll({
+        'full_name': fullName.trim(),
+        'email': email.trim(),
+        'phone': phone.trim(),
+        'password': password.trim(),
+        'confirm_password': confirmPassword.trim()
+      });
+      request.files.add(await http.MultipartFile.fromPath(
+          'profile_image', finalpath.removeAllWhitespace));
       http.StreamedResponse response = await request.send();
 
       if (response.statusCode == 200) {
         var result = await response.stream.bytesToString();
         validationAlert(result.toString());
+        var jsonResponse = json.decode(result);
+        UserModelobj = UserModel.fromJson(jsonResponse);
+        var uid = UserModelobj?.uid.toString();
+        var message = UserModelobj?.message.toString();
+        Get.showSnackbar(
+          const GetSnackBar(
+            title: "User registered successfully ",
+            message: "",
+            duration: Duration(seconds: 3),
+          ),
+        );
+        SharedPref.setcustmerid(int.parse(uid!));
+
+        Navigator.of(context).pushNamedAndRemoveUntil("/navmain", (route) => false);
+
       } else {
-        validationAlert(response.reasonPhrase.toString());
+        validationAlert("Error while getting data ");
       }
     } catch (e) {
-      validationAlert(e.toString());
+      validationAlert("Error while getting data is $e");
     } finally {
       isLoading(false);
     }
   }
-
-  Future<void> cameraupload(String file, String title) async {
-    try {
-      isLoading(true);
-      var url = ApiConstants.multipartdd;
-      var request = http.MultipartRequest(
-          'POST', Uri.parse(url));
-      request.fields.addAll({'title': '$title'});
-      request.files.add(await http.MultipartFile.fromPath('maltipart_file', file));
-      http.StreamedResponse response = await request.send();
-      if (response.statusCode == 200) {
-        var result = await response.stream.bytesToString();
-        print("resulr"+result);
-        validationAlert(result);
-      } else {
-        validationAlert(response.reasonPhrase.toString());
-      }
-    } catch (e) {
-      validationAlert(e.toString());
-    } finally {
-      isLoading(false);
-    }
-  }
-
   void alertShow(BuildContext context, String title) {
     showModalBottomSheet<void>(
       context: context,
@@ -296,16 +136,15 @@ class ProfileController extends GetxController {
         // we set up a container inside which
         // Returning SizedBox instead of a Container
         return SizedBox(
-          height: 200,
+          height: 120,
           child: Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: <Widget>[
                 OutlinedButton(
-                  child: Text("Camera"),
                   style: OutlinedButton.styleFrom(
                     primary: Colors.grey.shade800,
-                    side: BorderSide(
+                    side: const BorderSide(
                       color: Colors.black54,
                     ),
                   ),
@@ -313,15 +152,15 @@ class ProfileController extends GetxController {
                     Navigator.pop(context);
                     getImageCamera(title);
                   },
+                  child: const Text("Camera"),
                 ),
                 const SizedBox(
-                  height: 10,
+                  width: 30,
                 ),
                 OutlinedButton(
-                  child: Text("Gallery"),
                   style: OutlinedButton.styleFrom(
                     primary: Colors.grey.shade800,
-                    side: BorderSide(
+                    side: const BorderSide(
                       color: Colors.black54,
                     ),
                   ),
@@ -329,6 +168,7 @@ class ProfileController extends GetxController {
                     Navigator.pop(context);
                     getImageGallery(title);
                   },
+                  child: const Text("Gallery"),
                 ),
               ],
             ),
@@ -337,33 +177,30 @@ class ProfileController extends GetxController {
       },
     );
   }
-
   Future getImageCamera(String title) async {
+
     final ImagePicker pickedFile = ImagePicker();
-    final img = await pickedFile.pickImage(source: ImageSource.camera);
+    final img = await pickedFile.pickImage(source: ImageSource.camera,imageQuality: 20);
     if (img != null) {
       imgPick.value = img.path;
-      cameraupload(img.path, title);
+      finalpath = img.path;
+      imagePath =File(img.path);
     } else {
-      imgPick.value = "no image";
+      imgPick.value = "";
     }
   }
-
   Future getImageGallery(String title) async {
     final ImagePicker pickedFile = ImagePicker();
-    final img = await pickedFile.pickImage(source: ImageSource.gallery);
+    final img = await pickedFile.pickImage(source: ImageSource.gallery,imageQuality: 20);
     if (img != null) {
       imgPick.value = img.path;
-      galleryupload(img.path, title);
+      finalpath = img.path;
+      imagePath =File(img.path);
     } else {
-      imgPick.value = "no image";
+      imgPick.value = "";
     }
   }
 }
-
-
-
-
 
 void validationAlert(String mgs) {
   Get.showSnackbar(
@@ -381,4 +218,3 @@ bool isEmail(String em) {
   RegExp regExp = new RegExp(p);
   return regExp.hasMatch(em);
 }
-

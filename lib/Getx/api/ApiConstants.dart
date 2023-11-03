@@ -1,10 +1,12 @@
 class ApiConstants {
   static String baseUrl = 'https://reqres.in/api/';
   static String usersEndpoint = 'users?page=2';
+
+
   static String googleApi = 'AIzaSyAvu0uQmz4wQwGKs1ilGQR1lJSKGcijO6w';
 
-  static String LexbaseUrl = 'http://ridewithlex.com/api/';
-  static String img_baseurl = 'http://ridewithlex.com/public/uploads/car_image/';
+  static String LexbaseUrl = 'https://ridewithlex.com/api/';
+  static String img_baseurl = 'https://ridewithlex.com/public/uploads/car_image/';
   static String Lexregister = LexbaseUrl+'register';
   static String userDetails = LexbaseUrl+'userDetails/';
   static String addCarDetail = LexbaseUrl+'addCarDetail';
@@ -12,12 +14,13 @@ class ApiConstants {
   static String custumerlogin = LexbaseUrl+'custumerlogin';
   static String bookFuture = LexbaseUrl+'bookFuture';
   static String addRate = LexbaseUrl+'addRate';
-
   static String todayTask = LexbaseUrl+'addRate';
   static String allTask = LexbaseUrl+'addRate';
 
-
   static String multipart = 'https://ridewithlex.com/api/';
   static String multipartdd = multipart + 'maltipartdd';
+
+  static String imgviewbasepath = 'https://ridewithlex.com/public/uploads/profile_image/';
+
 
 }

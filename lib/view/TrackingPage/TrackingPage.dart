@@ -14,6 +14,7 @@ class TrackingPage extends StatefulWidget {
 }
 
 class _TrackingPageState extends State<TrackingPage> {
+  final orderId = TextEditingController();
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
@@ -134,16 +135,19 @@ class _TrackingPageState extends State<TrackingPage> {
                                               horizontal: 10,
                                             ),
                                             child: TextFormField(
-                                              controller:
-                                              TextEditingController(),
+                                              style: const TextStyle(
+                                                fontSize: 16,
+                                                color: Colors.white,
+                                              ),
+                                              keyboardType: TextInputType.number,
+                                              controller: orderId,
                                               decoration: const InputDecoration(
                                                 border: InputBorder.none,
-                                                hintText:
-                                                "Enter Your Order Number",
+                                                hintText: "Enter Your Order Number",
                                                 hintStyle: TextStyle(
                                                   color: Colors.white38,
                                                   fontFamily: "FontMain",
-                                                  fontSize: 12,
+                                                  fontSize: 13,
                                                 ),
                                               ),
                                             ),
@@ -168,7 +172,9 @@ class _TrackingPageState extends State<TrackingPage> {
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(20),
                               ),
-                              onPressed: () {},
+                              onPressed: () {
+
+                              },
                               child: const Text(
                                 "Track",
                                 textAlign: TextAlign.left,
@@ -216,6 +222,7 @@ class _TrackingPageState extends State<TrackingPage> {
                                     horizontal: 8,
                                     vertical: 0,
                                   ),
+
                                   child: ListView.builder(
                                     physics:
                                     const AlwaysScrollableScrollPhysics(),
@@ -294,7 +301,7 @@ class _TrackingPageState extends State<TrackingPage> {
                                                         children:  [
                                                           Text(
                                                             TrackingControllerobj.openseaModel.data[index].firstName,
-                                                            style: TextStyle(
+                                                            style: const TextStyle(
                                                               color:
                                                               Colors.white,
                                                               fontSize: 12,
@@ -307,7 +314,7 @@ class _TrackingPageState extends State<TrackingPage> {
                                                           Text(
                                                             TrackingControllerobj.openseaModel.data[index].email,
                                                             // textAlign: TextAlign.left,
-                                                            style: TextStyle(
+                                                            style: const TextStyle(
                                                               color:
                                                               Colors.white,
                                                               fontSize: 11,
@@ -319,8 +326,7 @@ class _TrackingPageState extends State<TrackingPage> {
                                                       ),
                                                       const Spacer(),
                                                       const Icon(
-                                                        Icons
-                                                            .chevron_right_rounded,
+                                                        Icons.chevron_right_rounded,
                                                         color: Colors.white,
                                                         size: 40,
                                                       ),

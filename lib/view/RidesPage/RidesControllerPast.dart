@@ -7,7 +7,7 @@ import 'package:http/http.dart' as http;
 class RidesControllerPast extends GetxController implements GetxService {
   RxString Title = 'Rides'.obs;
   RxInt selectedTile = 0.obs;
-  RxDouble slierCount = 75.0.obs;
+  RxInt slierCount = 0.obs;
   var isLoading = false.obs;
   late CustomerData allTaskModel;
   var dataSize = 0;

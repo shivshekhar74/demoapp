@@ -1,6 +1,9 @@
 import 'package:demoapp/constants.dart';
+import 'package:demoapp/view/ContactUs/CantactUsController.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 
 class ContactUs extends StatefulWidget {
   const ContactUs({Key? key}) : super(key: key);
@@ -10,6 +13,12 @@ class ContactUs extends StatefulWidget {
 }
 
 class _ContactUsState extends State<ContactUs> {
+  final cltFullName = TextEditingController();
+  final cltEmailId = TextEditingController();
+  final cltphoneNumber = TextEditingController();
+  final cltmessage = TextEditingController();
+  final CantactUsController CantactUsControllerobj = Get.put(CantactUsController());
+
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
@@ -71,7 +80,7 @@ class _ContactUsState extends State<ContactUs> {
                                     mainAxisAlignment: MainAxisAlignment.start,
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
-                                      Padding(
+                                      const Padding(
                                         padding: EdgeInsets.only(
                                             left: 15, right: 15, top: 15),
                                         child: Text("Your Name",
@@ -86,11 +95,14 @@ class _ContactUsState extends State<ContactUs> {
                                         child: SizedBox(
                                           height: 50.0,
                                           child: TextField(
-                                            style: TextStyle(
+                                            keyboardType: TextInputType.text,
+                                            controller: cltFullName,
+                                            style: const TextStyle(
+
                                                 fontSize: 16, color: Colors.white),
                                             decoration: InputDecoration(
                                               hintText: "Enter your name",
-                                              hintStyle: TextStyle(
+                                              hintStyle: const TextStyle(
                                                   fontSize: 13.0,
                                                   fontFamily: "FontMain",
                                                   color: Colors.white),
@@ -111,7 +123,7 @@ class _ContactUsState extends State<ContactUs> {
                                     mainAxisAlignment: MainAxisAlignment.start,
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
-                                      Padding(
+                                      const Padding(
                                         padding: EdgeInsets.only(
                                             left: 15, right: 15, bottom: 5),
                                         child: Text("Your Email",
@@ -126,11 +138,13 @@ class _ContactUsState extends State<ContactUs> {
                                         child: SizedBox(
                                           height: 50.0,
                                           child: TextField(
-                                            style: TextStyle(
+                                            keyboardType: TextInputType.emailAddress,
+                                            controller: cltEmailId,
+                                            style: const TextStyle(
                                                 fontSize: 16, color: Colors.white),
                                             decoration: InputDecoration(
                                               hintText: "Enter your email id",
-                                              hintStyle: TextStyle(
+                                              hintStyle: const TextStyle(
                                                   fontSize: 13.0,
                                                   fontFamily: "FontMain",
                                                   color: Colors.white),
@@ -151,7 +165,7 @@ class _ContactUsState extends State<ContactUs> {
                                     mainAxisAlignment: MainAxisAlignment.start,
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
-                                      Padding(
+                                      const Padding(
                                         padding: EdgeInsets.only(
                                             left: 15, right: 15, bottom: 5),
                                         child: Text("Phone Number",
@@ -166,11 +180,13 @@ class _ContactUsState extends State<ContactUs> {
                                         child: SizedBox(
                                           height: 50.0,
                                           child: TextField(
-                                            style: TextStyle(
+                                            keyboardType: TextInputType.number,
+                                            controller: cltphoneNumber,
+                                            style: const TextStyle(
                                                 fontSize: 16, color: Colors.white),
                                             decoration: InputDecoration(
                                               hintText: "Enter your phone no",
-                                              hintStyle: TextStyle(
+                                              hintStyle: const TextStyle(
                                                   fontSize: 13.0,
                                                   fontFamily: "FontMain",
                                                   color: Colors.white),
@@ -191,7 +207,7 @@ class _ContactUsState extends State<ContactUs> {
                                     mainAxisAlignment: MainAxisAlignment.start,
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
-                                      Padding(
+                                      const Padding(
                                         padding: EdgeInsets.only(
                                             left: 15, right: 15, bottom: 5),
                                         child: Text("Your Message",
@@ -204,25 +220,27 @@ class _ContactUsState extends State<ContactUs> {
                                       Padding(
                                         padding: const EdgeInsets.all(8.0),
                                         child: TextField(
-                                          style: TextStyle(
+                                          controller: cltmessage,
+                                          keyboardType: TextInputType.multiline,
+                                          minLines: 1, // <-- SEE HERE
+                                          maxLines: 10,
+                                          style: const TextStyle(
                                             fontSize: 16,
                                             color: Colors.white,
                                           ),
                                           decoration: InputDecoration(
-                                            hintText: "   Write your message here",
+                                            hintText: "    Write your message here",
                                             alignLabelWithHint: true,
-                                            contentPadding: EdgeInsets.symmetric(
-                                                vertical: 40.0),
-                                            hintStyle: TextStyle(
+                                            hintStyle: const TextStyle(
                                                 fontSize: 13.0,
                                                 fontFamily: "FontMain",
                                                 color: Colors.white),
-                                            border: OutlineInputBorder(
-                                              borderRadius:
-                                                  BorderRadius.circular(15),
+                                            border: OutlineInputBorder(borderRadius:
+                                            BorderRadius.circular(15),
                                             ),
                                           ),
                                         ),
+
                                       ),
                                     ],
                                   ),
@@ -240,7 +258,18 @@ class _ContactUsState extends State<ContactUs> {
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(20),
                             ),
-                            onPressed: () {},
+                            onPressed: () {
+
+                              String fullName=cltFullName.text.toString();
+                              String emailId=cltEmailId.text.toString();
+                              String phoneNumber=cltphoneNumber.text.toString();
+                              String message=cltmessage.text.toString();
+
+                              CantactUsControllerobj.nextClick(context,fullName,emailId,phoneNumber,message);
+
+
+
+                            },
                             child: const Text(
                               "SUBMIT",
                               textAlign: TextAlign.left,

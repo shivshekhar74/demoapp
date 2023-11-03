@@ -1,3 +1,4 @@
+import 'package:demoapp/Getx/api/ApiConstants.dart';
 import 'package:demoapp/SharedPref.dart';
 import 'package:demoapp/constants.dart';
 import 'package:demoapp/view/profile/AccountViewController.dart';
@@ -77,14 +78,14 @@ class _profileState extends State<Account_view> {
                 margin: EdgeInsets.only(
                     top: size.height * 0.08, left: 20, right: 20),
                 child: Obx(() {
-                  return AccountViewControllerobj.isLoading.value == true
+                  return AccountViewControllerobj.isLoading.value
                       ? const Center(child: CircularProgressIndicator())
-                      : AccountViewControllerobj.UserData_obj!.data.fullName == ""
+                      : AccountViewControllerobj.UserData_obj?.data.fullName==""
                           ? const Center(child: CircularProgressIndicator())
                           : Column(
                               children: [
                                 Text(
-                                  "Welcome, ${AccountViewControllerobj.UserData_obj!.data.fullName}",
+                                  "Welcome, ${AccountViewControllerobj.UserData_obj!.data.fullName.isEmpty}",
                                   textAlign: TextAlign.left,
                                   style: const TextStyle(
                                       color: Colors.white,
@@ -96,9 +97,7 @@ class _profileState extends State<Account_view> {
                                   height: 5,
                                 ),
                                 Text(
-                                  AccountViewControllerobj
-                                          .UserData_obj!.data.email ??
-                                      "",
+                                  AccountViewControllerobj.UserData_obj!.data.email,
                                   textAlign: TextAlign.left,
                                   style: const TextStyle(
                                       color: Colors.white,
@@ -139,8 +138,7 @@ class _profileState extends State<Account_view> {
                                               AccountViewControllerobj
                                                       .UserData_obj!
                                                       .data
-                                                      .fullName ??
-                                                  "",
+                                                      .fullName!,
                                               style: const TextStyle(
                                                   color: Colors.white,
                                                   fontFamily: "FontMain",
@@ -157,8 +155,6 @@ class _profileState extends State<Account_view> {
                                               onTap: () {
 
                                                 Get.toNamed("/UpdateProfile", arguments: ['parameter1', 'parameter2']);
-
-
 
                                               },
                                               child: const Row(
@@ -213,8 +209,7 @@ class _profileState extends State<Account_view> {
                                               AccountViewControllerobj
                                                       .UserData_obj!
                                                       .data
-                                                      .phone ??
-                                                  "",
+                                                      .phone!,
                                               style: const TextStyle(
                                                   color: Colors.white,
                                                   fontFamily: "FontMain",
@@ -253,7 +248,7 @@ class _profileState extends State<Account_view> {
                                 const SizedBox(
                                   height: 30,
                                 ),
-                                Text(
+                                const Text(
                                   "Your Payment Methord",
                                   textAlign: TextAlign.left,
                                   style: TextStyle(
@@ -262,7 +257,7 @@ class _profileState extends State<Account_view> {
                                       fontWeight: FontWeight.bold,
                                       fontSize: 16),
                                 ),
-                                SizedBox(
+                                const SizedBox(
                                   height: 10,
                                 ),
                                 Container(
@@ -294,7 +289,7 @@ class _profileState extends State<Account_view> {
                                       const SizedBox(
                                         width: 20,
                                       ),
-                                      Expanded(
+                                      const Expanded(
                                         child: Text(
                                           "************76",
                                           style: TextStyle(color: Colors.white),
@@ -312,7 +307,7 @@ class _profileState extends State<Account_view> {
                                                       'parameter2'
                                                     ]);
                                               },
-                                              child: Text(
+                                              child: const Text(
                                                 'Change',
                                                 style: TextStyle(
                                                   color: Colors.amber,
@@ -335,29 +330,37 @@ class _profileState extends State<Account_view> {
                 }),
               ),
             ),
+
             Container(
               height: size.height * 0.20,
               width: size.height * 0.9,
               margin: EdgeInsets.only(top: size.height * 0.20),
-              child: Column(
-                children: [
-                  SizedBox(
-                    width: 80,
-                    height: 80,
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(80),
-                      child: Image.asset(
-                        'assets/images/dummyprofile.png',
-                        fit: BoxFit.cover,
+              child: Obx(() {
+                return AccountViewControllerobj.isLoading.value
+                    ? const Center()
+                    : AccountViewControllerobj.UserData_obj?.data.profileImage==""
+                    ? const Center()
+                    : Column(
+                  children: [
+                    SizedBox(
+                      width: 80,
+                      height: 80,
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(80),
+                        child: Image.network(
+                          ApiConstants.imgviewbasepath+AccountViewControllerobj.UserData_obj!.data.profileImage,
+                          fit: BoxFit.cover,
+                        ),
                       ),
                     ),
-                  ),
-                ],
-              ),
+                  ],
+                );
+              }),
+
             ),
             GestureDetector(
               onTap: () {
-                AccountViewControllerobj.alertShow(context, "test");
+                Get.toNamed("/UpdateProfile", arguments: ['parameter1', 'parameter2']);
               },
               child: Container(
                 width: 20,

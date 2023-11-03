@@ -7,12 +7,13 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_phone_direct_caller/flutter_phone_direct_caller.dart';
 import 'package:flutter_polyline_points/flutter_polyline_points.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 class ConfirmTripStart extends StatefulWidget {
+  const ConfirmTripStart({super.key});
+
   @override
   _EndRides createState() => _EndRides();
 }
@@ -33,36 +34,34 @@ class _EndRides extends State<ConfirmTripStart> {
 
   LatLng startLocation = LatLng(pickulattidude, pickulongitude);
   LatLng endLocation = LatLng(droplattidude, droplongitude);
-
   double distance = 0.0;
 
+  @override
   void initState() {
     super.initState();
     markers.add(Marker(
       //add start location marker
       markerId: MarkerId(startLocation.toString()),
       position: startLocation, //position of marker
-      infoWindow: InfoWindow(
+      infoWindow: const InfoWindow(
         //popup info
         title: 'Starting Point ',
         snippet: 'Start Marker',
       ),
       icon: BitmapDescriptor.defaultMarker, //Icon for Marker
     ));
-
     markers.add(Marker(
       //add distination location marker
       markerId: MarkerId(endLocation.toString()),
       position: endLocation, //position of marker
-      infoWindow: InfoWindow(
+      infoWindow: const InfoWindow(
         //popup info
         title: 'Destination Point ',
         snippet: 'Destination Marker',
       ),
       icon: BitmapDescriptor.defaultMarker, //Icon for Marker
     ));
-
-    getDirections(); //fetch direction polylines from Google API
+    getDirections(); //fetch direction poly-lines from Google API
 
     super.initState();
   }
@@ -105,7 +104,7 @@ class _EndRides extends State<ConfirmTripStart> {
   }
 
   addPolyLine(List<LatLng> polylineCoordinates) {
-    PolylineId id = PolylineId("poly");
+    PolylineId id = const PolylineId("poly");
     Polyline polyline = Polyline(
       polylineId: id,
       color: Colors.deepPurpleAccent,
@@ -123,6 +122,8 @@ class _EndRides extends State<ConfirmTripStart> {
         cos(lat1 * p) * cos(lat2 * p) * (1 - cos((lon2 - lon1) * p)) / 2;
     return 12742 * asin(sqrt(a));
   }
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -244,7 +245,7 @@ class _EndRides extends State<ConfirmTripStart> {
                                 ),
                               ],
                             ),
-                            Column(
+                            const Column(
                               children: [
                                 Text(
                                   "Driver",
@@ -266,7 +267,7 @@ class _EndRides extends State<ConfirmTripStart> {
                           mainAxisAlignment: MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
+                            const Text(
                               "Please confirm pickup",
                               textAlign: TextAlign.left,
                               style: TextStyle(
@@ -276,7 +277,7 @@ class _EndRides extends State<ConfirmTripStart> {
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
-                            SizedBox(
+                            const SizedBox(
                               height: 13,
                             ),
                             Row(
@@ -288,7 +289,7 @@ class _EndRides extends State<ConfirmTripStart> {
                                       FlutterPhoneDirectCaller.callNumber(
                                           ConfirmTripStartControllerobj.phone);
                                     },
-                                    child: Row(
+                                    child: const Row(
                                       children: [
                                         Icon(Icons.call,
                                             size: 15, color: Colors.amber),
@@ -306,7 +307,7 @@ class _EndRides extends State<ConfirmTripStart> {
                                     ),
                                   ),
                                 ),
-                                Expanded(
+                                const Expanded(
                                   flex: 1,
                                   child: Row(
                                     children: [
@@ -332,7 +333,7 @@ class _EndRides extends State<ConfirmTripStart> {
                                       Get.toNamed("/HomeActivity",
                                           arguments: ['parameter1', 'parameter2']);
                                     },
-                                    child: Row(
+                                    child: const Row(
                                       children: [
                                         Icon(Icons.cancel,
                                             size: 15, color: Colors.amber),
@@ -355,7 +356,7 @@ class _EndRides extends State<ConfirmTripStart> {
                           ],
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         height: 30,
                       ),
                       MaterialButton(
@@ -380,11 +381,11 @@ class _EndRides extends State<ConfirmTripStart> {
                           ),
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         height: 10,
                       ),
-                      Text(
-                        "Please arrive within 05:00 mins",
+                       Text(
+                        "Please arrive within "+ConfirmTripStartControllerobj.driveTime,
                         textAlign: TextAlign.left,
                         style: TextStyle(
                           color: Colors.white,

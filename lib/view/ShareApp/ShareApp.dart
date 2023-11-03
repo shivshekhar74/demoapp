@@ -1,7 +1,7 @@
 import 'package:demoapp/constants.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-
+import 'package:share_plus/share_plus.dart';
 class ShareApp extends StatefulWidget {
   const ShareApp({Key? key}) : super(key: key);
 
@@ -66,7 +66,7 @@ class _ShareAppState extends State<ShareApp> {
             margin: EdgeInsets.only(top: size.height * 0.65),
             child: Column(
               children: [
-                Text(
+                const Text(
                   "Share Via",
                   style: TextStyle(color: Colors.white, fontSize: 18,fontFamily: "FontMain"),
                 ),
@@ -106,22 +106,30 @@ class _ShareAppState extends State<ShareApp> {
                 ),
 
                 ElevatedButton.icon(
-                  onPressed: () {},
-                  icon: Icon( // <-- Icon
+                  onPressed: () async {
+                    // _onShare method:
+                    final box = context.findRenderObject() as RenderBox?;
+                    await Share.share(
+                      "Download the app \n Click here - https://play.google.com/store/search?q=ola&c=apps",
+                      subject: "",
+                      sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size,
+                    );
+                  },
+                  icon: const Icon( // <-- Icon
                     Icons.share,
                     size: 24.0,
                     color: Colors.black,
                   ),
-                  label: Padding(
-                    padding: const EdgeInsets.only(left: 30,right: 30),
+                  label: const Padding(
+                    padding: EdgeInsets.only(left: 30,right: 30),
                     child: Text('Share Vai Link',style: TextStyle(fontSize:12,color: Colors.black,fontWeight: FontWeight.bold, fontFamily: "FontMain",),),
                   ),
                     style: ElevatedButton.styleFrom(
-                      primary: Colors.yellow, // background// foreground
+                      primary: Colors.yellow.shade700, // background// foreground
                     ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.all(20),
+                const Padding(
+                  padding: EdgeInsets.all(20),
                   child: Text("Share with your friend by taping share button",style: TextStyle(color: Colors.white, fontFamily: "FontMain",fontSize: 13),),
                 )
               ],

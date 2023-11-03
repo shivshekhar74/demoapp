@@ -1,6 +1,4 @@
 import 'dart:convert';
-
-import 'package:demoapp/Controller/BookingController.dart';
 import 'package:demoapp/Controller/HomeController.dart';
 import 'package:demoapp/Getx/api/ApiConstants.dart';
 import 'package:demoapp/SharedPref.dart';
@@ -62,7 +60,7 @@ class ConfirmPickupController extends GetxController {
     categoryId         = Get.find<HomeController>().categoryId.toString();
     carcategoryname    = Get.find<HomeController>().carcategoryname.toString();
     carcategorphoto    = Get.find<HomeController>().carcategorphoto.toString();
-    price              = argumentData[0].toStringAsFixed(2).toString();
+    price              = argumentData[0].toString();
     super.onInit();
   }
 

@@ -57,6 +57,8 @@ class _HomePageState extends State<HomePage> {
   @override
   void initState() {
     checkGps();
+    getLocation();
+
     super.initState();
   }
   checkGps() async {
@@ -88,7 +90,8 @@ class _HomePageState extends State<HomePage> {
       print("GPS Service is not enabled, turn on GPS location");
     }
   }
-    getLocation() async {
+
+  getLocation() async {
       position = await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high);
       print(position.longitude); //Output: 80.24599079
       print(position.latitude); //Output: 29.6593457
@@ -103,7 +106,7 @@ class _HomePageState extends State<HomePage> {
         //refresh UI
       });
 
-      LocationSettings locationSettings = LocationSettings(
+      LocationSettings locationSettings = const LocationSettings(
         accuracy: LocationAccuracy.high, //accuracy of the location data
         distanceFilter: 100, //minimum distance (measured in meters) a
         //device must move horizontally before an update event is generated;
@@ -186,8 +189,8 @@ class _HomePageState extends State<HomePage> {
 
   Widget MyDrawerList() {
     return Container(
-      color: Color(0xFFfff8e5),
-      padding: EdgeInsets.only(top: 15,),
+      color: const Color(0xFFfff8e5),
+      padding: const EdgeInsets.only(top: 15,),
       child: Column(
         // shows the list of menu drawer
         children: [
@@ -220,8 +223,8 @@ class _HomePageState extends State<HomePage> {
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: Container(
-              margin: EdgeInsets.only(top: 15,right: 70),
-              child: Align(
+              margin: const EdgeInsets.only(top: 15,right: 70),
+              child: const Align(
                 alignment: Alignment.bottomRight,
                 child: Text(
                   "    Version 1.1",

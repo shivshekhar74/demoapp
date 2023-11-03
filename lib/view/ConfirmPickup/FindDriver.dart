@@ -1,6 +1,5 @@
-import 'dart:async';
-import 'dart:convert';
 
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -9,6 +8,8 @@ import 'package:web_socket_channel/web_socket_channel.dart';
 import 'package:web_socket_channel/status.dart' as status;
 
 class FindDriver extends StatefulWidget {
+  const FindDriver({super.key});
+
   @override
   _EventsPageState createState() => _EventsPageState();
 }
@@ -22,7 +23,6 @@ class _EventsPageState extends State<FindDriver> {
     var channel = WebSocketChannel.connect(wsUrl);
     channel.stream.listen((message) {
       // channel.sink.close(status.goingAway);
-      print("result " + message);
       jsonResponse = json.decode(message);
       var response = jsonResponse['response'];
       var data = jsonResponse['data'];
@@ -31,7 +31,6 @@ class _EventsPageState extends State<FindDriver> {
           'data': jsonResponse['data'],
         });
       }
-
 
       else if(response == "driverBidBookingRequest_resp"){
         var data = jsonResponse['data'];
@@ -161,8 +160,8 @@ class _EventsPageState extends State<FindDriver> {
               Expanded(
                 flex: 6,
                 child: Container(
-                  margin: EdgeInsets.only(top: 90),
-                  decoration: BoxDecoration(
+                  margin: const EdgeInsets.only(top: 90),
+                  decoration: const BoxDecoration(
                     image: DecorationImage(
                       image: AssetImage("assets/images/SearchDriver.png"),
                       fit: BoxFit.cover,

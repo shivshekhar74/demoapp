@@ -39,7 +39,7 @@ class _SendFeedbackPageState extends State<RateAndReview> {
           color: Colors.black,
         ),
         // the App.build method, and use it to set our appbar title.
-        title: Text(
+        title: const Text(
           "Rate & Review",
           style: TextStyle(
               color: Colors.black,
@@ -132,9 +132,9 @@ class _SendFeedbackPageState extends State<RateAndReview> {
                                         ),
                                       ],
                                     ),
-                                    child: Row(
+                                    child: const Row(
                                       children: [
-                                        const SizedBox(
+                                        SizedBox(
                                           width: 20,
                                         ),
                                         Expanded(

@@ -159,7 +159,7 @@ class BidARidesPage extends StatelessWidget {
                                 ),
                                 Obx(() {
                                   return Text(
-                                    Get.find<RidesController>().slierCount.value.round().toString(),
+                                    Get.find<RidesController>().slierCount.value.toInt().round().toString(),
                                     textAlign: TextAlign.center,
                                     style: const TextStyle(
                                       color: yellow_box_color,
@@ -262,7 +262,7 @@ class BidARidesPage extends StatelessWidget {
                           borderRadius: BorderRadius.circular(20),
                         ),
                         onPressed: () {
-                          Get.toNamed("/ConfirmPickup", arguments: [ Get.find<RidesController>().slierCount.value, 'parameter2']);
+                          Get.toNamed("/ConfirmPickup", arguments: [ Get.find<RidesController>().slierCount.value.toInt().round(), 'parameter2']);
                         },
                         child: const Text(
                           "Save",

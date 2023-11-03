@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:demoapp/constants.dart';
 import 'package:demoapp/view/profile/ProfileController.dart';
 import 'package:flutter/cupertino.dart';
@@ -62,7 +64,7 @@ class _profileState extends State<profile> {
               height: size.height * 0.62,
               width: size.height * 0.9,
               margin:
-              EdgeInsets.only(left: 20, right: 20, top: size.height * 0.25),
+                  EdgeInsets.only(left: 20, right: 20, top: size.height * 0.25),
               decoration: const BoxDecoration(
                 color: grey_back,
                 borderRadius: BorderRadius.all(Radius.circular(30)),
@@ -72,7 +74,7 @@ class _profileState extends State<profile> {
                     top: size.height * 0.08, left: 20, right: 20),
                 child: Column(
                   children: [
-                    Text(
+                    const Text(
                       "Get on Board",
                       textAlign: TextAlign.left,
                       style: TextStyle(
@@ -84,14 +86,13 @@ class _profileState extends State<profile> {
                     TextFormField(
                       keyboardType: TextInputType.text,
                       controller: cltFullName,
-                      style: const TextStyle(
-                          color: Colors.white),
-                      decoration: InputDecoration(
-                        border: new UnderlineInputBorder(),
+                      style: const TextStyle(color: Colors.white),
+                      decoration: const InputDecoration(
+                        border: UnderlineInputBorder(),
                         enabledBorder: UnderlineInputBorder(
                           borderSide: BorderSide(color: Colors.white),
                         ),
-                        labelStyle: const TextStyle(
+                        labelStyle: TextStyle(
                             color: Colors.white,
                             fontSize: 13,
                             fontFamily: "FontMain"),
@@ -101,14 +102,13 @@ class _profileState extends State<profile> {
                     TextFormField(
                       keyboardType: TextInputType.emailAddress,
                       controller: cltEmailId,
-                      style: const TextStyle(
-                          color: Colors.white),
-                      decoration: InputDecoration(
-                        border: new UnderlineInputBorder(),
+                      style: const TextStyle(color: Colors.white),
+                      decoration: const InputDecoration(
+                        border: UnderlineInputBorder(),
                         enabledBorder: UnderlineInputBorder(
                           borderSide: BorderSide(color: Colors.white),
                         ),
-                        labelStyle: const TextStyle(
+                        labelStyle: TextStyle(
                             color: Colors.white,
                             fontSize: 13,
                             fontFamily: "FontMain"),
@@ -118,14 +118,13 @@ class _profileState extends State<profile> {
                     TextFormField(
                       keyboardType: TextInputType.number,
                       controller: cltphoneNumber,
-                      style: const TextStyle(
-                          color: Colors.white),
-                      decoration: InputDecoration(
-                        border: new UnderlineInputBorder(),
+                      style: const TextStyle(color: Colors.white),
+                      decoration: const InputDecoration(
+                        border: UnderlineInputBorder(),
                         enabledBorder: UnderlineInputBorder(
                           borderSide: BorderSide(color: Colors.white),
                         ),
-                        labelStyle: const TextStyle(
+                        labelStyle: TextStyle(
                             color: Colors.white,
                             fontSize: 13,
                             fontFamily: "FontMain"),
@@ -135,14 +134,13 @@ class _profileState extends State<profile> {
                     TextFormField(
                       keyboardType: TextInputType.visiblePassword,
                       controller: cltpassword,
-                      style: const TextStyle(
-                          color: Colors.white),
-                      decoration: InputDecoration(
-                        border: new UnderlineInputBorder(),
+                      style: const TextStyle(color: Colors.white),
+                      decoration: const InputDecoration(
+                        border: UnderlineInputBorder(),
                         enabledBorder: UnderlineInputBorder(
                           borderSide: BorderSide(color: Colors.white),
                         ),
-                        labelStyle: const TextStyle(
+                        labelStyle: TextStyle(
                             color: Colors.white,
                             fontSize: 13,
                             fontFamily: "FontMain"),
@@ -152,50 +150,49 @@ class _profileState extends State<profile> {
                     TextFormField(
                       keyboardType: TextInputType.visiblePassword,
                       controller: cltconfirmpassword,
-                      style: const TextStyle(
-                          color: Colors.white),
-                      decoration: InputDecoration(
-                        border: new UnderlineInputBorder(),
+                      style: const TextStyle(color: Colors.white),
+                      decoration: const InputDecoration(
+                        border: UnderlineInputBorder(),
                         enabledBorder: UnderlineInputBorder(
                           borderSide: BorderSide(color: Colors.white),
                         ),
-                        labelStyle: const TextStyle(
+                        labelStyle: TextStyle(
                             color: Colors.white,
                             fontSize: 13,
                             fontFamily: "FontMain"),
                         labelText: 'Confirm Password',
                       ),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: 15,
                     ),
                   ],
                 ),
               ),
             ),
-            Container(
-              height: size.height * 0.20,
-              width: size.height * 0.9,
-              margin: EdgeInsets.only(top: size.height * 0.20),
-              child: Column(
-                children: [
-                  SizedBox(
-                    width: 80,
-                    height: 80,
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(80),
-                      child: Image.asset('assets/images/dummyprofile.png',
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                  ),
-                ],
+            Center(
+              child: Container(
+                height:90,
+                width: 90,
+                margin: EdgeInsets.only(top: size.height * 0.20),
+                child: Obx(() {
+                  return ProfileControllerobj.imgPick.value == "" ? Center(
+                          child: Image.asset('assets/images/dummyprofile.png',
+                          fit: BoxFit.cover,
+                        ))
+                      : Container(
+                          decoration: BoxDecoration(
+                              color: Colors.grey,
+                              shape: BoxShape.circle,
+                              image: DecorationImage(
+                                  image: FileImage(ProfileControllerobj.imagePath),
+                                  fit: BoxFit.cover)));
+                }),
               ),
             ),
             GestureDetector(
-              onTap: (){
-                ProfileControllerobj.alertShow(context,"test");
-
+              onTap: () {
+                ProfileControllerobj.alertShow(context, "test");
               },
               child: Container(
                 width: 20,
@@ -203,7 +200,8 @@ class _profileState extends State<profile> {
                 margin: EdgeInsets.only(
                     left: size.height * 0.26, top: size.height * 0.28),
                 decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(80), color: Colors.white),
+                    borderRadius: BorderRadius.circular(80),
+                    color: Colors.white),
                 child: const Icon(
                   Icons.add,
                   color: Colors.black87,
@@ -216,7 +214,6 @@ class _profileState extends State<profile> {
               margin: EdgeInsets.only(top: size.height * 0.82),
               child: Align(
                 alignment: Alignment.bottomCenter,
-
                 child: MaterialButton(
                   color: yellow_box_color,
                   height: 45,
@@ -225,14 +222,14 @@ class _profileState extends State<profile> {
                     borderRadius: BorderRadius.circular(20),
                   ),
                   onPressed: () {
-                    String fullName=cltFullName.text.toString();
-                    String emailId=cltEmailId.text.toString();
-                    String phoneNumber=cltphoneNumber.text.toString();
-                    String password=cltpassword.text.toString();
-                    String confirmpassword=cltconfirmpassword.text.toString();
+                    String fullName = cltFullName.text.toString();
+                    String emailId = cltEmailId.text.toString();
+                    String phoneNumber = cltphoneNumber.text.toString();
+                    String password = cltpassword.text.toString();
+                    String confirmpassword = cltconfirmpassword.text.toString();
 
-                    ProfileControllerobj.nextClick(context,fullName,emailId,phoneNumber,password,confirmpassword);
-
+                    ProfileControllerobj.nextClick(context, fullName, emailId,
+                        phoneNumber, password, confirmpassword);
                   },
                   child: SizedBox(
                     width: size.width * 0.6,

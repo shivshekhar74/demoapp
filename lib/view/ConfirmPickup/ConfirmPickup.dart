@@ -69,7 +69,6 @@ class _SendFeedbackPageState extends State<ConfirmPickup> {
             (1 - cos((lon2 - lon1) * p)) / 2;
     return 12742 * asin(sqrt(a));
   }
-
   void calculateDriveTime() async {
     try {
       final duration = await getDriveTime(startLocation.latitude,startLocation.longitude,endLocation.latitude, endLocation.longitude);
@@ -218,7 +217,7 @@ class _SendFeedbackPageState extends State<ConfirmPickup> {
                     Center(
                       child: Container(
                         height: size.height * 0.55,
-                        decoration: BoxDecoration(
+                        decoration: const BoxDecoration(
                           color: Colors.black,
                           borderRadius: BorderRadius.only(topRight: Radius.circular(30),topLeft:  Radius.circular(30)),
                         ),
@@ -339,7 +338,7 @@ class _SendFeedbackPageState extends State<ConfirmPickup> {
                                           child: Text("Make Payment",style: TextStyle(color: Colors.white),)),
                                     ),
 
-                                    SizedBox(
+                                    const SizedBox(
                                       child: Align(
                                         alignment: Alignment.topRight,
                                         child: Center(
@@ -358,7 +357,7 @@ class _SendFeedbackPageState extends State<ConfirmPickup> {
                                   ],
                                 ),
                               ),
-                              SizedBox(
+                              const SizedBox(
                                 height: 10,
                               ),
                               MaterialButton(

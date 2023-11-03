@@ -1,19 +1,24 @@
 import 'dart:convert';
+import 'dart:math';
 
+import 'package:demoapp/Getx/api/ApiConstants.dart';
 import 'package:demoapp/constants.dart';
 import 'package:get/get.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:http/http.dart' as http;
 import 'package:web_socket_channel/web_socket_channel.dart';
 
 class ConfirmTripStartController extends GetxController {
   //**
-  String customer_name = "",phone="",email="",distance="";
+  String customer_name = "", phone = "", email = "", distance = "";
   var items = [].obs;
   var isLoading = false.obs;
   var driverRequest;
   var channel;
   var jsonString;
-  var jsonResponse;
+  var jsonResponse,driveTime="";
+
+
   ///****Validation****//
   RxString password = "".obs;
 
@@ -21,7 +26,7 @@ class ConfirmTripStartController extends GetxController {
   void onInit() {
     super.onInit();
     var data = Get.arguments['data'] ?? "";
-    if(data!="") {
+    if (data != "") {
       customer_name = data['driver_details']["full_name"].toString();
       phone = data['driver_details']["phone"].toString();
       distance = data["distance"].toString();
@@ -29,15 +34,59 @@ class ConfirmTripStartController extends GetxController {
       d_idshow = data["d_id"].toString();
       drivernameShow = customer_name;
       phoneshow = phone;
+
+      var latitude1 = double.parse(data['driver_details']["latitude"].toString());
+      var longitude1 = double.parse( data['driver_details']["longitude"].toString());
+
+      var  latitude2 = double.parse(data["customer_latitude"].toString());
+      var  longitude2 = double.parse(data["customer_longitude"].toString());
+
+      calculateDriveTime(latitude1,longitude1,latitude2,longitude2);
     }
+  }
+
+  void calculateDriveTime( double latitude1,double longitude1,double latitude2,double longitude2) async {
+    try {
+      final duration = await getDriveTime(latitude1,longitude1,latitude2, longitude2);
+      final now = Duration(seconds: duration);
+      driveTime =  _printDuration(now);
+      TotaldriveTime = driveTime;
+
+    } catch (e) {
+      print("Error: $e");
+    }
+  }
+  String _printDuration(Duration duration) {
+    String negativeSign = duration.isNegative ? '-' : '';
+    String twoDigits(int n) => n.toString().padLeft(2, "0");
+    String twoDigitMinutes = twoDigits(duration.inMinutes.remainder(60).abs());
+    String twoDigitSeconds = twoDigits(duration.inSeconds.remainder(60).abs());
+    return "$negativeSign${twoDigits(duration.inHours)}:$twoDigitMinutes:$twoDigitSeconds";
+  }
+  Future<int> getDriveTime(double startLat, double startLng, double endLat, double endLng) async {
+    final apiKey = ApiConstants.googleApi; // Replace with your API key
+    final url = "https://maps.googleapis.com/maps/api/directions/json?origin=$startLat,$startLng&destination=$endLat,$endLng&key=$apiKey";
+
+    final response = await http.get(Uri.parse(url));
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body);
+      final routes = data['routes'] as List;
+      if (routes.isNotEmpty) {
+        final legs = routes[0]['legs'] as List;
+        if (legs.isNotEmpty) {
+          final duration = legs[0]['duration']['value'] as int;
+          return duration;
+        }
+      }
+    }
+
+    throw Exception('Failed to fetch drive time');
   }
 
   @override
   void dispose() {
     super.dispose();
   }
-
-
 }
 
 void validationAlert(String mgs) {

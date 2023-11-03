@@ -48,14 +48,14 @@ class HomeActivity extends StatelessWidget {
             color: Colors.white,
           ),
         ],
-        index: 2,
+        index: 0,
         onTap: (index) {
           Get.find<HomeController>().changeTabIndex(index);
         },
       ),
       body: Obx(() => [
             const Home1(),
-            RidesPage(),
+            const RidesPage(),
             const Account_view(),
           ][Get.find<HomeController>().tabIndex.value]),
     );
@@ -69,11 +69,13 @@ class Home1 extends StatefulWidget {
 }
 
 class _Home1 extends State<Home1> {
+
   @override
   void initState() {
     super.initState();
 
   }
+
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
@@ -98,7 +100,7 @@ class _Home1 extends State<Home1> {
                 children: [
                   Container(
                     height: size.height * 0.4,
-                    decoration: BoxDecoration(
+                    decoration: const BoxDecoration(
                       color: Colors.black,
                     ),
                     child: SizedBox(
@@ -107,35 +109,30 @@ class _Home1 extends State<Home1> {
                         child: GoogleMap(
                           initialCameraPosition: _kGoogle,
                           // on below line we are setting markers on the map
-                          markers: Set<Marker>.of(<Marker>[
-
+                          markers: <Marker>{
                             Marker(
-                                markerId: MarkerId('1'),
+                                markerId: const MarkerId('1'),
                                 icon: HomeController_obj.markerIcon,
                                 position: LatLng(lattidude, longitude),),
                             Marker(
-                                markerId: MarkerId('2'),
+                                markerId: const MarkerId('2'),
                                 icon: HomeController_obj.markerIcon,
-                                position: LatLng(lattidude - 0.002, longitude -0.002)),
+                                position: LatLng(lattidude + 0.002, longitude -0.002)),
 
                             Marker(
-                                markerId: MarkerId('3'),
+                                markerId: const MarkerId('3'),
                                 icon: HomeController_obj.markerIcon,
                                 position: LatLng(lattidude + 0.005, longitude + 0.005)),
                             Marker(
-                                markerId: MarkerId('3'),
+                                markerId: const MarkerId('3'),
                                 icon: HomeController_obj.markerIcon,
-                                position: LatLng(lattidude - 0.006, longitude - 0.006)),
+                                position: LatLng(lattidude - 0.006, longitude + 0.006)),
                             Marker(
-                                markerId: MarkerId('3'),
+                                markerId: const MarkerId('3'),
                                 icon: HomeController_obj.markerIcon,
-                                position: LatLng(lattidude + 0.003, longitude + 0.003)),
-                            Marker(
-                                markerId: MarkerId('3'),
-                                icon: HomeController_obj.markerIcon,
-                                position: LatLng(lattidude - 0.0003, longitude - 0.0003)),
+                                position: LatLng(lattidude - 0.003, longitude + 0.003)),
 
-                          ]),
+                          },
 
                           // on below line specifying map type.
                           mapType: MapType.normal,
@@ -284,7 +281,7 @@ class _Home1 extends State<Home1> {
                                                   }
                                                 },
                                                 child: Padding(
-                                                  padding: EdgeInsets.all(1),
+                                                  padding: const EdgeInsets.all(1),
                                                   child: Card(
                                                     child: Container(
                                                         decoration:
@@ -295,7 +292,7 @@ class _Home1 extends State<Home1> {
                                                                   .only(),
                                                         ),
                                                         padding:
-                                                            EdgeInsets.all(0),
+                                                            const EdgeInsets.all(0),
                                                         width: MediaQuery.of(
                                                                     context)
                                                                 .size
@@ -319,7 +316,7 @@ class _Home1 extends State<Home1> {
                                                               );
                                                             },
                                                           ),
-                                                          trailing: Icon(
+                                                          trailing: const Icon(
                                                               Icons.search),
                                                           dense: true,
                                                         )),
@@ -373,7 +370,7 @@ class _Home1 extends State<Home1> {
                                                         GoogleMapsPlaces(
                                                       apiKey: googleApikey,
                                                       apiHeaders:
-                                                          await GoogleApiHeaders()
+                                                          await const GoogleApiHeaders()
                                                               .getHeaders(),
                                                       //from google_api_headers package
                                                     );
@@ -410,7 +407,7 @@ class _Home1 extends State<Home1> {
                                                   }
                                                 },
                                                 child: Padding(
-                                                  padding: EdgeInsets.all(1),
+                                                  padding: const EdgeInsets.all(1),
                                                   child: Card(
                                                     child: Container(
                                                         decoration:
@@ -432,7 +429,7 @@ class _Home1 extends State<Home1> {
                                                             () {
                                                               return Text(
                                                                 Get.find<HomeController>().Desti_location.toString(),
-                                                                style: TextStyle(
+                                                                style: const TextStyle(
                                                                     color: Colors
                                                                         .white,
                                                                     fontSize:
@@ -442,7 +439,7 @@ class _Home1 extends State<Home1> {
                                                               );
                                                             },
                                                           ),
-                                                          trailing: Icon(
+                                                          trailing: const Icon(
                                                               Icons.search),
                                                           dense: true,
                                                         )),
@@ -458,153 +455,158 @@ class _Home1 extends State<Home1> {
                             ),
                             SizedBox(
                               height: 200,
-                              child: GridView.builder(
-                                shrinkWrap: true,
-                                scrollDirection: Axis.horizontal,
-                                // physics: ,
-                                gridDelegate:
-                                    const SliverGridDelegateWithFixedCrossAxisCount(
-                                  crossAxisCount: 2,
-                                  childAspectRatio: 0.6,
-                                  mainAxisSpacing: 10,
-                                  crossAxisSpacing: 10,
-                                ),
-                                itemCount: HomeController_obj.carData.data.length,
-                                itemBuilder: (BuildContext context, int index) {
-                                  HomeController_obj.categoryId.value = HomeController_obj.carData.data[index].id.toString();
-                                  HomeController_obj.userid.value = HomeController_obj.carData.data[index].uid.toString();
-                                  HomeController_obj.carcategoryname.value = HomeController_obj.carData.data[index].carName.toString();
 
-                                  HomeController_obj.carcategorphoto.value = HomeController_obj.carData.data[index].carImage.toString();
-                                  return InkWell(onTap: () {
-                                    Get.find<HomeController>().tappedIndex.value = index;
+                              child: Obx(() {
+                                return HomeController_obj.isLoading.value
+                                    ? const Center(child: CircularProgressIndicator())
+                                    : HomeController_obj.carData.data.isEmpty
+                                    ? const Center(
+                                    child:CircularProgressIndicator())
+                                    :  GridView.builder(
+                                  shrinkWrap: true,
+                                  scrollDirection: Axis.horizontal,
+                                  // physics: ,
+                                  gridDelegate:
+                                  const SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: 2,
+                                    childAspectRatio: 0.6,
+                                    mainAxisSpacing: 10,
+                                    crossAxisSpacing: 10,
+                                  ),
+                                  itemCount: HomeController_obj.carData.data.length,
+                                  itemBuilder: (BuildContext context, int index) {
                                     HomeController_obj.categoryId.value = HomeController_obj.carData.data[index].id.toString();
                                     HomeController_obj.userid.value = HomeController_obj.carData.data[index].uid.toString();
-
                                     HomeController_obj.carcategoryname.value = HomeController_obj.carData.data[index].carName.toString();
 
                                     HomeController_obj.carcategorphoto.value = HomeController_obj.carData.data[index].carImage.toString();
+                                    return InkWell(onTap: () {
+                                      Get.find<HomeController>().tappedIndex.value = index;
+                                      HomeController_obj.categoryId.value = HomeController_obj.carData.data[index].id.toString();
+                                      HomeController_obj.userid.value = HomeController_obj.carData.data[index].uid.toString();
+                                      HomeController_obj.carcategoryname.value = HomeController_obj.carData.data[index].carName.toString();
+                                      HomeController_obj.carcategorphoto.value = HomeController_obj.carData.data[index].carImage.toString();
 
-                                  }, child: Obx(
-                                    () {
-                                      return Container(
-                                        // height: 200,
-                                        decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(20),
-                                          boxShadow: [
-                                            BoxShadow(
-                                              color: Get.find<HomeController>()
-                                                          .tappedIndex ==
-                                                      index
-                                                  ? Colors.amber
-                                                  : secodary_black,
-                                            ),
-                                            const BoxShadow(
-                                              color: secodary_black,
-                                              spreadRadius: -2.0,
-                                              blurRadius: 1.0,
-                                            ),
-                                          ],
-                                        ),
-                                        child: Stack(
-                                          children: [
-                                            Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              mainAxisAlignment:
+                                    }, child: Obx(() {return Container(// height: 200,
+                                      decoration: BoxDecoration(
+                                        borderRadius:
+                                        BorderRadius.circular(20),
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: Get.find<HomeController>()
+                                                .tappedIndex ==
+                                                index
+                                                ? Colors.amber
+                                                : secodary_black,
+                                          ),
+                                          const BoxShadow(
+                                            color: secodary_black,
+                                            spreadRadius: -2.0,
+                                            blurRadius: 1.0,
+                                          ),
+                                        ],
+                                      ),
+                                      child: Stack(
+                                        children: [
+                                          Column(
+                                            crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                            mainAxisAlignment:
+                                            MainAxisAlignment.start,
+                                            children: [
+                                              Container(
+                                                margin: EdgeInsets.only(
+                                                    left: 30, top: 10),
+                                                child: Column(
+                                                  crossAxisAlignment:
+                                                  CrossAxisAlignment
+                                                      .start,
+                                                  mainAxisAlignment:
                                                   MainAxisAlignment.start,
-                                              children: [
-                                                Container(
-                                                  margin: EdgeInsets.only(
-                                                      left: 30, top: 10),
-                                                  child: Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment.start,
-                                                    children: [
+                                                  children: [
+                                                    Text(
+                                                      HomeController_obj
+                                                          .carData
+                                                          .data[index]
+                                                          .carName,
+                                                      style: TextStyle(
+                                                        color: textColor,
+                                                        fontSize: 12,
+                                                        fontFamily:
+                                                        "FontMain",
+                                                        fontWeight:
+                                                        FontWeight.bold,
+                                                      ),
+                                                    ),
+                                                    Row(children: <Widget>[
                                                       Text(
                                                         HomeController_obj
                                                             .carData
                                                             .data[index]
-                                                            .carName,
+                                                            .totalCustomer,
                                                         style: TextStyle(
-                                                          color: textColor,
+                                                          color: Colors.white,
                                                           fontSize: 12,
                                                           fontFamily:
-                                                              "FontMain",
+                                                          "FontMain",
                                                           fontWeight:
-                                                              FontWeight.bold,
+                                                          FontWeight.bold,
                                                         ),
                                                       ),
-                                                      Row(children: <Widget>[
-                                                        Text(
-                                                          HomeController_obj
-                                                              .carData
-                                                              .data[index]
-                                                              .totalCustomer,
-                                                          style: TextStyle(
-                                                            color: Colors.white,
-                                                            fontSize: 12,
-                                                            fontFamily:
-                                                                "FontMain",
-                                                            fontWeight:
-                                                                FontWeight.bold,
-                                                          ),
-                                                        ),
-                                                        Icon(Icons.person,
-                                                            color: Colors.white,
-                                                            size: 18),
-                                                        SizedBox(width: 10),
-                                                        Text(
-                                                          HomeController_obj
-                                                              .carData
-                                                              .data[index]
-                                                              .totalBag,
-                                                          style: TextStyle(
-                                                            color: Colors.white,
-                                                            fontSize: 12,
-                                                            fontFamily:
-                                                                "FontMain",
-                                                            fontWeight:
-                                                                FontWeight.bold,
-                                                          ),
-                                                        ),
-                                                        Icon(
-                                                          Icons.shop,
+                                                      Icon(Icons.person,
                                                           color: Colors.white,
-                                                          size: 18,
+                                                          size: 18),
+                                                      SizedBox(width: 10),
+                                                      Text(
+                                                        HomeController_obj
+                                                            .carData
+                                                            .data[index]
+                                                            .totalBag,
+                                                        style: TextStyle(
+                                                          color: Colors.white,
+                                                          fontSize: 12,
+                                                          fontFamily:
+                                                          "FontMain",
+                                                          fontWeight:
+                                                          FontWeight.bold,
                                                         ),
-                                                      ]),
-                                                      SizedBox(
-                                                        height: 6,
                                                       ),
-                                                      Image.network(
-                                                        ApiConstants
-                                                                .img_baseurl +
-                                                            HomeController_obj
-                                                                .carData
-                                                                .data[index]
-                                                                .carImage,
-                                                        width: 100,
-                                                        height: 40,
-                                                        fit: BoxFit.fill,
+                                                      Icon(
+                                                        Icons.shop,
+                                                        color: Colors.white,
+                                                        size: 18,
                                                       ),
-                                                    ],
-                                                  ),
+                                                    ]),
+                                                    SizedBox(
+                                                      height: 6,
+                                                    ),
+                                                    Image.network(
+                                                      ApiConstants
+                                                          .img_baseurl +
+                                                          HomeController_obj
+                                                              .carData
+                                                              .data[index]
+                                                              .carImage,
+                                                      width: 100,
+                                                      height: 40,
+                                                      fit: BoxFit.fill,
+                                                    ),
+                                                  ],
                                                 ),
-                                              ],
-                                            ),
-                                          ],
-                                        ),
-                                      );
+                                              ),
+                                            ],
+                                          ),
+                                        ],
+                                      ),
+                                    );
                                     },
-                                  ));
-                                },
-                              ),
+                                    ));
+                                  },
+                                );
+                              }),
+
                             ),
+
                             MaterialButton(
                               color: yellow_box_color,
                               height: 50,

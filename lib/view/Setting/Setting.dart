@@ -17,6 +17,13 @@ class Setting extends StatefulWidget {
 
 class _SettingState extends State<Setting> {
 
+  ThemeMode _themeMode = ThemeMode.system;
+  void changeTheme(ThemeMode themeMode) {
+    setState(() {
+      _themeMode = themeMode;
+    });
+  }
+
   final SettingController SettingControllerobj = Get.put(SettingController());
   var dropdownValue;
   var languageValue;
@@ -28,6 +35,7 @@ class _SettingState extends State<Setting> {
       backgroundColor: primary_black,
       extendBodyBehindAppBar: true,
       appBar: AppBar(
+
         elevation: 0,
         backgroundColor: Colors.transparent,
         centerTitle: true,
@@ -73,7 +81,7 @@ class _SettingState extends State<Setting> {
                     decoration:  BoxDecoration(
                       borderRadius: BorderRadius.circular(30),
                       boxShadow: [
-                        BoxShadow(
+                        const BoxShadow(
                           color: Colors.black87,
                         ),
                         BoxShadow(
@@ -84,12 +92,12 @@ class _SettingState extends State<Setting> {
                       ],
                     ),
 
-                    child:Padding(
-                      padding: const EdgeInsets.all(4.0),
+                    child:const Padding(
+                      padding: EdgeInsets.all(4.0),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         mainAxisAlignment: MainAxisAlignment.center,
-                        children: const [
+                        children: [
                           Padding(
                             padding: EdgeInsets.only(left: 10),
                             child: Icon(Icons.dark_mode_outlined, size: 40,color: Colors.white,),
@@ -103,11 +111,11 @@ class _SettingState extends State<Setting> {
                     )
 
                 ),
-                SizedBox(
+                const SizedBox(
                     height: 15
                 ),
                 Container(
-                    margin: EdgeInsets.only(left: 30,right: 30),
+                    margin: const EdgeInsets.only(left: 30,right: 30),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(20),
                       boxShadow: [
@@ -120,8 +128,8 @@ class _SettingState extends State<Setting> {
                         ),
                       ],
                     ),
-                    child:Padding(
-                      padding: const EdgeInsets.all(3),
+                    child:const Padding(
+                      padding: EdgeInsets.all(3),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children:  [
@@ -267,7 +275,6 @@ class _SwitchExampleState extends State<SwitchExample> {
       activeColor: Colors.green,
       onChanged: (bool value) {
         // This is called when the user toggles the switch.
-
         setState(() {
           light = value;
           if(light ==true){
