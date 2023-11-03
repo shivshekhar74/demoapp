@@ -163,8 +163,8 @@ class _EventsPageState extends State<FindDriver> {
                   margin: const EdgeInsets.only(top: 90),
                   decoration: const BoxDecoration(
                     image: DecorationImage(
-                      image: AssetImage("assets/images/SearchDriver.png"),
-                      fit: BoxFit.cover,
+                      image: AssetImage("assets/images/driverOnline.gif"),
+                      fit: BoxFit.fill,
                     ),
                   ),
                 ),
