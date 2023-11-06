@@ -35,6 +35,8 @@ class ConfirmTripStartController extends GetxController {
       drivernameShow = customer_name;
       phoneshow = phone;
 
+      var profile_image = data['driver_details']["profile_image"].toString();
+      profile_imageShow = ApiConstants.imgviewbasepath+profile_image;
       var latitude1 = double.parse(data['driver_details']["latitude"].toString());
       var longitude1 = double.parse( data['driver_details']["longitude"].toString());
 

@@ -35,7 +35,7 @@ class _EndRides extends State<CompleteTrip> {
       //add start location marker
       markerId: MarkerId(startLocation.toString()),
       position: startLocation, //position of marker
-      infoWindow: InfoWindow(
+      infoWindow: const InfoWindow(
         //popup info
         title: 'Starting Point ',
         snippet: 'Start Marker',
@@ -47,7 +47,7 @@ class _EndRides extends State<CompleteTrip> {
       //add distination location marker
       markerId: MarkerId(endLocation.toString()),
       position: endLocation, //position of marker
-      infoWindow: InfoWindow(
+      infoWindow: const InfoWindow(
         //popup info
         title: 'Destination Point ',
         snippet: 'Destination Marker',
@@ -173,7 +173,7 @@ class _EndRides extends State<CompleteTrip> {
             Expanded(
               flex: 2,
               child: Container(
-                decoration: BoxDecoration(
+                decoration: const BoxDecoration(
                   borderRadius: BorderRadius.only(
                       topLeft: Radius.circular(25),
                       topRight: Radius.circular(25)),
@@ -192,7 +192,7 @@ class _EndRides extends State<CompleteTrip> {
                                 ClipRRect(
                                   borderRadius: BorderRadius.circular(80),
                                   child: Image.network(
-                                    'https://oflutter.com/wp-content/uploads/2021/02/girl-profile.png',
+                                    profile_imageShow,
                                     height: 60,
                                   ),
                                 ),
@@ -206,14 +206,14 @@ class _EndRides extends State<CompleteTrip> {
                                       Text(
                                         ConfirmTripStartControllerobj
                                             .customer_name,
-                                        style: TextStyle(
+                                        style: const TextStyle(
                                           fontSize: 20,
                                           fontFamily: "FontMain",
                                           color: Color(0xfff6bf02),
                                           fontWeight: FontWeight.bold,
                                         ),
                                       ),
-                                      Row(
+                                      const Row(
                                         children: [
                                           Icon(Icons.star,
                                               size: 15, color: Colors.amber),
@@ -235,7 +235,7 @@ class _EndRides extends State<CompleteTrip> {
                             ),
                           ],
                         ),
-                        Column(
+                        const Column(
                           children: [
                             Icon(Icons.report, size: 30, color: Colors.amber),
                             Text(

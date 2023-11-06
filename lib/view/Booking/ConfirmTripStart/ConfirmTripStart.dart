@@ -202,7 +202,7 @@ class _EndRides extends State<ConfirmTripStart> {
                                     ClipRRect(
                                       borderRadius: BorderRadius.circular(80),
                                       child: Image.network(
-                                        'https://oflutter.com/wp-content/uploads/2021/02/girl-profile.png',
+                                        profile_imageShow,
                                         height: 60,
                                       ),
                                     ),
@@ -214,16 +214,15 @@ class _EndRides extends State<ConfirmTripStart> {
                                         mainAxisAlignment: MainAxisAlignment.start,
                                         children: [
                                           Text(
-                                            ConfirmTripStartControllerobj
-                                                .customer_name,
-                                            style: TextStyle(
+                                            ConfirmTripStartControllerobj.customer_name,
+                                            style: const TextStyle(
                                               fontSize: 20,
                                               fontFamily: "FontMain",
                                               color: Color(0xfff6bf02),
                                               fontWeight: FontWeight.bold,
                                             ),
                                           ),
-                                          Row(
+                                          const Row(
                                             children: [
                                               Icon(Icons.star,
                                                   size: 15, color: Colors.amber),
