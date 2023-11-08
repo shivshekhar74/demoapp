@@ -20,9 +20,51 @@ class ConfirmTripStart extends StatefulWidget {
 
 class _EndRides extends State<ConfirmTripStart> {
   Future<bool> _onPop() async {
-    return false;
+    final shouldPop = await showDialog<bool>(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text(
+            'Do you want cancel trip?',
+            style: TextStyle(
+                color: Colors.black,
+                fontFamily: "FontMain",
+                fontSize: 16,
+                fontWeight: FontWeight.bold),
+          ),
+          actionsAlignment: MainAxisAlignment.end,
+          actions: [
+            TextButton(
+              onPressed: () {
+                Get.toNamed("/HomeActivity",
+                    arguments: ['parameter1', 'parameter2']);
+              },
+              child: const Text(
+                'Yes',
+                style: TextStyle(
+                    color: Colors.black54,
+                    fontFamily: "FontMain",
+                    fontWeight: FontWeight.bold),
+              ),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context, false);
+              },
+              child: const Text(
+                'No',
+                style: TextStyle(
+                    color: Colors.black54,
+                    fontFamily: "FontMain",
+                    fontWeight: FontWeight.bold),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+    return shouldPop!;
   }
-
 
   GoogleMapController? mapController; //contrller for Google map
   PolylinePoints polylinePoints = PolylinePoints();
@@ -123,8 +165,6 @@ class _EndRides extends State<ConfirmTripStart> {
     return 12742 * asin(sqrt(a));
   }
 
-
-
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
@@ -133,7 +173,7 @@ class _EndRides extends State<ConfirmTripStart> {
         Get.put(ConfirmTripStartController());
     return WillPopScope(
         onWillPop: _onPop,
-        child:  Scaffold(
+        child: Scaffold(
             extendBodyBehindAppBar: true,
             appBar: AppBar(
               elevation: 0,
@@ -183,7 +223,7 @@ class _EndRides extends State<ConfirmTripStart> {
                 Expanded(
                   flex: 2,
                   child: Container(
-                    decoration: BoxDecoration(
+                    decoration: const BoxDecoration(
                       borderRadius: BorderRadius.only(
                           topLeft: Radius.circular(25),
                           topRight: Radius.circular(25)),
@@ -191,7 +231,40 @@ class _EndRides extends State<ConfirmTripStart> {
                     ),
                     child: Column(children: [
                       Container(
-                        margin: const EdgeInsets.all(30),
+                        margin:
+                            const EdgeInsets.only(left: 30, right: 30, top: 15),
+                        child: const Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          mainAxisSize: MainAxisSize.max,
+                          children: [
+                            Text(
+                              "OTP : ",
+                              style: TextStyle(
+                                fontSize: 20,
+                                color: Colors.white,
+                                fontFamily: "FontMain",
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            SizedBox(
+                              width: 7,
+                            ),
+                            Text(
+                              "45367",
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: Colors.white,
+                                fontFamily: "FontMain",
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Container(
+                        margin: const EdgeInsets.only(
+                            left: 30, right: 30, bottom: 30, top: 15),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -210,13 +283,15 @@ class _EndRides extends State<ConfirmTripStart> {
                                       padding: const EdgeInsets.all(15),
                                       child: Column(
                                         crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                        mainAxisAlignment: MainAxisAlignment.start,
+                                            CrossAxisAlignment.start,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.start,
                                         children: [
                                           Text(
-                                            ConfirmTripStartControllerobj.customer_name,
+                                            ConfirmTripStartControllerobj
+                                                .customer_name,
                                             style: const TextStyle(
-                                              fontSize: 20,
+                                              fontSize: 17,
                                               fontFamily: "FontMain",
                                               color: Color(0xfff6bf02),
                                               fontWeight: FontWeight.bold,
@@ -225,7 +300,8 @@ class _EndRides extends State<ConfirmTripStart> {
                                           const Row(
                                             children: [
                                               Icon(Icons.star,
-                                                  size: 15, color: Colors.amber),
+                                                  size: 15,
+                                                  color: Colors.amber),
                                               Text(
                                                 "4.8",
                                                 style: TextStyle(
@@ -329,8 +405,10 @@ class _EndRides extends State<ConfirmTripStart> {
                                   flex: 1,
                                   child: GestureDetector(
                                     onTap: () {
-                                      Get.toNamed("/HomeActivity",
-                                          arguments: ['parameter1', 'parameter2']);
+                                      Get.toNamed("/HomeActivity", arguments: [
+                                        'parameter1',
+                                        'parameter2'
+                                      ]);
                                     },
                                     child: const Row(
                                       children: [
@@ -358,35 +436,38 @@ class _EndRides extends State<ConfirmTripStart> {
                       const SizedBox(
                         height: 30,
                       ),
-                      MaterialButton(
-                        color: Color(0xFFf8c102),
-                        height: 45,
-                        minWidth: size.width * 0.6,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(25),
-                        ),
-                        onPressed: () {
-                          Get.toNamed("/CompleteTrip",
-                              arguments: ['parameter1', 'parameter2']);
-                        },
-                        child: const Text(
-                          "CONFIRM TRIP START",
-                          textAlign: TextAlign.left,
-                          style: TextStyle(
-                            color: Colors.black87,
-                            fontSize: 14,
-                            fontFamily: "FontMain",
-                            fontWeight: FontWeight.bold,
+                      Visibility(
+                        visible: false,
+                        child: MaterialButton(
+                          color: const Color(0xFFf8c102),
+                          height: 45,
+                          minWidth: size.width * 0.6,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(25),
+                          ),
+                          onPressed: () {
+                            Get.toNamed("/CompleteTrip",
+                                arguments: ['parameter1', 'parameter2']);
+                          },
+                          child: const Text(
+                            "CONFIRM TRIP START",
+                            textAlign: TextAlign.left,
+                            style: TextStyle(
+                              color: Colors.black87,
+                              fontSize: 14,
+                              fontFamily: "FontMain",
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ),
                       ),
                       const SizedBox(
                         height: 10,
                       ),
-                       Text(
-                        "Please arrive within "+ConfirmTripStartControllerobj.driveTime,
+                      Text(
+                        "Please arrive within ${ConfirmTripStartControllerobj.driveTime}",
                         textAlign: TextAlign.left,
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 12,
                           fontFamily: "FontMain",
@@ -396,7 +477,6 @@ class _EndRides extends State<ConfirmTripStart> {
                   ),
                 )
               ],
-            ))
-    );
+            )));
   }
 }

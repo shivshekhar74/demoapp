@@ -266,11 +266,11 @@ class _EndRides extends State<CompleteTrip> {
                                 fontFamily: "FontMain",
                               ),
                             ),
-                            SizedBox(height: 10),
+                            const SizedBox(height: 10),
                             Text(
-                              ConfirmTripStartControllerobj.distance + " km",
+                              "${ConfirmTripStartControllerobj.distance} km",
                               textAlign: TextAlign.left,
-                              style: TextStyle(
+                              style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 16,
                                 fontFamily: "FontMain",
@@ -289,7 +289,7 @@ class _EndRides extends State<CompleteTrip> {
                         flex: 1,
                         child: Column(
                           children: [
-                            Text(
+                            const Text(
                               "Time Taken",
                               textAlign: TextAlign.left,
                               style: TextStyle(
@@ -298,11 +298,11 @@ class _EndRides extends State<CompleteTrip> {
                                 fontFamily: "FontMain",
                               ),
                             ),
-                            SizedBox(height: 10),
+                            const SizedBox(height: 10),
                             Text(
                               TotaldriveTime,
                               textAlign: TextAlign.left,
-                              style: TextStyle(
+                              style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 16,
                                 fontFamily: "FontMain",
@@ -330,25 +330,28 @@ class _EndRides extends State<CompleteTrip> {
                   const SizedBox(
                     height: 15,
                   ),
-                  MaterialButton(
-                    color: Color(0xFFf8c102),
-                    height: 45,
-                    minWidth: size.width * 0.6,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(25),
-                    ),
-                    onPressed: () {
-                      Get.toNamed("/RateAndReview",
-                          arguments: ['parameter1', 'parameter2']);
-                    },
-                    child: const Text(
-                      "COMPLETE TRIP",
-                      textAlign: TextAlign.left,
-                      style: TextStyle(
-                        color: Colors.black87,
-                        fontSize: 14,
-                        fontFamily: "FontMain",
-                        fontWeight: FontWeight.bold,
+                  Visibility(
+                    visible: false,
+                    child: MaterialButton(
+                      color: const Color(0xFFf8c102),
+                      height: 45,
+                      minWidth: size.width * 0.6,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(25),
+                      ),
+                      onPressed: () {
+                        Get.toNamed("/RateAndReview",
+                            arguments: ['parameter1', 'parameter2']);
+                      },
+                      child: const Text(
+                        "COMPLETE TRIP",
+                        textAlign: TextAlign.left,
+                        style: TextStyle(
+                          color: Colors.black87,
+                          fontSize: 14,
+                          fontFamily: "FontMain",
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                   ),

@@ -37,14 +37,14 @@ class _SplashScreenState extends State<SplashScreen> {
     getLocation();
     SharedPref.getcustmerid().then((value) {
       if(value==0){
-        Timer(Duration(seconds: 5), () {
+        Timer(const Duration(seconds: 5), () {
           Navigator.pushReplacement(
               context, MaterialPageRoute(builder: (context) => LoginPage()));
         });
 
       }
       else{
-        Timer(Duration(seconds: 5), () {
+        Timer(const Duration(seconds: 5), () {
           Navigator.pushReplacement(
               context, MaterialPageRoute(builder: (context) => navmain()));
         });

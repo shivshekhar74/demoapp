@@ -140,12 +140,12 @@ class loyality extends StatelessWidget {
                         const SizedBox(
                           height: 20,
                         ),
-                        Row(
+                        const Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
-                              children: const [
+                              children: [
                                 Text(
                                   "Hi Halen!",
                                   textAlign: TextAlign.left,
@@ -173,7 +173,7 @@ class loyality extends StatelessWidget {
                             ),
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.end,
-                              children: const [
+                              children: [
                                 Text(
                                   "Points Earned",
                                   textAlign: TextAlign.left,
@@ -239,14 +239,14 @@ class loyality extends StatelessWidget {
                                       },
                                     ),
                                   ),
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(
+                                  const Padding(
+                                    padding: EdgeInsets.symmetric(
                                       horizontal: 25,
                                     ),
                                     child: Row(
                                       mainAxisAlignment:
                                           MainAxisAlignment.spaceBetween,
-                                      children: const [
+                                      children: [
                                         Text(
                                           "55/200",
                                           textAlign: TextAlign.left,
@@ -292,13 +292,13 @@ class loyality extends StatelessWidget {
                                     ),
                                   ],
                                 ),
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(
+                                child: const Padding(
+                                  padding: EdgeInsets.symmetric(
                                     vertical: 15,
                                     horizontal: 8,
                                   ),
                                   child: Column(
-                                    children: const [
+                                    children: [
                                       Center(
                                         child: Text(
                                           "Total Points Earned",
@@ -348,13 +348,13 @@ class loyality extends StatelessWidget {
                                     ),
                                   ],
                                 ),
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(
+                                child: const Padding(
+                                  padding: EdgeInsets.symmetric(
                                     vertical: 15,
                                     horizontal: 8,
                                   ),
                                   child: Column(
-                                    children: const [
+                                    children: [
                                       Text(
                                         "Total Points Spent",
                                         textAlign: TextAlign.left,
@@ -400,14 +400,14 @@ class loyality extends StatelessWidget {
                                     color: yellow_box_color,
                                     borderRadius: BorderRadius.circular(20),
                                   ),
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(8.0),
+                                  child: const Padding(
+                                    padding: EdgeInsets.all(8.0),
                                     child: Column(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       mainAxisAlignment:
                                           MainAxisAlignment.spaceEvenly,
-                                      children: const [
+                                      children: [
                                         Text(
                                           "Tap to see awards !",
                                           textAlign: TextAlign.left,

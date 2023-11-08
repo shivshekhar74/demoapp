@@ -69,11 +69,11 @@ class _printerState extends State<printer> {
                                     mainAxisAlignment: MainAxisAlignment.start,
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
-                                      SizedBox(
+                                      const SizedBox(
                                         height: 40,
                                       ),
                                       Padding(
-                                        padding: EdgeInsets.only(
+                                        padding: const EdgeInsets.only(
                                             left: 15, right: 15, bottom: 5),
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.center,
@@ -87,22 +87,22 @@ class _printerState extends State<printer> {
                                           ],
                                         ),
                                       ),
-                                      SizedBox(
+                                      const SizedBox(
                                         height: 30,
                                       ),
                                       Padding(
                                         padding: const EdgeInsets.all(8.0),
                                         child: TextField(
-                                          style: TextStyle(
+                                          style: const TextStyle(
                                             fontSize: 16,
                                             color: Colors.white,
                                           ),
                                           decoration: InputDecoration(
                                             hintText: "    Your feedback",
                                             alignLabelWithHint: true,
-                                            contentPadding: EdgeInsets.symmetric(
+                                            contentPadding: const EdgeInsets.symmetric(
                                                 vertical: 100.0),
-                                            hintStyle: TextStyle(
+                                            hintStyle: const TextStyle(
                                                 fontSize: 13.0,
                                                 color: Colors.white),
                                             border: OutlineInputBorder(

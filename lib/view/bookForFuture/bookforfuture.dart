@@ -46,12 +46,13 @@ class _addWalletState extends State<bookforfuture> {
       },
     );
 
-    if (pickedDate != null && pickedDate != currentDate)
+    if (pickedDate != null && pickedDate != currentDate) {
       setState(() {
         currentDate = pickedDate;
         datetime1 = DateFormat("dd-MM-yyyy").format(currentDate);
 
       });
+    }
   }
 
   Future<void> displayTimeDialog() async {

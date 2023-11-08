@@ -194,14 +194,12 @@ class _SendFeedbackPageState extends State<ConfirmPickup> {
                   Positioned(
                       bottom: 200,
                       left: 50,
-                      child: Container(
-                          child: Card(
-                            child: Container(
-                                padding: EdgeInsets.all(20),
-                                child: Text("Total Distance: " + distance.toStringAsFixed(2) + " KM",
-                                    style: TextStyle(fontSize: 13, fontWeight:FontWeight.bold))
-                            ),
-                          )
+                      child: Card(
+                        child: Container(
+                            padding: const EdgeInsets.all(20),
+                            child: Text("Total Distance: ${distance.toStringAsFixed(2)} KM",
+                                style: const TextStyle(fontSize: 13, fontWeight:FontWeight.bold))
+                        ),
                       )
                   )
                 ],
@@ -231,7 +229,7 @@ class _SendFeedbackPageState extends State<ConfirmPickup> {
                                 height: 100,
                                 fit: BoxFit.fill,
                               ),
-                              SizedBox(
+                              const SizedBox(
                                 height: 20,
                               ),
                               Row(
@@ -239,7 +237,7 @@ class _SendFeedbackPageState extends State<ConfirmPickup> {
                                   Expanded(
                                     child: Text(ConfirmPickupControllerobj.carcategoryname,
                                       textAlign: TextAlign.left,
-                                      style: TextStyle(
+                                      style: const TextStyle(
                                           color: Colors.white,
                                           fontSize: 15,
                                           fontWeight: FontWeight.bold,
@@ -247,9 +245,9 @@ class _SendFeedbackPageState extends State<ConfirmPickup> {
                                     ),
                                   ),
                                   Expanded(
-                                    child:Text("CHF "+ConfirmPickupControllerobj.price,
+                                    child:Text("CHF ${ConfirmPickupControllerobj.price}",
                                       textAlign: TextAlign.right,
-                                      style: TextStyle(
+                                      style: const TextStyle(
                                           color: Colors.white,
                                           fontSize: 17,
                                           fontWeight: FontWeight.bold,
@@ -261,9 +259,9 @@ class _SendFeedbackPageState extends State<ConfirmPickup> {
                               Row(
                                 children: [
                                   Expanded(
-                                    child: Text("Time: "+driveTime.toString(),
+                                    child: Text("Time: $driveTime",
                                       textAlign: TextAlign.left,
-                                      style: TextStyle(
+                                      style: const TextStyle(
                                           color: Colors.white,
                                           fontSize: 12,
                                           fontFamily: "FontMain"),
@@ -272,11 +270,11 @@ class _SendFeedbackPageState extends State<ConfirmPickup> {
 
                                 ],
                               ),
-                              SizedBox(
+                              const SizedBox(
                                 height: 20,
                               ),
-                              Row(
-                                children: const [
+                              const Row(
+                                children: [
                                   Expanded(
                                     child: Text("Lex Budget ride - save money",
                                       textAlign: TextAlign.left,
@@ -290,7 +288,7 @@ class _SendFeedbackPageState extends State<ConfirmPickup> {
                                 ],
                               ),
 
-                              SizedBox(
+                              const SizedBox(
                                 height: 30,
                               ),
 
@@ -327,15 +325,15 @@ class _SendFeedbackPageState extends State<ConfirmPickup> {
                                         onTap: () {
                                           Get.defaultDialog(
                                             title: "Payment Info",
-                                            middleText: "CHF "+ConfirmPickupControllerobj.price+", Payment has done! ",
+                                            middleText: "CHF ${ConfirmPickupControllerobj.price}, Payment has done! ",
                                             backgroundColor: Colors.white,
-                                            titleStyle: TextStyle(color: Colors.black54),
-                                            middleTextStyle: TextStyle(color: Colors.green),
+                                            titleStyle: const TextStyle(color: Colors.black54),
+                                            middleTextStyle: const TextStyle(color: Colors.green),
 
                                           );
 
                                         },
-                                          child: Text("Make Payment",style: TextStyle(color: Colors.white),)),
+                                          child: const Text("Make Payment",style: TextStyle(color: Colors.white),)),
                                     ),
 
                                     const SizedBox(

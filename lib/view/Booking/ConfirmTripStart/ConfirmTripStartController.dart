@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 
@@ -45,6 +46,12 @@ class ConfirmTripStartController extends GetxController {
 
       calculateDriveTime(latitude1,longitude1,latitude2,longitude2);
     }
+
+    Timer(const Duration(seconds: 20), () {
+      Get.toNamed("/CompleteTrip",
+          arguments: ['parameter1', 'parameter2']);
+    });
+
   }
 
   void calculateDriveTime( double latitude1,double longitude1,double latitude2,double longitude2) async {
@@ -84,7 +91,6 @@ class ConfirmTripStartController extends GetxController {
 
     throw Exception('Failed to fetch drive time');
   }
-
   @override
   void dispose() {
     super.dispose();

@@ -174,8 +174,7 @@ class _Home1 extends State<Home1> {
                                     padding: const EdgeInsets.symmetric(
                                         vertical: 14),
                                     child: Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceEvenly,
+                                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                                       children: [
                                         CircleAvatar(
                                           radius: 10,
@@ -394,16 +393,6 @@ class _Home1 extends State<Home1> {
                                                             .postlong.value =
                                                         lang.toString();
 
-                                                /*    var newlatlang =
-                                                        LatLng(lat, lang);
-                                                    //move map camera to selected place with animation
-                                                    mapController?.animateCamera(
-                                                        CameraUpdate
-                                                            .newCameraPosition(
-                                                                CameraPosition(
-                                                                    target:
-                                                                        newlatlang,
-                                                                    zoom: 17)));*/
                                                   }
                                                 },
                                                 child: Padding(
@@ -418,7 +407,7 @@ class _Home1 extends State<Home1> {
                                                                   .only(),
                                                         ),
                                                         padding:
-                                                            EdgeInsets.all(0),
+                                                        const EdgeInsets.all(0),
                                                         width: MediaQuery.of(
                                                                     context)
                                                                 .size
@@ -515,7 +504,7 @@ class _Home1 extends State<Home1> {
                                             MainAxisAlignment.start,
                                             children: [
                                               Container(
-                                                margin: EdgeInsets.only(
+                                                margin: const EdgeInsets.only(
                                                     left: 30, top: 10),
                                                 child: Column(
                                                   crossAxisAlignment:
@@ -529,7 +518,7 @@ class _Home1 extends State<Home1> {
                                                           .carData
                                                           .data[index]
                                                           .carName,
-                                                      style: TextStyle(
+                                                      style: const TextStyle(
                                                         color: textColor,
                                                         fontSize: 12,
                                                         fontFamily:

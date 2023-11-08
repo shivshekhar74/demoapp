@@ -8,7 +8,7 @@ class ImageCapture extends GetxController{
 
   Future getImage() async{
     final ImagePicker pickedFile  =ImagePicker();
-      final img = await pickedFile.pickImage(source: ImageSource.camera);
+      final img = await pickedFile.pickImage(source: ImageSource.camera,imageQuality: 20);
 
       if(img!=null){
         imgPick.value = img.path.toString();
@@ -20,7 +20,7 @@ class ImageCapture extends GetxController{
   }
   Future getImageg() async{
     final ImagePicker pickedFile  =ImagePicker();
-    final img = await pickedFile.pickImage(source: ImageSource.gallery);
+    final img = await pickedFile.pickImage(source: ImageSource.gallery,imageQuality: 20);
 
     if(img!=null){
       imgPick.value = img.path.toString();
