@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:demoapp/Getx/api/ApiConstants.dart';
@@ -9,6 +10,7 @@ import 'package:flutter_polyline_points/flutter_polyline_points.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:web_socket_channel/web_socket_channel.dart';
 
 class CompleteTrip extends StatefulWidget {
   @override
@@ -29,6 +31,7 @@ class _EndRides extends State<CompleteTrip> {
 
   double distance = 0.0;
 
+  @override
   void initState() {
     super.initState();
     markers.add(Marker(
@@ -56,6 +59,20 @@ class _EndRides extends State<CompleteTrip> {
     ));
 
     getDirections(); //fetch direction polylines from Google API
+    final wsUrl = Uri.parse('wss://ridewithlex.com:7070');
+    var channel = WebSocketChannel.connect(wsUrl);
+    channel.stream.listen((message) {
+      var jsonResponse = json.decode(message);
+      var response = jsonResponse['response'];
+      var data = jsonResponse['data'].toString();
+      var error = jsonResponse['error'];
+      if (data == "[]") {
+        return;
+      } else {
+        if (response == "driverEndTrip_resp") {Get.toNamed("/RateAndReview",  arguments: {'data': jsonResponse['data']});
+        }
+      }
+    });
 
     super.initState();
   }

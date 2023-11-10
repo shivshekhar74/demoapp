@@ -14,13 +14,15 @@ class ApiConstants {
   static String custumerlogin = LexbaseUrl+'custumerlogin';
   static String bookFuture = LexbaseUrl+'bookFuture';
   static String addRate = LexbaseUrl+'addRate';
-  static String todayTask = LexbaseUrl+'addRate';
-  static String allTask = LexbaseUrl+'addRate';
+
+  static String activeRide = LexbaseUrl+'active_ride';
+  static String pastRide = LexbaseUrl+'past_ride';
 
   static String multipart = 'https://ridewithlex.com/api/';
   static String multipartdd = multipart + 'maltipartdd';
 
   static String imgviewbasepath = 'https://ridewithlex.com/public/uploads/profile_image/';
 
-
+  static String updateProfilePicture = multipart + 'updateProfilePicture';
+  static String updateProfile = multipart + 'updateProfile';
 }

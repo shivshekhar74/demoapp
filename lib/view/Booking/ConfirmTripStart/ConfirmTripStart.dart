@@ -233,12 +233,12 @@ class _EndRides extends State<ConfirmTripStart> {
                       Container(
                         margin:
                             const EdgeInsets.only(left: 30, right: 30, top: 15),
-                        child: const Row(
+                        child:  Row(
                           mainAxisAlignment: MainAxisAlignment.end,
                           crossAxisAlignment: CrossAxisAlignment.center,
                           mainAxisSize: MainAxisSize.max,
                           children: [
-                            Text(
+                            const Text(
                               "OTP : ",
                               style: TextStyle(
                                 fontSize: 20,
@@ -247,12 +247,12 @@ class _EndRides extends State<ConfirmTripStart> {
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
-                            SizedBox(
+                            const SizedBox(
                               width: 7,
                             ),
                             Text(
-                              "45367",
-                              style: TextStyle(
+                              ConfirmTripStartControllerobj.otp,
+                              style: const TextStyle(
                                 fontSize: 12,
                                 color: Colors.white,
                                 fontFamily: "FontMain",

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:demoapp/SharedPref.dart';
 import 'package:demoapp/view/RidesPage/AllTaskModel.dart';
 import 'package:get/get.dart';
 import '../../Getx/api/ApiConstants.dart';
@@ -33,18 +34,19 @@ class RidesControllerPast extends GetxController implements GetxService {
   }
 
   fetchData(int count) async {
-    int driverid =12;
+    int uid = await SharedPref.getcustmerid();
+
     try {
       isLoading(true);
       var jsonResponse;
       Map data = {
-        "d_id": driverid,
+        "uid": uid,
       };
       var url = "";
       if (count == 0) {
-        url = ApiConstants.todayTask;
+        url = ApiConstants.activeRide;
       } else {
-        url = ApiConstants.allTask;
+        url = ApiConstants.pastRide;
       }
 
       String body = json.encode(data);

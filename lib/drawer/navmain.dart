@@ -159,8 +159,6 @@ class _HomePageState extends State<HomePage> {
     }else if (currentPage == DrawerSections.logout) {
       container = Logout();
     }
-
-
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(

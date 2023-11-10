@@ -20,8 +20,7 @@ class _profileState extends State<UpdateProfile> {
   final cltphoneNumber = TextEditingController();
   final cltpassword = TextEditingController();
   final cltconfirmpassword = TextEditingController();
-  final UpdateProfileController UpdateProfileControllerobj =
-      Get.put(UpdateProfileController());
+  final UpdateProfileController UpdateProfileControllerobj = Get.put(UpdateProfileController());
 
   @override
   void initState() {
@@ -173,7 +172,7 @@ class _profileState extends State<UpdateProfile> {
                         labelText: 'Confirm Password',
                       ),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: 15,
                     ),
                   ],
@@ -196,13 +195,24 @@ class _profileState extends State<UpdateProfile> {
                   SizedBox(
                     width: 80,
                     height: 80,
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(80),
-                      child: Image.network(
-                        ApiConstants.imgviewbasepath+UpdateProfileControllerobj.UserData_obj!.data.profileImage!,
-                        fit: BoxFit.cover,
-                      ),
-                    ),
+                    child: Obx(() {
+                      return UpdateProfileControllerobj.imgPick?.value == "" ? Center(
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(80),
+                            child: Image.network(
+                              ApiConstants.imgviewbasepath+UpdateProfileControllerobj.UserData_obj!.data.profileImage!,
+                              fit: BoxFit.cover,
+                            ),
+                          ))
+                          : Container(
+                          decoration: BoxDecoration(
+                              color: Colors.grey,
+                              shape: BoxShape.circle,
+                              image: DecorationImage(
+                                  image: FileImage(UpdateProfileControllerobj.imagePath),
+                                  fit: BoxFit.cover)));
+                    }),
+
                   ),
                 ],
               );
@@ -247,6 +257,10 @@ class _profileState extends State<UpdateProfile> {
                   cltphoneNumber.text.toString();
                   String password = cltpassword.text.toString();
                   String confirmpassword = cltconfirmpassword.text.toString();
+
+                  UpdateProfileControllerobj.nextClick(context, fullName, emailId,
+                      phoneNumber, password, confirmpassword);
+
                 },
                 child: SizedBox(
                   width: size.width * 0.6,

@@ -28,8 +28,7 @@ class _profileState extends State<Account_view> {
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
-    final AccountViewController AccountViewControllerobj =
-        Get.put(AccountViewController());
+    final AccountViewController AccountViewControllerobj = Get.put(AccountViewController());
     return Scaffold(
       backgroundColor: primary_black,
       extendBodyBehindAppBar: true,

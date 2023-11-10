@@ -11,7 +11,7 @@ import 'package:web_socket_channel/web_socket_channel.dart';
 
 class ConfirmTripStartController extends GetxController {
   //**
-  String customer_name = "", phone = "", email = "", distance = "";
+  String customer_name = "", phone = "", email = "", distance = "",otp="";
   var items = [].obs;
   var isLoading = false.obs;
   var driverRequest;
@@ -35,6 +35,7 @@ class ConfirmTripStartController extends GetxController {
       d_idshow = data["d_id"].toString();
       drivernameShow = customer_name;
       phoneshow = phone;
+      otp = data["otp"].toString();
 
       var profile_image = data['driver_details']["profile_image"].toString();
       profile_imageShow = ApiConstants.imgviewbasepath+profile_image;
@@ -43,14 +44,25 @@ class ConfirmTripStartController extends GetxController {
 
       var  latitude2 = double.parse(data["customer_latitude"].toString());
       var  longitude2 = double.parse(data["customer_longitude"].toString());
-
       calculateDriveTime(latitude1,longitude1,latitude2,longitude2);
     }
 
-    Timer(const Duration(seconds: 20), () {
-      Get.toNamed("/CompleteTrip",
-          arguments: ['parameter1', 'parameter2']);
+    final wsUrl = Uri.parse('wss://ridewithlex.com:7070');
+    channel = WebSocketChannel.connect(wsUrl);
+    channel.stream.listen((message) {
+      jsonResponse = json.decode(message);
+    var  response = jsonResponse['response'];
+      data = jsonResponse['data'].toString();
+      var error = jsonResponse['error'];
+      if (data == "[]") {
+        return;
+      } else {
+        if (response == "driverStartTrip_resp") {
+          Get.toNamed("/CompleteTrip", arguments: ['parameter1', 'parameter2']);
+        }
+      }
     });
+
 
   }
 

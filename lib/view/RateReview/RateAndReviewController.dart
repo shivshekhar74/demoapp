@@ -15,9 +15,17 @@ class RateAndReviewController extends GetxController {
   var isLoading = false.obs;
   int rating = 3;
   String totaRating="";
+  var dfull_name = "", dprofile_image = "", cprofile_image = "", cfull_name;
   @override
   void onInit() {
     super.onInit();
+    var dataPass = Get.arguments['data'] ?? "";
+    if (dataPass != "") {
+      dfull_name = dataPass["driver_details"]["full_name"].toString();
+      dprofile_image = dataPass["driver_details"]["profile_image"].toString();
+      cprofile_image = dataPass["customer_details"]["profile_image"].toString();
+      cfull_name = dataPass["customer_details"]["full_name"].toString();
+    }
   }
 
   @override

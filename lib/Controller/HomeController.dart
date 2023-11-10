@@ -51,10 +51,6 @@ class HomeController extends GetxController implements GetxService {
     super.onInit();
   }
 
-  @override
-  void dispose() {
-    super.dispose();
-  }
 
   fetchData() async {
     try {

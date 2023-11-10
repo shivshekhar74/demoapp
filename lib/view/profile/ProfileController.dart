@@ -96,10 +96,10 @@ class ProfileController extends GetxController {
         'email': email.trim(),
         'phone': phone.trim(),
         'password': password.trim(),
-        'confirm_password': confirmPassword.trim()
+        'confirm_password': confirmPassword.trim(),
       });
       request.files.add(await http.MultipartFile.fromPath(
-          'profile_image', finalpath.removeAllWhitespace));
+          'profile_image', finalpath));
       http.StreamedResponse response = await request.send();
 
       if (response.statusCode == 200) {
