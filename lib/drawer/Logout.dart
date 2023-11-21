@@ -1,11 +1,9 @@
 import 'package:demoapp/SharedPref.dart';
-import 'package:demoapp/view/profile/LoginPage.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-
-import 'package:rflutter_alert/rflutter_alert.dart';
 class Logout extends StatefulWidget {
+  const Logout({super.key});
+
   @override
   _EventsPageState createState() => _EventsPageState();
 }

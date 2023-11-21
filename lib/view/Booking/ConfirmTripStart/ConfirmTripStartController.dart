@@ -1,11 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:math';
 
 import 'package:demoapp/Getx/api/ApiConstants.dart';
 import 'package:demoapp/constants.dart';
 import 'package:get/get.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:http/http.dart' as http;
 import 'package:web_socket_channel/web_socket_channel.dart';
 
@@ -44,6 +42,7 @@ class ConfirmTripStartController extends GetxController {
 
       var  latitude2 = double.parse(data["customer_latitude"].toString());
       var  longitude2 = double.parse(data["customer_longitude"].toString());
+
       calculateDriveTime(latitude1,longitude1,latitude2,longitude2);
     }
 

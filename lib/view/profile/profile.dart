@@ -1,11 +1,8 @@
-import 'dart:io';
 
 import 'package:demoapp/constants.dart';
 import 'package:demoapp/view/profile/ProfileController.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 
 class profile extends StatefulWidget {
   const profile({Key? key}) : super(key: key);

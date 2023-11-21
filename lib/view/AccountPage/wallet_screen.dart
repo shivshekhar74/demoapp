@@ -1,8 +1,5 @@
-import 'package:demoapp/Controller/HomeController.dart';
-import 'package:demoapp/Controller/RidesController.dart';
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 
+import 'package:flutter/material.dart';
 import '../../constants.dart';
 
 class WalletScreen extends StatelessWidget {
@@ -345,8 +342,8 @@ class WalletScreen extends StatelessWidget {
                               ],
                               // border: Border.a
                             ),
-                            child: Padding(
-                              padding: const EdgeInsets.all(8.0),
+                            child: const Padding(
+                              padding: EdgeInsets.all(8.0),
                               child: Row(
                                 children: [
                                   Column(
@@ -354,7 +351,7 @@ class WalletScreen extends StatelessWidget {
                                         CrossAxisAlignment.start,
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceEvenly,
-                                    children: const [
+                                    children: [
                                       Text(
                                         "CHF 12.23",
                                         // textAlign: TextAlign.left,
@@ -375,8 +372,8 @@ class WalletScreen extends StatelessWidget {
                                       ),
                                     ],
                                   ),
-                                  const Spacer(),
-                                  const Text(
+                                  Spacer(),
+                                  Text(
                                     "+17 CHF",
                                     // textAlign: TextAlign.left,
                                     style: TextStyle(
@@ -410,8 +407,8 @@ class WalletScreen extends StatelessWidget {
                               ],
                               // border: Border.a
                             ),
-                            child: Padding(
-                              padding: const EdgeInsets.all(8.0),
+                            child: const Padding(
+                              padding: EdgeInsets.all(8.0),
                               child: Row(
                                 children: [
                                   Column(
@@ -419,7 +416,7 @@ class WalletScreen extends StatelessWidget {
                                         CrossAxisAlignment.start,
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceEvenly,
-                                    children: const [
+                                    children: [
                                       Text(
                                         "CHF 12.23",
                                         // textAlign: TextAlign.left,
@@ -440,8 +437,8 @@ class WalletScreen extends StatelessWidget {
                                       ),
                                     ],
                                   ),
-                                  const Spacer(),
-                                  const Text(
+                                  Spacer(),
+                                  Text(
                                     "-15 CHF",
                                     // textAlign: TextAlign.left,
                                     style: TextStyle(

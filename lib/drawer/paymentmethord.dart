@@ -1,11 +1,11 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 
 import '../constants.dart';
 
 class paymentmethord extends StatefulWidget {
+  const paymentmethord({super.key});
+
   @override
   _SendFeedbackPageState createState() => _SendFeedbackPageState();
 }

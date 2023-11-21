@@ -38,7 +38,6 @@ class RidesControllerPast extends GetxController implements GetxService {
 
     try {
       isLoading(true);
-      var jsonResponse;
       Map data = {
         "uid": uid,
       };
@@ -55,30 +54,31 @@ class RidesControllerPast extends GetxController implements GetxService {
 
       if (response.statusCode == 200) {
         var result = json.decode(response.body.toString());
-        jsonResponse = json.decode(response.body.toString());
+        var jsonResponse = json.decode(response.body.toString());
         String status = jsonResponse['status'].toString();
         if (status == "404") {
           dataSize = 0;
           String error = jsonResponse['error'].toString();
-          GetSnackBar(
-            title: "Error",
-            message: error,
-            duration: Duration(seconds: 3),
-          );
+          validationAlert(error);
         } else {
           allTaskModel = CustomerData.fromJson(result);
           dataSize = allTaskModel.data.length;
         }
       }
     } catch (e) {
-      GetSnackBar(
-        title: "Error",
-        message: 'Error while getting data is $e',
-        duration: const Duration(seconds: 3),
-      );
+      validationAlert(e.toString());
     } finally {
       isLoading(false);
     }
   }
 
+  void validationAlert(String mgs) {
+    Get.showSnackbar(
+      GetSnackBar(
+        message: mgs,
+        duration: const Duration(seconds: 3),
+      ),
+    );
+    return;
+  }
 }

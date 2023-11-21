@@ -5,6 +5,8 @@ import 'package:get/get.dart';
 import '../../constants.dart';
 
 class BidARidesPage extends StatelessWidget {
+  const BidARidesPage({super.key});
+
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;

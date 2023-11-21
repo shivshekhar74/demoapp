@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:demoapp/Getx/api/ApiConstants.dart';
+import 'package:demoapp/constants.dart';
 import 'package:demoapp/model/PickupLocation.dart';
 import 'package:demoapp/view/HomePage/carModel.dart';
 import 'package:flutter/cupertino.dart';
@@ -42,12 +43,14 @@ class HomeController extends GetxController implements GetxService {
     } else {
       TITLE.value = "Account";
     }
+
   }
 
   @override
   void onInit() {
     addCustomIcon();
     fetchData();
+    getAddressFromLatLng(lattidude, longitude);
     super.onInit();
   }
 
@@ -132,5 +135,24 @@ class HomeController extends GetxController implements GetxService {
         markerIcon = icon;
       },
     );
+  }
+
+
+  getAddressFromLatLng(double lat, double lng) async {
+
+    String _host = 'https://maps.google.com/maps/api/geocode/json';
+    final url = '$_host?key=AIzaSyAvu0uQmz4wQwGKs1ilGQR1lJSKGcijO6w&language=en&latlng=$lat,$lng';
+    if (lat != null && lng != null) {
+      var response = await http.get(Uri.parse(url));
+      if (response.statusCode == 200) {
+        Map data = jsonDecode(response.body);
+        String _formattedAddress = data["results"][0]["formatted_address"];
+        location.value = _formattedAddress;
+        PostPickupLocation.value = _formattedAddress.toString();
+        pickulattidude =lat;
+        pickulongitude = lng;
+
+      }
+    }
   }
 }

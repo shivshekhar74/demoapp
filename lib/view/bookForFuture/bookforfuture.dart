@@ -1,9 +1,7 @@
 import 'package:demoapp/view/bookForFuture/BookForFutureController.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:intl/intl.dart';
-
 import '../../constants.dart';
 import 'dart:async';
 

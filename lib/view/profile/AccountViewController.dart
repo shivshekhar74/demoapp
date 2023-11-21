@@ -1,11 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
-
 import 'package:demoapp/Getx/api/ApiConstants.dart';
 import 'package:demoapp/SharedPref.dart';
 import 'package:demoapp/view/profile/UserData.dart';
 import 'package:demoapp/view/profile/userModel.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
@@ -130,7 +128,6 @@ class AccountViewController extends GetxController {
               mainAxisAlignment: MainAxisAlignment.center,
               children: <Widget>[
                 OutlinedButton(
-                  child: Text("Camera"),
                   style: OutlinedButton.styleFrom(
                     primary: Colors.grey.shade800,
                     side: BorderSide(
@@ -141,12 +138,12 @@ class AccountViewController extends GetxController {
                     Navigator.pop(context);
                     getImageCamera(title);
                   },
+                  child: Text("Camera"),
                 ),
                 const SizedBox(
                   width: 30,
                 ),
                 OutlinedButton(
-                  child: Text("Gallery"),
                   style: OutlinedButton.styleFrom(
                     primary: Colors.grey.shade800,
                     side: BorderSide(
@@ -157,6 +154,7 @@ class AccountViewController extends GetxController {
                     Navigator.pop(context);
                     getImageGallery(title);
                   },
+                  child: const Text("Gallery"),
                 ),
               ],
             ),

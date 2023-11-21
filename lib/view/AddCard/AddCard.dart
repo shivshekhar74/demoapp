@@ -1,5 +1,4 @@
 import 'package:demoapp/constants.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class AddCard extends StatefulWidget {
@@ -83,8 +82,8 @@ class _profileState extends State<AddCard> {
                                   height: 10,
                                 ),
                                 TextFormField(
-                                  decoration:  InputDecoration(
-                                    border: new UnderlineInputBorder(),
+                                  decoration:  const InputDecoration(
+                                    border: UnderlineInputBorder(),
                                     enabledBorder: UnderlineInputBorder(
                                       borderSide: BorderSide(color: Colors.white),
                                     ),
@@ -99,8 +98,8 @@ class _profileState extends State<AddCard> {
                                   ),
                                 ),
                                 TextFormField(
-                                  decoration:  InputDecoration(
-                                    border: new UnderlineInputBorder(),
+                                  decoration:  const InputDecoration(
+                                    border: UnderlineInputBorder(),
                                     enabledBorder: UnderlineInputBorder(
                                       borderSide: BorderSide(color: Colors.white),
                                     ),
@@ -120,8 +119,8 @@ class _profileState extends State<AddCard> {
                                     SizedBox(
                                       width: 100,
                                       child: TextFormField(
-                                        decoration:  InputDecoration(
-                                          border: new UnderlineInputBorder(),
+                                        decoration:  const InputDecoration(
+                                          border: UnderlineInputBorder(),
                                           enabledBorder: UnderlineInputBorder(
                                             borderSide: BorderSide(color: Colors.white),
                                           ),
@@ -139,8 +138,8 @@ class _profileState extends State<AddCard> {
                                     SizedBox(
                                       width: 100,
                                       child: TextFormField(
-                                        decoration:  InputDecoration(
-                                          border: new UnderlineInputBorder(),
+                                        decoration:  const InputDecoration(
+                                          border: UnderlineInputBorder(),
                                           enabledBorder: UnderlineInputBorder(
                                             borderSide: BorderSide(color: Colors.white),
                                           ),
@@ -161,7 +160,7 @@ class _profileState extends State<AddCard> {
                                 const SizedBox(
                                   height: 30,
                                 ),
-                                Text(
+                                const Text(
                                   "Following category od cards are accepted here",
                                   textAlign: TextAlign.left,
                                   style: TextStyle(

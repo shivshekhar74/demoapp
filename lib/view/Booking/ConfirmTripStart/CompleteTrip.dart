@@ -1,14 +1,11 @@
 import 'dart:convert';
 import 'dart:math';
-
 import 'package:demoapp/Getx/api/ApiConstants.dart';
 import 'package:demoapp/constants.dart';
 import 'package:demoapp/view/Booking/ConfirmTripStart/ConfirmTripStartController.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_polyline_points/flutter_polyline_points.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
@@ -206,13 +203,17 @@ class _EndRides extends State<CompleteTrip> {
                           children: [
                             Row(
                               children: [
-                                ClipRRect(
-                                  borderRadius: BorderRadius.circular(80),
-                                  child: Image.network(
-                                    profile_imageShow,
-                                    height: 60,
+
+                                Center(
+                                  child: CircleAvatar(
+                                    radius: 32.0,
+                                    backgroundImage: NetworkImage(
+                                      profile_imageShow,
+                                    ),
                                   ),
                                 ),
+
+
                                 Padding(
                                   padding: const EdgeInsets.all(8.0),
                                   child: Column(

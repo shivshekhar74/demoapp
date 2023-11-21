@@ -2,11 +2,8 @@ import 'package:demoapp/Getx/api/ApiConstants.dart';
 import 'package:demoapp/SharedPref.dart';
 import 'package:demoapp/constants.dart';
 import 'package:demoapp/view/profile/AccountViewController.dart';
-import 'package:demoapp/view/profile/ProfileController.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 
 class Account_view extends StatefulWidget {
   const Account_view({Key? key}) : super(key: key);
@@ -84,7 +81,7 @@ class _profileState extends State<Account_view> {
                           : Column(
                               children: [
                                 Text(
-                                  "Welcome, ${AccountViewControllerobj.UserData_obj!.data.fullName.isEmpty}",
+                                  "Welcome, ${AccountViewControllerobj.UserData_obj!.data.fullName}",
                                   textAlign: TextAlign.left,
                                   style: const TextStyle(
                                       color: Colors.white,

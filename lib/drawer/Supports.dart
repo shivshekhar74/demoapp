@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../constants.dart';
 
 class Supports extends StatefulWidget {
+  const Supports({super.key});
+
   @override
   _Supports createState() => _Supports();
 }

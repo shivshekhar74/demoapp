@@ -61,6 +61,7 @@ class ConfirmPickupController extends GetxController {
     carcategoryname    = Get.find<HomeController>().carcategoryname.toString();
     carcategorphoto    = Get.find<HomeController>().carcategorphoto.toString();
     price              = argumentData[0].toString();
+
     super.onInit();
   }
 

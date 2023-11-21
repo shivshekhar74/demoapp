@@ -1,18 +1,17 @@
 import 'dart:convert';
 import 'dart:math';
-
 import 'package:demoapp/Getx/api/ApiConstants.dart';
 import 'package:demoapp/constants.dart';
 import 'package:demoapp/view/ConfirmPickup/ConfirmPickupController.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_polyline_points/flutter_polyline_points.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:http/http.dart' as http;
 
 class ConfirmPickup extends StatefulWidget {
+  const ConfirmPickup({super.key});
+
   @override
   _SendFeedbackPageState createState() => _SendFeedbackPageState();
 }
@@ -273,12 +272,12 @@ class _SendFeedbackPageState extends State<ConfirmPickup> {
                               const SizedBox(
                                 height: 20,
                               ),
-                              const Row(
+                               Row(
                                 children: [
                                   Expanded(
-                                    child: Text("Lex Budget ride - save money",
+                                    child: Text("${ConfirmPickupControllerobj.carcategoryname} ride - save money",
                                       textAlign: TextAlign.left,
-                                      style: TextStyle(
+                                      style: const TextStyle(
                                           color: Colors.white,
                                           fontSize: 12,
                                           fontFamily: "FontMain"),

@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'package:demoapp/Controller/SoketActivity.dart';
 import 'package:demoapp/NotificationServices.dart';
 import 'package:demoapp/SharedPref.dart';
 import 'package:demoapp/constants.dart';
@@ -7,10 +6,10 @@ import 'package:demoapp/drawer/navmain.dart';
 import 'package:demoapp/view/profile/LoginPage.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 
 class SplashScreen extends StatefulWidget {
+  const SplashScreen({super.key});
+
   @override
   State<SplashScreen> createState() => _SplashScreenState();
 }

@@ -1,5 +1,4 @@
 import 'package:demoapp/constants.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 class ShareApp extends StatefulWidget {

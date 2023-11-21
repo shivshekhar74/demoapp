@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 class LiveTracking extends StatefulWidget {
+  const LiveTracking({super.key});
+
   @override
   _LiveTracking createState() => _LiveTracking();
 }

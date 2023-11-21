@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:demoapp/Getx/api/ApiConstants.dart';
 import 'package:demoapp/SharedPref.dart';
 import 'package:demoapp/view/profile/userModel.dart';

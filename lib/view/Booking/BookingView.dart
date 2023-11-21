@@ -1,9 +1,7 @@
 import 'package:demoapp/constants.dart';
 import 'package:demoapp/view/Booking/BookingController.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 
 class BookingView extends StatelessWidget {
   const BookingView({Key? key}) : super(key: key);
@@ -202,8 +200,8 @@ class BookingView extends StatelessWidget {
 
 
                                   iconColor: Colors.red,
-                                  title: Text(product.name,style: TextStyle(color: Colors.white,fontSize: 15,fontWeight: FontWeight.bold,fontFamily: "FontMain"),),
-                                  subtitle: Text(product.price,style: TextStyle(color: Colors.yellow,fontSize: 13,fontFamily: "FontMain")),
+                                  title: Text(product.name,style: const TextStyle(color: Colors.white,fontSize: 15,fontWeight: FontWeight.bold,fontFamily: "FontMain"),),
+                                  subtitle: Text(product.price,style: const TextStyle(color: Colors.yellow,fontSize: 13,fontFamily: "FontMain")),
                                   // Use Obx(()=> to update icon color when product.inWishList change
                                   trailing: Obx(() => IconButton(
                                     onPressed: () {

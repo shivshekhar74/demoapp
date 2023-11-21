@@ -1,13 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
-
-import 'package:demoapp/Controller/HomeController.dart';
 import 'package:demoapp/Getx/api/ApiConstants.dart';
-import 'package:demoapp/Getx/api/NavigationService.dart';
 import 'package:demoapp/SharedPref.dart';
 import 'package:demoapp/view/profile/UserData.dart';
 import 'package:demoapp/view/profile/userModel.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;

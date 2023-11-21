@@ -5,7 +5,6 @@ import 'package:demoapp/drawer/promodcode.dart';
 import 'package:demoapp/view/AppReports/appreport.dart';
 import 'package:demoapp/view/HomePage/HomeActivity.dart';
 import 'package:demoapp/view/Loyalti/loyality.dart';
-import 'package:demoapp/view/RateReview/RateAndReview.dart';
 import 'package:demoapp/view/RidesPage/RidesPage.dart';
 import 'package:demoapp/view/RidesPage/bid_ride_page.dart';
 import 'package:demoapp/view/Setting/Setting.dart';
@@ -14,7 +13,6 @@ import 'package:demoapp/view/TrackingPage/TrackingPage.dart';
 import 'package:demoapp/view/profile/profile.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'Logout.dart';
 import 'paymentmethord.dart';
 import 'my_drawer_header.dart';
@@ -154,9 +152,7 @@ class _HomePageState extends State<HomePage> {
     } else if (currentPage == DrawerSections.shareapp) {
       container = ShareApp();
     }
-    else if (currentPage == DrawerSections.ratereview) {
-      container = RateAndReview();
-    }else if (currentPage == DrawerSections.logout) {
+    else if (currentPage == DrawerSections.logout) {
       container = Logout();
     }
     return Scaffold(
@@ -214,9 +210,7 @@ class _HomePageState extends State<HomePage> {
               currentPage == DrawerSections.promodcode ? true : false),
           menuItem(11, "Share App", Icons.share,
               currentPage == DrawerSections.shareapp ? true : false),
-          menuItem(12, "Rate & Review", Icons.rate_review_sharp,
-              currentPage == DrawerSections.ratereview ? true : false),
-          menuItem(13, "Log Out", Icons.logout,
+          menuItem(12, "Log Out", Icons.logout,
               currentPage == DrawerSections.logout ? true : false),
           Padding(
             padding: const EdgeInsets.all(8.0),
@@ -275,10 +269,8 @@ class _HomePageState extends State<HomePage> {
             else if (id == 11) {
               Get.toNamed("/ShareApp", arguments: ['parameter1', 'parameter2']);
             }
+
             else if (id == 12) {
-              Get.toNamed("/RateAndReview", arguments: ['parameter1', 'parameter2']);
-            }
-            else if (id == 13) {
               Get.toNamed("/Logout", arguments: ['parameter1', 'parameter2']);
             }
           });

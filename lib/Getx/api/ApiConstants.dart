@@ -5,6 +5,9 @@ class ApiConstants {
 
   static String googleApi = 'AIzaSyAvu0uQmz4wQwGKs1ilGQR1lJSKGcijO6w';
 
+  static String countrycodeD = 'IN';
+
+
   static String LexbaseUrl = 'https://ridewithlex.com/api/';
   static String img_baseurl = 'https://ridewithlex.com/public/uploads/car_image/';
   static String Lexregister = LexbaseUrl+'register';

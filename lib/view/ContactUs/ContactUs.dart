@@ -1,9 +1,7 @@
 import 'package:demoapp/constants.dart';
 import 'package:demoapp/view/ContactUs/CantactUsController.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 
 class ContactUs extends StatefulWidget {
   const ContactUs({Key? key}) : super(key: key);

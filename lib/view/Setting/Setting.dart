@@ -1,9 +1,7 @@
 import 'package:demoapp/constants.dart';
 import 'package:demoapp/view/Setting/SettingController.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:getwidget/components/dropdown/gf_dropdown.dart';
 class Setting extends StatefulWidget {
 
@@ -162,12 +160,12 @@ class _SettingState extends State<Setting> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Padding(
-                  padding: const EdgeInsets.only(left: 20,top: 30),
+                const Padding(
+                  padding: EdgeInsets.only(left: 20,top: 30),
                   child: Text("Currency",style: TextStyle(color: Colors.white,fontSize: 14,fontWeight: FontWeight.bold, fontFamily: "FontMain",),),
                 ),
                 Container(
-                  margin: EdgeInsets.all(15),
+                  margin: const EdgeInsets.all(15),
                   height: 45,
                   child:  GetX<SettingController>(
                       builder: (state) {
@@ -180,15 +178,15 @@ class _SettingState extends State<Setting> {
                                   color: Colors.black26, width: 2),
                               dropdownButtonColor: const Color(0xFF3c3c3c),
                               dropdownColor: Colors.grey.shade800,
-                              value: languageValue,
+                              value: dropdownValue,
 
-                              items: state.items.value.map((value) => DropdownMenuItem(
+                              items: state.currency.value.map((value) => DropdownMenuItem(
                                 value: value,
                                 child: Text(value,style: const TextStyle(color: Colors.white,fontFamily: "FontMain",fontSize: 13),),
                               )).toList(),
                               onChanged: (newValue) {
                                 setState(() {
-                                  languageValue = newValue;
+                                  dropdownValue = newValue;
                                 });
                               },
                             ),
@@ -196,17 +194,17 @@ class _SettingState extends State<Setting> {
                       }
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.only(left: 20,top: 10),
+                const Padding(
+                  padding: EdgeInsets.only(left: 20,top: 10),
                   child: Text("Language",style: TextStyle(color: Colors.white,fontSize: 14,fontWeight: FontWeight.bold, fontFamily: "FontMain",),),
                 ),
                 Container(
-                  margin: EdgeInsets.all(15),
+                  margin: const EdgeInsets.all(15),
 
                   height: 45,
                   child: GetX<SettingController>(
                     builder: (state) {
-                      return state.isLoading.value? Center(child: CircularProgressIndicator()) : DropdownButtonHideUnderline(
+                      return state.isLoading.value? const Center(child: CircularProgressIndicator()) : DropdownButtonHideUnderline(
                         child: GFDropdown(
                           hint: const Text('Tab to select language',style: TextStyle(color: Colors.white54, fontFamily: "FontMain",fontSize: 13),),
                           borderRadius: BorderRadius.circular(15),
@@ -216,7 +214,7 @@ class _SettingState extends State<Setting> {
                           dropdownColor: Colors.grey.shade800,
                           value: languageValue,
 
-                          items: state.items.value.map((value) => DropdownMenuItem(
+                          items: state.laungauge.value.map((value) => DropdownMenuItem(
                             value: value,
                             child: Text(value,style: const TextStyle(color: Colors.white,fontFamily: "FontMain",fontSize: 13),),
                           )).toList(),
@@ -232,8 +230,8 @@ class _SettingState extends State<Setting> {
                 ),
 
 
-                SizedBox(height: 25,),
-                Row(
+                const SizedBox(height: 25,),
+                const Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children:  [
                     Padding(

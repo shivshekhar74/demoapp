@@ -1,10 +1,7 @@
 import 'package:demoapp/constants.dart';
 import 'package:demoapp/view/profile/LoginController.dart';
-import 'package:demoapp/view/profile/ProfileController.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({Key? key}) : super(key: key);

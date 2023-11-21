@@ -1,14 +1,12 @@
-import 'dart:math';
 
+import 'dart:math';
 import 'package:demoapp/Getx/api/ApiConstants.dart';
 import 'package:demoapp/constants.dart';
 import 'package:demoapp/view/Booking/ConfirmTripStart/ConfirmTripStartController.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_phone_direct_caller/flutter_phone_direct_caller.dart';
 import 'package:flutter_polyline_points/flutter_polyline_points.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 class ConfirmTripStart extends StatefulWidget {
@@ -265,74 +263,114 @@ class _EndRides extends State<ConfirmTripStart> {
                       Container(
                         margin: const EdgeInsets.only(
                             left: 30, right: 30, bottom: 30, top: 15),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        child: Column(
                           children: [
                             Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Row(
                                   children: [
-                                    ClipRRect(
-                                      borderRadius: BorderRadius.circular(80),
-                                      child: Image.network(
-                                        profile_imageShow,
-                                        height: 60,
-                                      ),
-                                    ),
-                                    Padding(
-                                      padding: const EdgeInsets.all(15),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            ConfirmTripStartControllerobj
-                                                .customer_name,
-                                            style: const TextStyle(
-                                              fontSize: 17,
-                                              fontFamily: "FontMain",
-                                              color: Color(0xfff6bf02),
-                                              fontWeight: FontWeight.bold,
+                                    Row(
+                                      children: [
+                                        Center(
+                                          child: CircleAvatar(
+                                            radius: 32.0,
+                                            backgroundImage: NetworkImage(
+                                              profile_imageShow,
                                             ),
                                           ),
-                                          const Row(
+                                        ),
+                                        Padding(
+                                          padding: const EdgeInsets.all(15),
+                                          child: Column(
                                             children: [
-                                              Icon(Icons.star,
-                                                  size: 15,
-                                                  color: Colors.amber),
-                                              Text(
-                                                "4.8",
-                                                style: TextStyle(
-                                                  fontSize: 11,
-                                                  fontFamily: "FontMain",
-                                                  color: Color(0xffffffff),
-                                                  fontWeight: FontWeight.bold,
+                                              Row(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.start,
+                                                children: [
+                                                  Text(
+                                                    ConfirmTripStartControllerobj
+                                                        .customer_name,
+                                                    style: const TextStyle(
+                                                      fontSize: 18,
+                                                      fontFamily: "FontMain",
+                                                      color: Color(0xffffffff),
+                                                      fontWeight: FontWeight.bold,
+                                                    ),
+                                                  ),
+                                                  Container(
+                                                    margin: const EdgeInsets.only(top: 8,left: 10),
+                                                    child: const Row(
+                                                      children: [
+                                                        Icon(Icons.star,
+                                                            size: 15,
+                                                            color: Colors.amber),
+                                                        Text(
+                                                          "4.8",
+                                                          style: TextStyle(
+                                                            fontSize: 11,
+                                                            fontFamily: "FontMain",
+                                                            color: Colors.amber,
+                                                            fontWeight: FontWeight.bold,
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
+
+                                                ],
+                                              ),
+                                              Container(
+                                                margin: const EdgeInsets.only(top: 3),
+                                                child: const Row(
+                                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                                  mainAxisAlignment: MainAxisAlignment.start,
+                                                  children: [
+                                                    Text(
+                                                      "4.8",
+                                                      style: TextStyle(
+                                                        fontSize: 11,
+                                                        fontFamily: "FontMain",
+                                                        color: Colors.white70,
+                                                      ),
+                                                    ),
+                                                    Text(
+                                                      "4.8",
+                                                      style: TextStyle(
+                                                        fontSize: 14,
+                                                        fontFamily: "FontMain",
+                                                        color: Colors.amber,
+                                                        fontWeight: FontWeight.bold,
+                                                      ),
+                                                    ),
+                                                  ],
                                                 ),
                                               ),
                                             ],
                                           ),
-                                        ],
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                                const Column(
+                                  children: [
+                                    Text(
+                                      "Driver",
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        color: Colors.white,
+                                        fontFamily: "FontMain",
+                                        fontWeight: FontWeight.bold,
                                       ),
                                     ),
                                   ],
                                 ),
                               ],
                             ),
-                            const Column(
-                              children: [
-                                Text(
-                                  "Driver",
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: Colors.white,
-                                    fontFamily: "FontMain",
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ],
-                            ),
+
                           ],
                         ),
                       ),

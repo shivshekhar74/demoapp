@@ -1,13 +1,13 @@
 import 'package:demoapp/Getx/api/ApiConstants.dart';
 import 'package:demoapp/constants.dart';
 import 'package:demoapp/view/RateReview/RateAndReviewController.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 
 class RateAndReview extends StatefulWidget {
+  const RateAndReview({super.key});
+
   @override
   _SendFeedbackPageState createState() => _SendFeedbackPageState();
 }
@@ -128,7 +128,7 @@ class _SendFeedbackPageState extends State<RateAndReview> {
                                 height: size.height * .75,
                                 width: size.width * 0.9,
                                 decoration: BoxDecoration(
-                                  color: Color(0xFF3c3c3c),
+                                  color: const Color(0xFF3c3c3c),
                                   borderRadius: BorderRadius.circular(30),
                                 ),
                                 child: Padding(
@@ -237,8 +237,8 @@ class _SendFeedbackPageState extends State<RateAndReview> {
                                               width: 20,
                                             ),
                                             SizedBox(
-                                              width: 30,
-                                              height: 30,
+                                              width: 40,
+                                              height: 40,
                                               child: ClipRRect(
                                                 borderRadius:
                                                 BorderRadius.circular(80),
