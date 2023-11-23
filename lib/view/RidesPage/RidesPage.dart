@@ -17,7 +17,7 @@ class _RidesPage extends State<RidesPage> {
     super.initState();
     final RidesControllerPast RidesControllerobj = Get.put(RidesControllerPast());
     RidesControllerobj.fetchData(0);
-
+    RidesControllerobj.changeTile(0);
   }
   @override
   Widget build(BuildContext context) {
@@ -202,7 +202,7 @@ class _RidesPage extends State<RidesPage> {
                       padding: const EdgeInsets.only(top: 30),
                       child: Obx(() {
                         return RidesControllerobj.isLoading.value
-                            ? Center(child: CircularProgressIndicator())
+                            ? const Center(child: CircularProgressIndicator())
                             : RidesControllerobj.dataSize == 0
                             ? Center(
                             child: Column(
@@ -239,10 +239,10 @@ class _RidesPage extends State<RidesPage> {
                                             width: 25,
                                             decoration: BoxDecoration(
                                               shape: BoxShape.circle,
-                                              color: Color(0xffFFFFFF),
+                                              color: const Color(0xffFFFFFF),
                                               border: Border.all(
                                                 color:
-                                                Color(0xffDBDBDB),
+                                                const Color(0xffDBDBDB),
                                                 width: 1,
                                               ),
                                             ),
@@ -306,7 +306,7 @@ class _RidesPage extends State<RidesPage> {
                                                 .data[index]
                                                 .dropLocation,
                                             textAlign: TextAlign.start,
-                                            style: TextStyle(
+                                            style: const TextStyle(
                                               color: Colors.white,
                                               fontSize: 13,
                                               fontFamily: "FontMain",
@@ -343,7 +343,7 @@ class _RidesPage extends State<RidesPage> {
                                           child: Text(
                                             "${RidesControllerobj.allTaskModel.data[index].bid} CHF",
                                             textAlign: TextAlign.start,
-                                            style: TextStyle(
+                                            style: const TextStyle(
                                               color: Colors.white,
                                               fontSize: 13,
                                               fontFamily: "FontMain",

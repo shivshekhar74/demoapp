@@ -66,52 +66,47 @@ class CantactUsController extends GetxController {
   }
 
   Future<void> registrationOfuser(BuildContext context,
-      String full_name,
+      String name,
       String email,
       String phone,
       String message,) async {
     try {
       isLoading(true);
-      var jsonResponse;
+      int uid = await SharedPref.getcustmerid();
       Map data = {
-        "full_name": full_name,
+        "uid": uid,
+        "name": name,
         "email": email,
         "phone": phone,
         "message": message,
       };
-      var url = ApiConstants.Lexregister;
+      var url = ApiConstants.addSupport;
       String body = json.encode(data);
       var response = await http.post(Uri.parse(url),
           body: body, headers: {'Content-Type': 'application/json'});
 
       if (response.statusCode == 200) {
-        jsonResponse = json.decode(response.body.toString());
-        String jsonTutorial = jsonEncode(jsonResponse);
-        var respo = jsonDecode(jsonTutorial);
-        String status = respo['status'].toString();
+        var result = json.decode(response.body.toString());
+        String status = result['status'].toString();
         if (status == "404") {
-          String error = respo['error'].toString();
+          String error = result['error'].toString();
           Get.showSnackbar(
             GetSnackBar(
               title: "ERROR",
               message: error,
-              duration: Duration(seconds: 3),
-            ),
-          );
-        } else {
-          UserModelobj = UserModel.fromJson(jsonResponse);
-          var uid = UserModelobj?.uid.toString();
-          var message = UserModelobj?.message.toString();
-          Get.showSnackbar(
-            GetSnackBar(
-              title: "User registered successfully ",
-              message: "User ID -${uid!}",
               duration: const Duration(seconds: 3),
             ),
           );
-          SharedPref.setcustmerid(int.parse(uid));
-          Navigator.of(context).pushNamedAndRemoveUntil(
-              "/navmain", (route) => false);
+        } else {
+
+          Get.showSnackbar(
+            const GetSnackBar(
+              title: "Successfully ",
+              message: "Data submitted successfully ",
+              duration: Duration(seconds: 3),
+            ),
+          );
+
         }
       } else {
         Get.showSnackbar(

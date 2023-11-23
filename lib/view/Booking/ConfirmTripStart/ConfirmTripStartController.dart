@@ -16,7 +16,7 @@ class ConfirmTripStartController extends GetxController {
   var channel;
   var jsonString;
   var jsonResponse,driveTime="";
-
+  var car_model="",car_no="",rating="";
 
   ///****Validation****//
   RxString password = "".obs;
@@ -42,6 +42,10 @@ class ConfirmTripStartController extends GetxController {
 
       var  latitude2 = double.parse(data["customer_latitude"].toString());
       var  longitude2 = double.parse(data["customer_longitude"].toString());
+
+       car_model = data['driver_details']["car_model"].toString();
+       car_no = data['driver_details']["car_no"].toString();
+      rating=data['driver_details']["rate"].toString();
 
       calculateDriveTime(latitude1,longitude1,latitude2,longitude2);
     }

@@ -10,7 +10,7 @@ class RidesControllerPast extends GetxController implements GetxService {
   RxInt selectedTile = 0.obs;
   RxInt slierCount = 0.obs;
   var isLoading = false.obs;
-  late CustomerData allTaskModel;
+  late AllTaskModel allTaskModel;
   var dataSize = 0;
 
   changeTile(value) {
@@ -54,14 +54,13 @@ class RidesControllerPast extends GetxController implements GetxService {
 
       if (response.statusCode == 200) {
         var result = json.decode(response.body.toString());
-        var jsonResponse = json.decode(response.body.toString());
-        String status = jsonResponse['status'].toString();
+        String status = result['status'].toString();
         if (status == "404") {
           dataSize = 0;
-          String error = jsonResponse['error'].toString();
+          String error = result['error'].toString();
           validationAlert(error);
         } else {
-          allTaskModel = CustomerData.fromJson(result);
+          allTaskModel = AllTaskModel.fromJson(result);
           dataSize = allTaskModel.data.length;
         }
       }

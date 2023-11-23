@@ -261,7 +261,7 @@ class _HomePageState extends State<HomePage> {
             } else if (id == 8) {
               Get.toNamed("/ContactUs", arguments: ['parameter1', 'parameter2']);
             } else if (id == 9) {
-              Get.toNamed("/appreport", arguments: ['parameter1', 'parameter2']);
+              Get.toNamed("/TopicChoose", arguments: ['parameter1', 'parameter2']);
             }
             else if (id == 10) {
               Get.toNamed("/promodcode", arguments: ['parameter1', 'parameter2']);

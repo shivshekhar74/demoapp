@@ -6,6 +6,7 @@ import 'package:demoapp/drawer/navmain.dart';
 import 'package:demoapp/drawer/paymentmethord.dart';
 import 'package:demoapp/drawer/promodcode.dart';
 import 'package:demoapp/view/AddCard/AddCard.dart';
+import 'package:demoapp/view/AppReports/TopicChoose.dart';
 import 'package:demoapp/view/AppReports/appreport.dart';
 import 'package:demoapp/view/Booking/ConfirmTripStart/CompleteTrip.dart';
 import 'package:demoapp/view/Booking/ConfirmTripStart/ConfirmTripStart.dart';
@@ -96,7 +97,7 @@ class MyApp extends StatelessWidget {
         GetPage(name: "/ConfirmTripStart", page: () => ConfirmTripStart()),
         GetPage(name: "/CompleteTrip", page: () => CompleteTrip()),
         GetPage(name: "/profile", page: () => profile()),
-
+        GetPage(name: "/TopicChoose", page: () => TopicChoose()),
       ],
     );
   }

@@ -5,7 +5,7 @@ class ApiConstants {
 
   static String googleApi = 'AIzaSyAvu0uQmz4wQwGKs1ilGQR1lJSKGcijO6w';
 
-  static String countrycodeD = 'IN';
+  static String countrycodeD = 'CH';
 
 
   static String LexbaseUrl = 'https://ridewithlex.com/api/';
@@ -18,8 +18,8 @@ class ApiConstants {
   static String bookFuture = LexbaseUrl+'bookFuture';
   static String addRate = LexbaseUrl+'addRate';
 
-  static String activeRide = LexbaseUrl+'active_ride';
-  static String pastRide = LexbaseUrl+'past_ride';
+  static String activeRide = LexbaseUrl+'cust_active_ride';
+  static String pastRide = LexbaseUrl+'cust_past_ride';
 
   static String multipart = 'https://ridewithlex.com/api/';
   static String multipartdd = multipart + 'maltipartdd';
@@ -28,4 +28,9 @@ class ApiConstants {
 
   static String updateProfilePicture = multipart + 'updateProfilePicture';
   static String updateProfile = multipart + 'updateProfile';
+  static String trackingHistory = multipart + 'trackingHistory';
+
+  static String trackRide = LexbaseUrl+'trackRide';
+  static String explainBrief = LexbaseUrl+'explainBrief';
+  static String addSupport = LexbaseUrl+'addSupport';
 }

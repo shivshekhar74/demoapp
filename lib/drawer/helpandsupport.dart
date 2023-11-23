@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 
-import '../constants.dart';
 
 class helpandsupport extends StatefulWidget {
   const helpandsupport({super.key});
@@ -26,7 +25,7 @@ class _PrivacyPolicyPageState extends State<helpandsupport> {
             color: Colors.black,
           ),
           // the App.build method, and use it to set our appbar title.
-          title: Text(
+          title: const Text(
             "Driver Requerment",
             style: TextStyle(color: Colors.black),
           ),
@@ -71,7 +70,7 @@ class _PrivacyPolicyPageState extends State<helpandsupport> {
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
-                                        Center(
+                                        const Center(
                                           child: Padding(
                                             padding: EdgeInsets.only(
                                                 left: 15, right: 15, top: 15),
@@ -107,7 +106,7 @@ class _PrivacyPolicyPageState extends State<helpandsupport> {
                                             mainAxisAlignment:
                                                 MainAxisAlignment.spaceBetween,
                                             children: [
-                                              Padding(
+                                              const Padding(
                                                 padding:EdgeInsets.only(left: 20),
                                                 child: Column(
                                                  mainAxisAlignment: MainAxisAlignment.center,
@@ -128,7 +127,7 @@ class _PrivacyPolicyPageState extends State<helpandsupport> {
                                                   },
                                                 child: Container(
 
-                                                  child: Padding(
+                                                  child: const Padding(
                                                     padding: EdgeInsets.only(right: 20),
                                                     child: Icon(FontAwesomeIcons.chevronCircleRight ,
                                                         color: Colors.yellow,
@@ -157,8 +156,8 @@ class _PrivacyPolicyPageState extends State<helpandsupport> {
                                               ),
                                             ],
                                           ),
-                                          margin: EdgeInsets.only(left: 15,right: 15),
-                                          child: Row(
+                                          margin: const EdgeInsets.only(left: 15,right: 15),
+                                          child: const Row(
                                             mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
                                             children: [
@@ -203,8 +202,8 @@ class _PrivacyPolicyPageState extends State<helpandsupport> {
                                               ),
                                             ],
                                           ),
-                                          margin: EdgeInsets.only(left: 15,right: 15,top: 15),
-                                          child: Row(
+                                          margin: const EdgeInsets.only(left: 15,right: 15,top: 15),
+                                          child: const Row(
                                             mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
                                             children: [
@@ -249,8 +248,8 @@ class _PrivacyPolicyPageState extends State<helpandsupport> {
                                               ),
                                             ],
                                           ),
-                                          margin: EdgeInsets.only(left: 15,right: 15,top: 15),
-                                          child: Row(
+                                          margin: const EdgeInsets.only(left: 15,right: 15,top: 15),
+                                          child: const Row(
                                             mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
                                             children: [
@@ -295,8 +294,8 @@ class _PrivacyPolicyPageState extends State<helpandsupport> {
                                               ),
                                             ],
                                           ),
-                                          margin: EdgeInsets.only(left: 15,right: 15,top: 15),
-                                          child: Row(
+                                          margin: const EdgeInsets.only(left: 15,right: 15,top: 15),
+                                          child: const Row(
                                             mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
                                             children: [
@@ -341,8 +340,8 @@ class _PrivacyPolicyPageState extends State<helpandsupport> {
                                               ),
                                             ],
                                           ),
-                                          margin: EdgeInsets.only(left: 15,right: 15,top: 15),
-                                          child: Row(
+                                          margin: const EdgeInsets.only(left: 15,right: 15,top: 15),
+                                          child: const Row(
                                             mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
                                             children: [
@@ -387,8 +386,8 @@ class _PrivacyPolicyPageState extends State<helpandsupport> {
                                               ),
                                             ],
                                           ),
-                                          margin: EdgeInsets.only(left: 15,right: 15,top: 15),
-                                          child: Row(
+                                          margin: const EdgeInsets.only(left: 15,right: 15,top: 15),
+                                          child: const Row(
                                             mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
                                             children: [

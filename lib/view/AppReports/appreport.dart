@@ -1,4 +1,6 @@
+import 'package:demoapp/view/AppReports/AppReportsController.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 import '../../constants.dart';
 
@@ -10,11 +12,14 @@ class appreport extends StatefulWidget {
 }
 
 class _SendFeedbackPageState extends State<appreport> {
-
+  final AppReportsController AppReportsControllerobj = Get.put(AppReportsController());
+  final feedback = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
+
+
     return Scaffold(
         extendBodyBehindAppBar: true,
         appBar: AppBar(
@@ -89,6 +94,8 @@ class _SendFeedbackPageState extends State<appreport> {
                                           child: SizedBox(
                                             height: 250.0,
                                             child: TextField(
+                                              controller: feedback,
+
                                               keyboardType: TextInputType.multiline,
                                               minLines: 1, // <-- SEE HERE
                                               maxLines: 10,
@@ -142,7 +149,12 @@ class _SendFeedbackPageState extends State<appreport> {
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(20),
                               ),
-                              onPressed: () {},
+                              onPressed: () {
+                                String fe = feedback.text.toString().trim();
+                                AppReportsControllerobj.saveFeedback(fe);
+
+
+                              },
                               child: const Text(
                                 "Send",
                                 textAlign: TextAlign.left,

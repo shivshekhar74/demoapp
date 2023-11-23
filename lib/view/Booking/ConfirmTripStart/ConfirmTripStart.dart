@@ -301,15 +301,15 @@ class _EndRides extends State<ConfirmTripStart> {
                                                     ),
                                                   ),
                                                   Container(
-                                                    margin: const EdgeInsets.only(top: 8,left: 10),
-                                                    child: const Row(
+                                                    margin:  const EdgeInsets.only(top: 8,left: 10),
+                                                    child:  Row(
                                                       children: [
-                                                        Icon(Icons.star,
+                                                        const Icon(Icons.star,
                                                             size: 15,
                                                             color: Colors.amber),
                                                         Text(
-                                                          "4.8",
-                                                          style: TextStyle(
+                                                          ConfirmTripStartControllerobj.rating=="null"? "1":ConfirmTripStartControllerobj.rating,
+                                                          style: const TextStyle(
                                                             fontSize: 11,
                                                             fontFamily: "FontMain",
                                                             color: Colors.amber,
@@ -323,23 +323,27 @@ class _EndRides extends State<ConfirmTripStart> {
                                                 ],
                                               ),
                                               Container(
-                                                margin: const EdgeInsets.only(top: 3),
-                                                child: const Row(
+                                                margin:  const EdgeInsets.only(top: 3),
+                                                child:  Row(
                                                   crossAxisAlignment: CrossAxisAlignment.start,
                                                   mainAxisAlignment: MainAxisAlignment.start,
                                                   children: [
-                                                    Text(
-                                                      "4.8",
-                                                      style: TextStyle(
-                                                        fontSize: 11,
-                                                        fontFamily: "FontMain",
-                                                        color: Colors.white70,
+                                                    Container(
+                                                      margin:  const EdgeInsets.only(top: 5),
+                                                      child: Text(
+                                                        ConfirmTripStartControllerobj.car_model,
+                                                        style: const TextStyle(
+                                                          fontSize: 13,
+                                                          fontFamily: "FontMain",
+                                                          color: Colors.white,
+                                                        ),
                                                       ),
                                                     ),
-                                                    Text(
-                                                      "4.8",
-                                                      style: TextStyle(
-                                                        fontSize: 14,
+                                                     const SizedBox(width: 3,),
+                                                     Text(
+                                                      ConfirmTripStartControllerobj.car_no,
+                                                      style: const TextStyle(
+                                                        fontSize: 16,
                                                         fontFamily: "FontMain",
                                                         color: Colors.amber,
                                                         fontWeight: FontWeight.bold,

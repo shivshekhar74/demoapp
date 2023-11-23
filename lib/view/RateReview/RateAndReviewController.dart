@@ -1,30 +1,32 @@
 
 import 'dart:convert';
 
-import 'package:demoapp/drawer/navmain.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 
 import '../../Getx/api/ApiConstants.dart';
 import '../../SharedPref.dart';
-
+import 'package:flutter_sms/flutter_sms.dart';
 
 class RateAndReviewController extends GetxController {
   var items = [].obs;
   var isLoading = false.obs;
   int rating = 3;
   String totaRating="";
-  var dfull_name = "", dprofile_image = "", cprofile_image = "", cfull_name;
+  var dfull_name = "", dprofile_image = "", cprofile_image = "", cfull_name,phone="",confirm_booking_id="";
   @override
   void onInit() {
     super.onInit();
     var dataPass = Get.arguments['data'] ?? "";
+
     if (dataPass != "") {
       dfull_name = dataPass["driver_details"]["full_name"].toString();
       dprofile_image = dataPass["driver_details"]["profile_image"].toString();
       cprofile_image = dataPass["customer_details"]["profile_image"].toString();
       cfull_name = dataPass["customer_details"]["full_name"].toString();
+      phone = dataPass["driver_details"]["phone"].toString();
+      confirm_booking_id = dataPass["confirm_booking_id"].toString();
     }
   }
 
@@ -44,7 +46,9 @@ class RateAndReviewController extends GetxController {
         "uid": uid,
         "rate": rate,
         "comment": comment,
-        "rate_by":"Customer"
+        "rate_by":"Customer",
+        "confirm_booking_id":confirm_booking_id
+
       };
       var url=ApiConstants.addRate;
 
@@ -81,6 +85,20 @@ class RateAndReviewController extends GetxController {
       isLoading(false);
     }
   }
+
+  void send() {
+    String message = "This is a test message!";
+    List<String> recipents = [phone.toString()];
+
+    _sendSMS(message, recipents);
+  }
+  void _sendSMS(String message, List<String> recipents) async {
+    String _result = await sendSMS(message: message, recipients: recipents)
+        .catchError((onError) {
+      print(onError);
+    });
+    print(_result);
+  }
 }
 
 void validationAlert(String mgs) {
@@ -99,3 +117,4 @@ bool isEmail(String em) {
   RegExp regExp = new RegExp(p);
   return regExp.hasMatch(em);
 }
+

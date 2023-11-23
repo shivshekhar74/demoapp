@@ -2,6 +2,7 @@ import 'package:demoapp/Getx/api/ApiConstants.dart';
 import 'package:demoapp/constants.dart';
 import 'package:demoapp/view/RateReview/RateAndReviewController.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_phone_direct_caller/flutter_phone_direct_caller.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
 
@@ -76,8 +77,7 @@ class _SendFeedbackPageState extends State<RateAndReview> {
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
-    final RateAndReviewController RateAndReviewControllerobj =
-        Get.put(RateAndReviewController());
+    final RateAndReviewController RateAndReviewControllerobj = Get.put(RateAndReviewController());
 
     return WillPopScope(
         onWillPop: _onPop,
@@ -275,28 +275,35 @@ class _SendFeedbackPageState extends State<RateAndReview> {
                                                 ],
                                               ),
                                             ),
-                                            const SizedBox(
+                                             SizedBox(
                                               child: Align(
                                                 alignment: Alignment.topRight,
                                                 child: Center(
                                                   child: Row(
                                                     children: [
-                                                      Icon(
-                                                        Icons.call,
+                                                      IconButton(
                                                         color: Colors.white,
-                                                        size: 20,
+                                                        onPressed: () {
+                                                          FlutterPhoneDirectCaller.callNumber(
+                                                              RateAndReviewControllerobj.phone);
+
+                                                        },
+                                                        icon: const Icon(Icons.call),
                                                       ),
-                                                      SizedBox(
-                                                        height: 20,
+                                                      const SizedBox(
+                                                        height: 5,
                                                       ),
-                                                      Padding(
+                                                       Padding(
                                                         padding:
-                                                        EdgeInsets.all(
-                                                            10),
-                                                        child: Icon(
-                                                          Icons.message,
+                                                        const EdgeInsets.all(
+                                                            5),
+                                                        child:  IconButton(
                                                           color: Colors.white,
-                                                          size: 20,
+                                                          onPressed: () {
+
+                                                            RateAndReviewControllerobj.send();
+                                                          },
+                                                          icon: const Icon(Icons.message),
                                                         ),
                                                       ),
                                                     ],

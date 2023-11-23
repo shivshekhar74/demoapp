@@ -1,23 +1,23 @@
 // To parse this JSON data, do
 //
-//     final customerData = customerDataFromJson(jsonString);
+//     final allTaskModel = allTaskModelFromJson(jsonString);
 
 import 'dart:convert';
 
-CustomerData customerDataFromJson(String str) => CustomerData.fromJson(json.decode(str));
+AllTaskModel allTaskModelFromJson(String str) => AllTaskModel.fromJson(json.decode(str));
 
-String customerDataToJson(CustomerData data) => json.encode(data.toJson());
+String allTaskModelToJson(AllTaskModel data) => json.encode(data.toJson());
 
-class CustomerData {
+class AllTaskModel {
   String status;
   List<Datum> data;
 
-  CustomerData({
+  AllTaskModel({
     required this.status,
     required this.data,
   });
 
-  factory CustomerData.fromJson(Map<String, dynamic> json) => CustomerData(
+  factory AllTaskModel.fromJson(Map<String, dynamic> json) => AllTaskModel(
     status: json["status"],
     data: List<Datum>.from(json["data"].map((x) => Datum.fromJson(x))),
   );
@@ -42,6 +42,10 @@ class Datum {
   dynamic journeyEndTime;
   int journeyStatus;
   dynamic paymentId;
+  String customerLongitude;
+  String customerLatitude;
+  dynamic adminFee;
+  String adminPaymentStatus;
   DateTime createdAt;
   DateTime updatedAt;
   dynamic deletedAt;
@@ -60,6 +64,10 @@ class Datum {
     required this.journeyEndTime,
     required this.journeyStatus,
     required this.paymentId,
+    required this.customerLongitude,
+    required this.customerLatitude,
+    required this.adminFee,
+    required this.adminPaymentStatus,
     required this.createdAt,
     required this.updatedAt,
     required this.deletedAt,
@@ -79,6 +87,10 @@ class Datum {
     journeyEndTime: json["journey_end_time"],
     journeyStatus: json["journey_status"],
     paymentId: json["payment_id"],
+    customerLongitude: json["customer_longitude"],
+    customerLatitude: json["customer_latitude"],
+    adminFee: json["admin_fee"],
+    adminPaymentStatus: json["admin_payment_status"],
     createdAt: DateTime.parse(json["created_at"]),
     updatedAt: DateTime.parse(json["updated_at"]),
     deletedAt: json["deleted_at"],
@@ -98,6 +110,10 @@ class Datum {
     "journey_end_time": journeyEndTime,
     "journey_status": journeyStatus,
     "payment_id": paymentId,
+    "customer_longitude": customerLongitude,
+    "customer_latitude": customerLatitude,
+    "admin_fee": adminFee,
+    "admin_payment_status": adminPaymentStatus,
     "created_at": createdAt.toIso8601String(),
     "updated_at": updatedAt.toIso8601String(),
     "deleted_at": deletedAt,

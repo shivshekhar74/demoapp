@@ -24,7 +24,7 @@ class _Supports extends State<Supports> {
             color: Colors.black,
           ),
           // the App.build method, and use it to set our appbar title.
-          title:Text("Supports"),
+          title:const Text("Supports"),
         ),
         body:Container(
           color: Colors.black,
