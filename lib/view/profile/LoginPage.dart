@@ -8,35 +8,33 @@ class LoginPage extends StatefulWidget {
 
   @override
   State<LoginPage> createState() => _profileState();
-
 }
+
 @override
 void initState() {
-   initState();
-
+  initState();
 }
 
-
 class _profileState extends State<LoginPage> {
-
   Future<bool> _onPop() async {
     return false;
   }
+
   final cltEmailId = TextEditingController();
   final cltpassword = TextEditingController();
   final sendemail = TextEditingController();
 
   final LoginController LoginController_obj = Get.put(LoginController());
+  bool _obscureText = true;
 
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
     return WillPopScope(
         onWillPop: _onPop,
-        child:  Scaffold(
+        child: Scaffold(
           backgroundColor: primary_black,
           extendBodyBehindAppBar: true,
-
           body: SingleChildScrollView(
             child: Stack(
               children: [
@@ -66,9 +64,8 @@ class _profileState extends State<LoginPage> {
                         "Please login to continue",
                         textAlign: TextAlign.left,
                         style: TextStyle(
-                            color: Colors.black,
-                            fontSize: 13,
-                            fontWeight: FontWeight.bold,
+                            color: Colors.black54,
+                            fontSize: 15,
                             fontFamily: "FontMain"),
                       ),
                     ],
@@ -77,14 +74,15 @@ class _profileState extends State<LoginPage> {
                 Container(
                   height: size.height * 0.45,
                   width: size.height * 0.9,
-                  margin:
-                  EdgeInsets.only(left: 20, right: 20, top: size.height * 0.30),
+                  margin: EdgeInsets.only(
+                      left: 20, right: 20, top: size.height * 0.30),
                   decoration: const BoxDecoration(
                     color: secodary_black,
                     borderRadius: BorderRadius.all(Radius.circular(30)),
                   ),
                   child: Container(
-                    margin: EdgeInsets.only(top: size.height * 0.08, left: 20, right: 20),
+                    margin: EdgeInsets.only(
+                        top: size.height * 0.08, left: 20, right: 20),
                     child: Column(
                       children: [
                         Padding(
@@ -94,8 +92,8 @@ class _profileState extends State<LoginPage> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               const Padding(
-                                padding:
-                                EdgeInsets.only(left: 15, right: 15, top: 15),
+                                padding: EdgeInsets.only(
+                                    left: 15, right: 15, top: 15),
                                 child: Text("Email or Phone Number",
                                     style: TextStyle(
                                         color: Colors.white,
@@ -112,15 +110,16 @@ class _profileState extends State<LoginPage> {
                                     style: const TextStyle(
                                         fontSize: 14, color: Colors.white),
                                     decoration: InputDecoration(
-                                      hintText: "Enter your email",
+                                      hintText: "Email or phone number",
                                       hintStyle: const TextStyle(
                                           fontSize: 13.0,
                                           fontFamily: "FontMain",
                                           color: Colors.white),
                                       border: OutlineInputBorder(
-                                          borderRadius: BorderRadius.circular(15),
-                                          borderSide:
-                                          const BorderSide(color: Colors.amber)),
+                                          borderRadius:
+                                              BorderRadius.circular(15),
+                                          borderSide: const BorderSide(
+                                              color: Colors.amber)),
                                     ),
                                   ),
                                 ),
@@ -147,20 +146,34 @@ class _profileState extends State<LoginPage> {
                                 child: SizedBox(
                                   height: 50.0,
                                   child: TextField(
-                                    keyboardType: TextInputType.emailAddress,
+                                    keyboardType: TextInputType.visiblePassword,
                                     controller: cltpassword,
+                                    obscureText: _obscureText,
                                     style: const TextStyle(
                                         fontSize: 14, color: Colors.white),
                                     decoration: InputDecoration(
-                                      hintText: "Enter your password",
+                                      suffixIcon: GestureDetector(
+                                        onTap: () {
+                                          setState(() {
+                                            _obscureText = !_obscureText;
+                                          });
+                                        },
+                                        child: Icon(
+                                          _obscureText
+                                              ? Icons.visibility
+                                              : Icons.visibility_off,
+                                        ),
+                                      ),
+                                      hintText: "*****",
                                       hintStyle: const TextStyle(
-                                          fontSize: 13.0,
+                                          fontSize: 15.0,
                                           fontFamily: "FontMain",
                                           color: Colors.white),
                                       border: OutlineInputBorder(
-                                          borderRadius: BorderRadius.circular(15),
-                                          borderSide:
-                                          const BorderSide(color: Colors.amber)),
+                                          borderRadius:
+                                              BorderRadius.circular(15),
+                                          borderSide: const BorderSide(
+                                              color: Colors.amber)),
                                     ),
                                   ),
                                 ),
@@ -168,14 +181,145 @@ class _profileState extends State<LoginPage> {
                             ],
                           ),
                         ),
+                        Column(
+                          children: <Widget>[
+                            Align(
+                              alignment: Alignment.topRight,
+                              child: GestureDetector(
+                                onTap: () {
+                                  Get.dialog(
+                                    SizedBox(
+                                      height: size.width * .85,
+                                      width: size.width * .8,
+                                      child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          Padding(
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: 40),
+                                            child: Container(
+                                              decoration: const BoxDecoration(
+                                                color: Colors.white,
+                                                borderRadius: BorderRadius.all(
+                                                  Radius.circular(20),
+                                                ),
+                                              ),
+                                              child: Padding(
+                                                padding:
+                                                    const EdgeInsets.all(20.0),
+                                                child: Material(
+                                                  child: Column(
+                                                    children: [
+                                                      const SizedBox(height: 3),
+                                                      const Text(
+                                                        " Forgot password     ",
+                                                        textAlign:
+                                                            TextAlign.center,
+                                                        style: TextStyle(
+                                                            color: Colors.blue,
+                                                            fontWeight:
+                                                                FontWeight.w500,
+                                                            fontSize: 17),
+                                                      ),
+                                                      TextField(
+                                                        keyboardType:
+                                                            TextInputType
+                                                                .emailAddress,
+                                                        controller: sendemail,
+                                                        style: const TextStyle(
+                                                            color:
+                                                                Colors.black54),
+                                                        decoration:
+                                                            const InputDecoration(
+                                                          enabledBorder:
+                                                              UnderlineInputBorder(
+                                                            borderSide:
+                                                                BorderSide(
+                                                                    color: Colors
+                                                                        .grey),
+                                                          ),
+                                                          labelStyle: TextStyle(
+                                                              color: Colors
+                                                                  .black54,
+                                                              fontSize: 15,
+                                                              fontFamily:
+                                                                  "FontMain"),
+                                                          labelText: 'Email',
+                                                        ),
+                                                      ),
+                                                      const SizedBox(
+                                                          height: 10),
+                                                      MaterialButton(
+                                                        color: yellow_box_color,
+                                                        height: 45,
+                                                        shape:
+                                                            RoundedRectangleBorder(
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(20),
+                                                        ),
+                                                        onPressed: () {
+                                                          String emailId =
+                                                              sendemail.text
+                                                                  .toString();
 
-
+                                                          LoginController_obj
+                                                              .forgotPassword(
+                                                                  emailId);
+                                                        },
+                                                        child: const SizedBox(
+                                                          width: 250,
+                                                          child: Row(
+                                                            children: <Widget>[
+                                                              Expanded(
+                                                                child: Center(
+                                                                  child: Text(
+                                                                    "SEND",
+                                                                    style: TextStyle(
+                                                                        color: Colors
+                                                                            .black,
+                                                                        fontSize:
+                                                                            14,
+                                                                        fontWeight:
+                                                                            FontWeight
+                                                                                .bold,
+                                                                        fontFamily:
+                                                                            "FontMain"),
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                            ],
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  );
+                                },
+                                child: const Text("Forgot password   ",
+                                    style: TextStyle(
+                                        color: Colors.blue,
+                                        fontSize: 13,
+                                        decoration: TextDecoration.underline,
+                                        fontFamily: "FontMain")),
+                              ),
+                            ),
+                          ],
+                        ),
                       ],
                     ),
                   ),
                 ),
                 Container(
-                  margin:EdgeInsets.only(top: size.height * 0.73),
+                  margin: EdgeInsets.only(top: size.height * 0.73),
                   child: Column(
                     children: [
                       MaterialButton(
@@ -187,8 +331,8 @@ class _profileState extends State<LoginPage> {
                         onPressed: () {
                           String emailId = cltEmailId.text.toString();
                           String Password = cltpassword.text.toString();
-                          LoginController_obj.nextClick(context,emailId,Password);
-
+                          LoginController_obj.nextClick(
+                              context, emailId, Password);
                         },
                         child: const SizedBox(
                           width: 250,
@@ -210,117 +354,6 @@ class _profileState extends State<LoginPage> {
                           ),
                         ),
                       ),
-                      Column(
-                        children: <Widget>[
-                          Align(
-                            alignment: Alignment.topRight,
-                            child: GestureDetector(
-                              onTap: () {
-                                Get.dialog(
-                                  Container(
-                                    height: size.width * .85,
-                                    width: size.width * .8,
-                                    child: Column(
-
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      children: [
-                                        Padding(
-                                          padding: const EdgeInsets.symmetric(horizontal: 40),
-                                          child: Container(
-                                            decoration: const BoxDecoration(
-                                              color: Colors.white,
-                                              borderRadius: BorderRadius.all(
-                                                Radius.circular(20),
-                                              ),
-                                            ),
-                                            child: Padding(
-                                              padding: const EdgeInsets.all(20.0),
-                                              child: Material(
-                                                child: Column(
-                                                  children: [
-                                                    const SizedBox(height: 5),
-                                                    const Text(
-                                                      " Forgot password     ",
-                                                      textAlign: TextAlign.center,
-                                                      style: TextStyle(
-                                                          color: Color(0xff222b38),
-                                                          fontWeight: FontWeight.w500,
-                                                          fontSize: 17),
-                                                    ),
-
-                                                    TextField(
-                                                      keyboardType: TextInputType.emailAddress,
-                                                      controller: sendemail,
-                                                      style: const TextStyle(color: Colors.black54),
-                                                      decoration: const InputDecoration(
-                                                        enabledBorder: UnderlineInputBorder(
-                                                          borderSide: BorderSide(color: Colors.grey),
-                                                        ),
-                                                        labelStyle: TextStyle(
-                                                            color: Colors.black54,
-                                                            fontSize: 15,
-                                                            fontFamily: "FontMain"),
-                                                        labelText: 'Email',
-                                                      ),
-                                                    ),
-                                                    const SizedBox(height: 10),
-                                                    MaterialButton(
-                                                      color: yellow_box_color,
-                                                      height: 45,
-                                                      shape: RoundedRectangleBorder(
-                                                        borderRadius: BorderRadius.circular(20),
-                                                      ),
-                                                      onPressed: () {
-                                                        String emailId = sendemail.text.toString();
-
-                                                        LoginController_obj.forgotPassword(emailId);
-                                                      },
-                                                      child: const SizedBox(
-                                                        width: 250,
-                                                        child: Row(
-                                                          children: <Widget>[
-                                                            Expanded(
-                                                              child: Center(
-                                                                child: Text(
-                                                                  "SEND",
-                                                                  style: TextStyle(
-                                                                      color: Colors.black,
-                                                                      fontSize: 14,
-                                                                      fontWeight: FontWeight.bold,
-                                                                      fontFamily: "FontMain"),
-                                                                ),
-                                                              ),
-                                                            ),
-                                                          ],
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                );
-
-
-                              },
-                              child: const Text(
-                                  "Forgot password   ",
-                                  style: TextStyle(
-                                      color: Colors.grey,
-                                      fontSize: 13,
-                                      decoration: TextDecoration.underline,
-                                      fontFamily: "FontMain"
-                                  )
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
                       Padding(
                         padding: const EdgeInsets.all(15),
                         child: Row(
@@ -334,25 +367,70 @@ class _profileState extends State<LoginPage> {
                                     fontFamily: "FontMain")),
                             GestureDetector(
                               onTap: () {
-                                Get.toNamed("/profile", arguments: ['parameter1', 'parameter2']);
+                                Get.toNamed("/profile",
+                                    arguments: ['parameter1', 'parameter2']);
                               },
-                              child: const Text("Sign up here",
+                              child: const Text("Create One",
                                   style: TextStyle(
-                                      color: Colors.yellow,
+                                      color: Colors.blue,
                                       fontSize: 15,
                                       fontFamily: "FontMain")),
                             ),
                           ],
                         ),
+                      ),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: <Widget>[
+                          Container(
+                              height: 1, width: 70, color: Colors.white54),
+                          const Text("  or continue with  ",
+                              style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 12,
+                                  fontFamily: "FontMain")),
+                          Container(
+                              height: 1, width: 70, color: Colors.white54),
+                        ],
+                      ),
+                      const SizedBox(
+                        height: 10,
+                      ),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: <Widget>[
+                          Image.asset(
+                            'assets/images/google.png',
+                            height: 25,
+                            width: 25,
+                          ),
+                          const SizedBox(
+                            width: 22,
+                          ),
+                          Image.asset(
+                            'assets/images/fb.png',
+                            height: 25,
+                            width: 25,
+                          ),
+                          const SizedBox(
+                            width: 22,
+                          ),
+                          Image.asset(
+                            'assets/images/apple.png',
+                            height: 25,
+                            width: 25,
+                            color: Colors.white,
+                          ),
+                        ],
                       )
                     ],
                   ),
                 )
-
               ],
             ),
           ),
-        )
-    );
+        ));
   }
 }

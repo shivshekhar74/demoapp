@@ -22,7 +22,7 @@ class _EventsPageState extends State<FindDriver> {
     var channel = WebSocketChannel.connect(wsUrl);
     channel.stream.listen((message) {
       // channel.sink.close(status.goingAway);
-      jsonResponse = json.decode(message);
+      var jsonResponse = json.decode(message);
       var response = jsonResponse['response'];
       var data = jsonResponse['data'];
       if (response == "requestBookingAccepted_resp") {
@@ -63,7 +63,7 @@ class _EventsPageState extends State<FindDriver> {
                           ),
                           const SizedBox(height: 15),
                            Text(
-                            "CHF "+bid_amount,
+                            "CHF $bid_amount",
                             textAlign: TextAlign.center,
                           ),
                           const Text(
@@ -76,9 +76,6 @@ class _EventsPageState extends State<FindDriver> {
                             children: [
                               Expanded(
                                 child: ElevatedButton(
-                                  child: const Text(
-                                    'NO',
-                                  ),
                                   style: ElevatedButton.styleFrom(
                                     minimumSize: const Size(0, 45),
                                     primary: Colors.amber,
@@ -89,16 +86,15 @@ class _EventsPageState extends State<FindDriver> {
                                   ),
                                   onPressed: () {
                                     Navigator.of(context).pop();
-
                                   },
+                                  child: const Text(
+                                    'NO',
+                                  ),
                                 ),
                               ),
                               const SizedBox(width: 10),
                               Expanded(
                                 child: ElevatedButton(
-                                  child: const Text(
-                                    'YES',
-                                  ),
                                   style: ElevatedButton.styleFrom(
                                     minimumSize: const Size(0, 45),
                                     primary: Colors.amber,
@@ -122,6 +118,9 @@ class _EventsPageState extends State<FindDriver> {
                                     });
                                    Navigator.of(context).pop();
                                   },
+                                  child: const Text(
+                                    'YES',
+                                  ),
                                 ),
                               ),
                             ],
@@ -153,7 +152,7 @@ class _EventsPageState extends State<FindDriver> {
     return Scaffold(
         extendBodyBehindAppBar: true,
         body: Container(
-          color: Color(0xff4a4a4a),
+          color: const Color(0xff4a4a4a),
           child: Column(
             children: [
               Expanded(

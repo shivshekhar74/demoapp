@@ -103,8 +103,7 @@ class AccountViewController extends GetxController {
           ),
         );
         SharedPref.setcustmerid(int.parse(uid!));
-        Navigator.of(context)
-            .pushNamedAndRemoveUntil("/navmain", (route) => false);
+        Navigator.of(context).pushNamedAndRemoveUntil("/navmain", (route) => false);
       } else {
         validationAlert("Error while getting data ");
       }
@@ -130,7 +129,7 @@ class AccountViewController extends GetxController {
                 OutlinedButton(
                   style: OutlinedButton.styleFrom(
                     primary: Colors.grey.shade800,
-                    side: BorderSide(
+                    side: const BorderSide(
                       color: Colors.black54,
                     ),
                   ),
@@ -138,7 +137,7 @@ class AccountViewController extends GetxController {
                     Navigator.pop(context);
                     getImageCamera(title);
                   },
-                  child: Text("Camera"),
+                  child: const Text("Camera"),
                 ),
                 const SizedBox(
                   width: 30,
@@ -146,7 +145,7 @@ class AccountViewController extends GetxController {
                 OutlinedButton(
                   style: OutlinedButton.styleFrom(
                     primary: Colors.grey.shade800,
-                    side: BorderSide(
+                    side: const BorderSide(
                       color: Colors.black54,
                     ),
                   ),

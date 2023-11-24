@@ -3,7 +3,7 @@ import 'package:demoapp/NotificationServices.dart';
 import 'package:demoapp/SharedPref.dart';
 import 'package:demoapp/constants.dart';
 import 'package:demoapp/drawer/navmain.dart';
-import 'package:demoapp/view/profile/LoginPage.dart';
+import 'package:demoapp/view/profile/WelcomeLogin/WelcomeLogin.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 
@@ -38,7 +38,7 @@ class _SplashScreenState extends State<SplashScreen> {
       if(value==0){
         Timer(const Duration(seconds: 5), () {
           Navigator.pushReplacement(
-              context, MaterialPageRoute(builder: (context) => LoginPage()));
+              context, MaterialPageRoute(builder: (context) => WelcomeLogin()));
         });
 
       }

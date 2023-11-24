@@ -25,6 +25,7 @@ import 'package:demoapp/view/TrackingPage/TrackingPage.dart';
 import 'package:demoapp/view/bookForFuture/bookforfuture.dart';
 import 'package:demoapp/view/profile/Account_view.dart';
 import 'package:demoapp/view/profile/LoginPage.dart';
+import 'package:demoapp/view/profile/WelcomeLogin/WelcomeLogin.dart';
 import 'package:demoapp/view/profile/profile.dart';
 import 'package:demoapp/view/profile/updateProfile/UpdateProfile.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -98,6 +99,7 @@ class MyApp extends StatelessWidget {
         GetPage(name: "/CompleteTrip", page: () => CompleteTrip()),
         GetPage(name: "/profile", page: () => profile()),
         GetPage(name: "/TopicChoose", page: () => TopicChoose()),
+        GetPage(name: "/WelcomeLogin", page: () => WelcomeLogin()),
       ],
     );
   }
