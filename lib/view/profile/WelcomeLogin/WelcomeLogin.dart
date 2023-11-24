@@ -26,38 +26,60 @@ class WelcomeLogin extends StatelessWidget {
             Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  const SizedBox(height: 200.0),
-                  const Text(
-                    'Control',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 30.0,
-                      fontFamily: "FontMain",
-                      fontWeight: FontWeight.bold,
+                    const Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(height: 280.0),
+                        Text(
+                          'Control',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 25.0,
+                            fontFamily: "FontMain",
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        Text(
+                          'Pricing:',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 25.0,
+                            fontFamily: "FontMain",
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        Text(
+                          'No surging price',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 25.0,
+                            fontFamily: "FontMain",
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
-                  const Text(
-                    'Pricing:',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 30.0,
-                      fontFamily: "FontMain",
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const Text(
-                    'No surging price',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 30.0,
-                      fontFamily: "FontMain",
-                      fontWeight: FontWeight.bold,
-                    ),
+
+                  const SizedBox(height: 40.0),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: <Widget>[
+                      Container(
+                          height: 2, width: 80, color: Colors.white),
+                      const SizedBox(width: 10,),
+                      Container(
+                          height: 2, width: 80, color: Colors.white54),
+                      const SizedBox(width: 10,),
+                      Container(
+                          height: 2, width: 80, color: Colors.white54),
+                    ],
                   ),
 
-                  const SizedBox(height: 100.0),
+                  const SizedBox(height: 60.0),
+
 
                   // Your Button Widget
                   Column(
