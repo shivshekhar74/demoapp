@@ -89,6 +89,7 @@ class LoginController extends GetxController {
               duration: Duration(seconds: 3),
             ),
           );
+
           String uid = result['uid'].toString();
           SharedPref.setcustmerid(int.parse(uid));
           Navigator.of(context) .pushNamedAndRemoveUntil("/navmain", (route) => false);

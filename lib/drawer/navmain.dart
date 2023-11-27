@@ -156,14 +156,35 @@ class _HomePageState extends State<HomePage> {
     }
     return Scaffold(
       extendBodyBehindAppBar: true,
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
         elevation: 0,
         backgroundColor: Colors.transparent,
         iconTheme: const IconThemeData(
-          color: Colors.grey,
+          color: Colors.white,
         ),
+        actions:  [
+
+          Builder(
+            builder: (context) => IconButton(
+              icon: const CircleAvatar(
+                backgroundColor: Colors.black54,
+                child: Icon(
+                  Icons.menu,
+                  color: Colors.white,
+                ),
+              ),
+              onPressed: () => Scaffold.of(context).openEndDrawer(),
+              tooltip: MaterialLocalizations.of(context).openAppDrawerTooltip,
+            ),
+          )
+
+
+        ],
       ),
+
       body: container,
+
       endDrawer: Drawer(
         child: SingleChildScrollView(
           child: Column(

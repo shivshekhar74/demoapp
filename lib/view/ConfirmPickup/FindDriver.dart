@@ -14,17 +14,17 @@ class FindDriver extends StatefulWidget {
 }
 
 class _EventsPageState extends State<FindDriver> {
+  bool oneTimeView =false;
+
   @override
   void initState() {
     super.initState();
-    var jsonResponse;
+
     final wsUrl = Uri.parse('wss://ridewithlex.com:7070');
     var channel = WebSocketChannel.connect(wsUrl);
     channel.stream.listen((message) {
-      // channel.sink.close(status.goingAway);
       var jsonResponse = json.decode(message);
       var response = jsonResponse['response'];
-      var data = jsonResponse['data'];
       if (response == "requestBookingAccepted_resp") {
         Get.toNamed("/ConfirmTripStart", arguments: {
           'data': jsonResponse['data'],
@@ -33,108 +33,112 @@ class _EventsPageState extends State<FindDriver> {
 
       else if(response == "driverBidBookingRequest_resp"){
         var data = jsonResponse['data'];
-        var bid_amount = data['bid_amount'].toString();
-        Get.dialog(
-          Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 40),
-                child: Container(
-                  decoration: const BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.all(
-                      Radius.circular(20),
+        var BidAmmount = data['bid_amount'].toString();
+        var  previous_booking_id =  data['previous_booking_id'].toString();
+
+        if(oneTimeView==false) {
+          oneTimeView=true;
+          Get.dialog(
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 40),
+                  child: Container(
+                    decoration: const BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.all(
+                        Radius.circular(20),
+                      ),
                     ),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(20.0),
-                    child: Material(
-                      child: Column(
-                        children: [
-                          const SizedBox(height: 10),
-                           const Text(
-                            "Bid Request From Driver",
-                            textAlign: TextAlign.center,
+                    child: Padding(
+                      padding: const EdgeInsets.all(20.0),
+                      child: Material(
+                        child: Column(
+                          children: [
+                            const SizedBox(height: 10),
+                            const Text(
+                              "Bid Request From Driver",
+                              textAlign: TextAlign.center,
                               style: TextStyle(
-                              color: Color(0xff222b38),
-                        fontWeight: FontWeight.w500,
-                        fontSize: 17),
-                          ),
-                          const SizedBox(height: 15),
-                           Text(
-                            "CHF $bid_amount",
-                            textAlign: TextAlign.center,
-                          ),
-                          const Text(
-                            "Are you sure want to accept ",
-                            textAlign: TextAlign.center,
-                          ),
-                          const SizedBox(height: 20),
-                          //Buttons
-                          Row(
-                            children: [
-                              Expanded(
-                                child: ElevatedButton(
-                                  style: ElevatedButton.styleFrom(
-                                    minimumSize: const Size(0, 45),
-                                    primary: Colors.amber,
-                                    onPrimary: const Color(0xFFFFFFFF),
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(8),
+                                  color: Color(0xff222b38),
+                                  fontWeight: FontWeight.w500,
+                                  fontSize: 17),
+                            ),
+                            const SizedBox(height: 15),
+                            Text(
+                              "CHF $BidAmmount",
+                              textAlign: TextAlign.center,
+                            ),
+                            const Text(
+                              "Are you sure want to accept ",
+                              textAlign: TextAlign.center,
+                            ),
+                            const SizedBox(height: 20),
+                            //Buttons
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: ElevatedButton(
+                                    style: ElevatedButton.styleFrom(
+                                      minimumSize: const Size(0, 45),
+                                      primary: Colors.amber,
+                                      onPrimary: const Color(0xFFFFFFFF),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                    ),
+                                    onPressed: () {
+                                      Navigator.of(context).pop();
+                                      oneTimeView=false;
+                                    },
+                                    child: const Text(
+                                      'NO',
                                     ),
                                   ),
-                                  onPressed: () {
-                                    Navigator.of(context).pop();
-                                  },
-                                  child: const Text(
-                                    'NO',
-                                  ),
                                 ),
-                              ),
-                              const SizedBox(width: 10),
-                              Expanded(
-                                child: ElevatedButton(
-                                  style: ElevatedButton.styleFrom(
-                                    minimumSize: const Size(0, 45),
-                                    primary: Colors.amber,
-                                    onPrimary: const Color(0xFFFFFFFF),
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(8),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: ElevatedButton(
+                                    style: ElevatedButton.styleFrom(
+                                      minimumSize: const Size(0, 45),
+                                      primary: Colors.amber,
+                                      onPrimary: const Color(0xFFFFFFFF),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                    ),
+                                    onPressed: () {
+                                      var jsonString = {
+                                        "request": "driverBidBookingAccepted",
+                                        "data": {"bid_id": BidAmmount}
+                                      };
+                                      String convertedJsonStr = json.encode(
+                                          jsonString);
+                                      final wsUrl = Uri.parse(
+                                          'wss://ridewithlex.com:7070');
+                                      channel = WebSocketChannel.connect(wsUrl);
+                                      channel.sink.add(convertedJsonStr);
+                                      channel.stream.listen((message) {});
+                                      Navigator.of(context).pop();
+                                    },
+                                    child: const Text(
+                                      'YES',
                                     ),
                                   ),
-                                  onPressed: () {
-
-
-                                   var jsonString = {
-                                      "request": "driverBidBookingAccepted",
-                                      "data": {"bid_id": bid_amount}
-                                    };
-                                    String convertedJsonStr = json.encode(jsonString);
-                                    final wsUrl = Uri.parse('wss://ridewithlex.com:7070');
-                                    channel = WebSocketChannel.connect(wsUrl);
-                                    channel.sink.add(convertedJsonStr);
-                                    channel.stream.listen((message) {
-                                    });
-                                   Navigator.of(context).pop();
-                                  },
-                                  child: const Text(
-                                    'YES',
-                                  ),
                                 ),
-                              ),
-                            ],
-                          ),
-                        ],
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-            ],
-          ),
-        );
-
+              ],
+            ),
+          );
+        }
       }
 
 
@@ -148,56 +152,90 @@ class _EventsPageState extends State<FindDriver> {
 
   @override
   Widget build(BuildContext context) {
-    Size size = MediaQuery.of(context).size;
     return Scaffold(
         extendBodyBehindAppBar: true,
-        body: Container(
-          color: const Color(0xff4a4a4a),
-          child: Column(
-            children: [
-              Expanded(
-                flex: 6,
-                child: Container(
-                  margin: const EdgeInsets.only(top: 90),
-                  decoration: const BoxDecoration(
-                    image: DecorationImage(
-                      image: AssetImage("assets/images/driverOnline.gif"),
-                      fit: BoxFit.fill,
+        body: Stack(
+          children: [
+            // Background Image
+            Image.asset(
+              'assets/images/serchingback.png',
+              // Replace with the path to your image
+              fit: BoxFit.cover,
+              width: double.infinity,
+              height: double.infinity,
+              color: const Color(0xFFfaf7e9),
+            ),
+
+            // Centered Column for Button and Text
+            Column(
+              children: [
+                Container(
+                  margin: const EdgeInsets.only(top: 80),
+                  child: const Text("Searching...",
+                    textAlign: TextAlign.left,
+                    style: TextStyle(
+                        color: Colors.black,
+                        fontSize: 25,
+                        fontWeight: FontWeight.bold,
+                        fontFamily: "FontMain"),
+                  ),
+                ),
+                Container(
+                  margin: const EdgeInsets.only(top: 10),
+                  child: const Text("It will take some time",
+                    textAlign: TextAlign.left,
+                    style: TextStyle(
+                        color: Colors.black,
+                        fontSize: 14,
+                        fontFamily: "FontMain"),
+                  ),
+                ),
+                Expanded(
+                  flex: 3,
+                  child: Container(
+                    margin: const EdgeInsets.only(top: 40),
+                    decoration: const BoxDecoration(
+                      image: DecorationImage(
+                        image: AssetImage("assets/images/driverOnline.gif"),
+                        fit: BoxFit.fill,
+                      ),
                     ),
                   ),
                 ),
-              ),
-              Expanded(
-                flex: 1,
-                child: Container(
-                  height: 40,
-                  child: Center(
-                    child: SliderButton(
-                      action: () {
-                        ///Do something here
-                        Navigator.of(context).pop();
-                      },
-                      label: const Text(
-                        "Slide to cancel ",
-                        style: TextStyle(
-                            color: Color(0xff222b38),
-                            fontWeight: FontWeight.w500,
-                            fontSize: 17),
-                      ),
-                      icon: const Text(
-                        "x",
-                        style: TextStyle(
-                          color: Colors.black,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 25,
+                Expanded(
+                  flex: 1,
+                  child: SizedBox(
+                    height: 40,
+                    child: Center(
+                      child: SliderButton(
+                        action: () {
+                          ///Do something here
+                          Navigator.of(context).pop();
+                        },
+                        label: const Text(
+                          "Slide to cancel ",
+                          style: TextStyle(
+                              color:Colors.black87,
+                              fontWeight: FontWeight.bold,
+                              fontFamily: "FontMain",
+                              fontSize: 15),
+                        ),
+                        icon: const Text(
+                          "x",
+                          style: TextStyle(
+                            color: Colors.black,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 25,
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
-              )
-            ],
-          ),
+                )
+              ],
+            )
+          ],
         ));
+
   }
 }

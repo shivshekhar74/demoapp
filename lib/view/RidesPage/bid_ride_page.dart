@@ -267,7 +267,7 @@ class BidARidesPage extends StatelessWidget {
                           Get.toNamed("/ConfirmPickup", arguments: [ Get.find<RidesController>().slierCount.value.toInt().round(), 'parameter2']);
                         },
                         child: const Text(
-                          "Save",
+                          "NEXT",
                           textAlign: TextAlign.left,
                           style: TextStyle(
                             color: Colors.black,

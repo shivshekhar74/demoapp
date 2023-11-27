@@ -376,6 +376,7 @@ class _SendFeedbackPageState extends State<RateAndReview> {
                                                       ),
                                                       onRatingUpdate: (rating) {
                                                         print(rating);
+                                                        RateAndReviewControllerobj.rating = rating.toString();
                                                       },
                                                     ),
                                                   ),
@@ -484,11 +485,9 @@ class _SendFeedbackPageState extends State<RateAndReview> {
                                   ),
                                   onPressed: () {
 
-                                    RateAndReviewControllerobj.savereview(
-                                        context,
-                                        int.parse(d_idshow),
-                                        RateAndReviewControllerobj.rating,
-                                        comment.text.toString());
+
+                                    RateAndReviewControllerobj.savereview(context,
+                                        RateAndReviewControllerobj.rating,comment.text.toString());
 
                                   },
                                   child: const Text(

@@ -169,8 +169,8 @@ class _SendFeedbackPageState extends State<ConfirmPickup> {
         color: Colors.black87,
         child: Stack(
           children: [
-            Container(
-              height: size.height * 0.40,
+            SizedBox(
+              height: size.height * 0.50,
               child: Stack(
                 children: [
                   GoogleMap( //Map widget from google_maps_flutter package
@@ -206,9 +206,9 @@ class _SendFeedbackPageState extends State<ConfirmPickup> {
 
             ),
             Padding(
-              padding:  EdgeInsets.only(top: size.height * 0.35),
+              padding:  EdgeInsets.only(top: size.height * 0.50),
               child: SizedBox(
-                height: size.height * 0.6,
+                height: size.height * 0.5,
                 child: Stack(
                   children: [
                     Center(
@@ -219,7 +219,7 @@ class _SendFeedbackPageState extends State<ConfirmPickup> {
                           borderRadius: BorderRadius.only(topRight: Radius.circular(30),topLeft:  Radius.circular(30)),
                         ),
                         child: Padding(
-                          padding: const EdgeInsets.all(10),
+                          padding: const EdgeInsets.all(30),
                           child: Column(
                             children: [
                               Image.network(
@@ -360,7 +360,7 @@ class _SendFeedbackPageState extends State<ConfirmPickup> {
                               MaterialButton(
                                 color: yellow_box_color,
                                 height: 45,
-                                minWidth: size.width * 0.5,
+                                minWidth: size.width * 0.6,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(20),
                                 ),
@@ -374,7 +374,7 @@ class _SendFeedbackPageState extends State<ConfirmPickup> {
                                   textAlign: TextAlign.left,
                                   style: TextStyle(
                                     color: Colors.black,
-                                    fontSize: 16,
+                                    fontSize: 14,
                                     fontFamily: "FontMain",
                                     fontWeight: FontWeight.bold,
                                   ),

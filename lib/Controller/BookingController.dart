@@ -8,13 +8,5 @@ class RidesController extends GetxController implements GetxService {
     selectedTile.value = value;
   }
 
-  @override
-  void onInit() {
-    super.onInit();
-  }
 
-  @override
-  void dispose() {
-    super.dispose();
-  }
 }

@@ -1,5 +1,6 @@
 
 import 'dart:convert';
+import 'dart:ffi';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -12,9 +13,9 @@ import 'package:flutter_sms/flutter_sms.dart';
 class RateAndReviewController extends GetxController {
   var items = [].obs;
   var isLoading = false.obs;
-  int rating = 3;
-  String totaRating="";
-  var dfull_name = "", dprofile_image = "", cprofile_image = "", cfull_name,phone="",confirm_booking_id="";
+  String rating = "1";
+  var dfull_name = "", dprofile_image = "", cprofile_image = "", cfull_name,phone="",confirm_booking_id="",d_id="";
+
   @override
   void onInit() {
     super.onInit();
@@ -27,6 +28,7 @@ class RateAndReviewController extends GetxController {
       cfull_name = dataPass["customer_details"]["full_name"].toString();
       phone = dataPass["driver_details"]["phone"].toString();
       confirm_booking_id = dataPass["confirm_booking_id"].toString();
+      d_id = dataPass["d_id"].toString();
     }
   }
 
@@ -36,14 +38,13 @@ class RateAndReviewController extends GetxController {
   }
 
 
-  savereview(BuildContext context,int driverid, int rate,String comment ) async {
+  savereview(BuildContext context, String rate,String comment ) async {
     int uid = await SharedPref.getcustmerid();
     try {
       isLoading(true);
-      var jsonResponse;
       Map data = {
-        "d_id": driverid,
-        "uid": uid,
+        "d_id": d_id,
+        "uid": uid.toString(),
         "rate": rate,
         "comment": comment,
         "rate_by":"Customer",
@@ -58,10 +59,9 @@ class RateAndReviewController extends GetxController {
 
       if (response.statusCode == 200) {
         var  result = json.decode(response.body.toString());
-        jsonResponse        = json.decode(response.body.toString());
-        String status       = jsonResponse['status'].toString();
+        String status       = result['status'].toString();
         if (status == "404") {
-          String error       = jsonResponse['error'].toString();
+          String error       = result['error'].toString();
           GetSnackBar(
             title: "Error",
             message: error,
