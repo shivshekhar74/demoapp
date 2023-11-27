@@ -155,274 +155,278 @@ class _EndRides extends State<CompleteTrip> {
                 fontWeight: FontWeight.bold),
           ),
         ),
-        body: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+
+        body: Stack(
           children: [
-            Expanded(
-              flex: 3,
-              child: GoogleMap(
-                //Map widget from google_maps_flutter package
-                zoomGesturesEnabled: true,
-                //enable Zoom in, out on map
-                initialCameraPosition: CameraPosition(
-                  //innital position in map
-                  target: startLocation, //initial position
-                  zoom: 14.0, //initial zoom level
-                ),
-                markers: markers,
-                //markers to show on map
-                polylines: Set<Polyline>.of(polylines.values),
-                //polylines
-                mapType: MapType.normal,
-                //map type
-                onMapCreated: (controller) {
-                  //method called when map is created
-                  setState(() {
-                    mapController = controller;
-                  });
-                },
+            GoogleMap(
+              //Map widget from google_maps_flutter package
+              zoomGesturesEnabled: true,
+              //enable Zoom in, out on map
+              initialCameraPosition: CameraPosition(
+                //innital position in map
+                target: startLocation, //initial position
+                zoom: 14.0, //initial zoom level
               ),
+              markers: markers,
+              //markers to show on map
+              polylines: Set<Polyline>.of(polylines.values),
+              //polylines
+              mapType: MapType.normal,
+              //map type
+              onMapCreated: (controller) {
+                //method called when map is created
+                setState(() {
+                  mapController = controller;
+                });
+              },
             ),
-            Expanded(
-              flex: 2,
-              child: Container(
-                decoration: const BoxDecoration(
-                  borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(25),
-                      topRight: Radius.circular(25)),
-                  color: Colors.black,
-                ),
-                child: Column(children: [
-                  Container(
-                    margin: const EdgeInsets.all(30),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Row(
+            // todo : info card
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: Padding(
+                padding: const EdgeInsets.all(15.0),
+                child: Container(
+                  // height: 100,
+                    margin: const EdgeInsets.only(bottom: 60),
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                    decoration: BoxDecoration(
+                      color: Colors.black,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child:Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                      Container(
+                        margin: const EdgeInsets.all(10),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Row(
                               children: [
+                                Row(
+                                  children: [
 
-                                Center(
-                                  child: CircleAvatar(
-                                    radius: 32.0,
-                                    backgroundImage: NetworkImage(
-                                      profile_imageShow,
+                                    Center(
+                                      child: CircleAvatar(
+                                        radius: 32.0,
+                                        backgroundImage: NetworkImage(
+                                          profile_imageShow,
+                                        ),
+                                      ),
+                                    ),
+
+                                    Padding(
+                                      padding: const EdgeInsets.all(15),
+                                      child: Column(
+                                        children: [
+                                          Row(
+                                            crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                            mainAxisAlignment:
+                                            MainAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                ConfirmTripStartControllerobj
+                                                    .customer_name,
+                                                style: const TextStyle(
+                                                  fontSize: 18,
+                                                  fontFamily: "FontMain",
+                                                  color: Color(0xffffffff),
+                                                  fontWeight: FontWeight.bold,
+                                                ),
+                                              ),
+                                              Container(
+                                                margin:  const EdgeInsets.only(top: 8,left: 10),
+                                                child:  Row(
+                                                  children: [
+                                                    const Icon(Icons.star,
+                                                        size: 15,
+                                                        color: Colors.amber),
+                                                    Text(
+                                                      ConfirmTripStartControllerobj.rating=="null"? "1":ConfirmTripStartControllerobj.rating,
+                                                      style: const TextStyle(
+                                                        fontSize: 11,
+                                                        fontFamily: "FontMain",
+                                                        color: Colors.amber,
+                                                        fontWeight: FontWeight.bold,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+
+                                            ],
+                                          ),
+                                          Container(
+                                            margin:  const EdgeInsets.only(top: 3),
+                                            child:  Row(
+                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              mainAxisAlignment: MainAxisAlignment.start,
+                                              children: [
+                                                Container(
+                                                  margin:  const EdgeInsets.only(top: 5),
+                                                  child: Text(
+                                                    ConfirmTripStartControllerobj.car_model,
+                                                    style: const TextStyle(
+                                                      fontSize: 13,
+                                                      fontFamily: "FontMain",
+                                                      color: Colors.white,
+                                                    ),
+                                                  ),
+                                                ),
+                                                const SizedBox(width: 3,),
+                                                Text(
+                                                  ConfirmTripStartControllerobj.car_no,
+                                                  style: const TextStyle(
+                                                    fontSize: 16,
+                                                    fontFamily: "FontMain",
+                                                    color: Colors.amber,
+                                                    fontWeight: FontWeight.bold,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                            GestureDetector(
+                              onTap: () {
+                                Get.toNamed("/TopicChoose", arguments: [
+                                  'parameter1',
+                                  'parameter2'
+                                ]);
+                              },
+                              child: const Column(
+                                children: [
+                                  Icon(Icons.report, size: 30, color: Colors.amber),
+                                  Text(
+                                    "Reports",
+                                    style: TextStyle(
+                                      fontSize: 13,
+                                      color: Colors.amber,
+                                      fontFamily: "FontMain",
                                     ),
                                   ),
-                                ),
-
-                               Padding(
-                padding: const EdgeInsets.all(15),
-                child: Column(
-                  children: [
-                    Row(
-                      crossAxisAlignment:
-                      CrossAxisAlignment.start,
-                      mainAxisAlignment:
-                      MainAxisAlignment.start,
-                      children: [
-                        Text(
-                          ConfirmTripStartControllerobj
-                              .customer_name,
-                          style: const TextStyle(
-                            fontSize: 18,
-                            fontFamily: "FontMain",
-                            color: Color(0xffffffff),
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        Container(
-                          margin:  const EdgeInsets.only(top: 8,left: 10),
-                          child:  Row(
-                            children: [
-                              const Icon(Icons.star,
-                                  size: 15,
-                                  color: Colors.amber),
-                              Text(
-                                ConfirmTripStartControllerobj.rating=="null"? "1":ConfirmTripStartControllerobj.rating,
-                                style: const TextStyle(
-                                  fontSize: 11,
-                                  fontFamily: "FontMain",
-                                  color: Colors.amber,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-
-                      ],
-                    ),
-                    Container(
-                      margin:  const EdgeInsets.only(top: 3),
-                      child:  Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          Container(
-                            margin:  const EdgeInsets.only(top: 5),
-                            child: Text(
-                              ConfirmTripStartControllerobj.car_model,
-                              style: const TextStyle(
-                                fontSize: 13,
-                                fontFamily: "FontMain",
-                                color: Colors.white,
+                                ],
                               ),
                             ),
+                          ],
+                        ),
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 1,
+                            child: Column(
+                              children: [
+                                const Text(
+                                  "Distance Traveled",
+                                  textAlign: TextAlign.left,
+                                  style: TextStyle(
+                                    color: Colors.white54,
+                                    fontSize: 12,
+                                    fontFamily: "FontMain",
+                                  ),
+                                ),
+                                const SizedBox(height: 10),
+                                Text(
+                                  "${ConfirmTripStartControllerobj.distance} km",
+                                  textAlign: TextAlign.left,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 16,
+                                    fontFamily: "FontMain",
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                )
+                              ],
+                            ),
                           ),
-                          const SizedBox(width: 3,),
-                          Text(
-                            ConfirmTripStartControllerobj.car_no,
-                            style: const TextStyle(
-                              fontSize: 16,
-                              fontFamily: "FontMain",
-                              color: Colors.amber,
-                              fontWeight: FontWeight.bold,
+                          Container(
+                            height: 30,
+                            width: 1,
+                            color: Colors.white,
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Column(
+                              children: [
+                                const Text(
+                                  "Time Taken",
+                                  textAlign: TextAlign.left,
+                                  style: TextStyle(
+                                    color: Colors.white54,
+                                    fontSize: 12,
+                                    fontFamily: "FontMain",
+                                  ),
+                                ),
+                                const SizedBox(height: 10),
+                                Text(
+                                  TotaldriveTime,
+                                  textAlign: TextAlign.left,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 16,
+                                    fontFamily: "FontMain",
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                )
+                              ],
                             ),
                           ),
                         ],
                       ),
-                    ),
-                  ],
-                ),
-              ),
-                              ],
-                            ),
-                          ],
-                        ),
-                        GestureDetector(
-                            onTap: () {
-                              Get.toNamed("/TopicChoose", arguments: [
-                                'parameter1',
-                                'parameter2'
-                              ]);
-                            },
-                          child: const Column(
-                            children: [
-                              Icon(Icons.report, size: 30, color: Colors.amber),
-                              Text(
-                                "Reports",
-                                style: TextStyle(
-                                  fontSize: 13,
-                                  color: Colors.amber,
-                                  fontFamily: "FontMain",
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Row(
-                    children: [
-                      Expanded(
-                        flex: 1,
-                        child: Column(
-                          children: [
-                            const Text(
-                              "Distance Traveled",
-                              textAlign: TextAlign.left,
-                              style: TextStyle(
-                                color: Colors.white54,
-                                fontSize: 12,
-                                fontFamily: "FontMain",
-                              ),
-                            ),
-                            const SizedBox(height: 10),
-                            Text(
-                              "${ConfirmTripStartControllerobj.distance} km",
-                              textAlign: TextAlign.left,
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 16,
-                                fontFamily: "FontMain",
-                                fontWeight: FontWeight.bold,
-                              ),
-                            )
-                          ],
-                        ),
+                      const SizedBox(
+                        height: 15,
                       ),
-                      Container(
-                        height: 30,
-                        width: 1,
-                        color: Colors.white,
-                      ),
-                      Expanded(
-                        flex: 1,
-                        child: Column(
-                          children: [
-                            const Text(
-                              "Time Taken",
-                              textAlign: TextAlign.left,
-                              style: TextStyle(
-                                color: Colors.white54,
-                                fontSize: 12,
-                                fontFamily: "FontMain",
-                              ),
-                            ),
-                            const SizedBox(height: 10),
-                            Text(
-                              TotaldriveTime,
-                              textAlign: TextAlign.left,
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 16,
-                                fontFamily: "FontMain",
-                                fontWeight: FontWeight.bold,
-                              ),
-                            )
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(
-                    height: 15,
-                  ),
-                  const Text(
-                    "Arrival at the destination",
-                    textAlign: TextAlign.left,
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 16,
-                      fontFamily: "FontMain",
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(
-                    height: 15,
-                  ),
-                  Visibility(
-                    visible: false,
-                    child: MaterialButton(
-                      color: const Color(0xFFf8c102),
-                      height: 45,
-                      minWidth: size.width * 0.6,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(25),
-                      ),
-                      onPressed: () {
-                        Get.toNamed("/RateAndReview",
-                            arguments: ['parameter1', 'parameter2']);
-                      },
-                      child: const Text(
-                        "COMPLETE TRIP",
+                      const Text(
+                        "Arrival at the destination",
                         textAlign: TextAlign.left,
                         style: TextStyle(
-                          color: Colors.black87,
-                          fontSize: 14,
+                          color: Colors.white,
+                          fontSize: 16,
                           fontFamily: "FontMain",
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                    ),
-                  ),
-                ]),
+                      const SizedBox(
+                        height: 15,
+                      ),
+                      Visibility(
+                        visible: false,
+                        child: MaterialButton(
+                          color: const Color(0xFFf8c102),
+                          height: 45,
+                          minWidth: size.width * 0.6,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(25),
+                          ),
+                          onPressed: () {
+                            Get.toNamed("/RateAndReview",
+                                arguments: ['parameter1', 'parameter2']);
+                          },
+                          child: const Text(
+                            "COMPLETE TRIP",
+                            textAlign: TextAlign.left,
+                            style: TextStyle(
+                              color: Colors.black87,
+                              fontSize: 14,
+                              fontFamily: "FontMain",
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ])),
               ),
             )
           ],
         ));
+
   }
 }
