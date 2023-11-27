@@ -194,11 +194,12 @@ class _profileState extends State<UpdateProfile> {
                     height: 80,
                     child: Obx(() {
                       return UpdateProfileControllerobj.imgPick?.value == "" ? Center(
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(80),
-                            child: Image.network(
-                              ApiConstants.imgviewbasepath+UpdateProfileControllerobj.UserData_obj!.data.profileImage!,
-                              fit: BoxFit.cover,
+                          child:    Center(
+                            child: CircleAvatar(
+                              radius: 40.0,
+                              backgroundImage: NetworkImage(
+                                ApiConstants.imgviewbasepath+UpdateProfileControllerobj.UserData_obj!.data.profileImage!,
+                              ),
                             ),
                           ))
                           : Container(

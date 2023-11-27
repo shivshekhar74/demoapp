@@ -331,8 +331,7 @@ class _profileState extends State<LoginPage> {
                         onPressed: () {
                           String emailId = cltEmailId.text.toString();
                           String Password = cltpassword.text.toString();
-                          LoginController_obj.nextClick(
-                              context, emailId, Password);
+                          LoginController_obj.nextClick(context, emailId, Password);
                         },
                         child: const SizedBox(
                           width: 250,

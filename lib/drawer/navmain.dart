@@ -56,7 +56,6 @@ class _HomePageState extends State<HomePage> {
   void initState() {
     checkGps();
     getLocation();
-
     super.initState();
   }
   checkGps() async {
@@ -128,37 +127,36 @@ class _HomePageState extends State<HomePage> {
     var container;
 
     if (currentPage == DrawerSections.Home) {
-      container = HomeActivity();
+      container = const HomeActivity();
     } else if (currentPage == DrawerSections.myrides) {
-      container = RidesPage();
+      container = const RidesPage();
     } else if (currentPage == DrawerSections.bookforfuture) {
-      container = BidARidesPage();
+      container = const BidARidesPage();
     } else if (currentPage == DrawerSections.profile) {
-      container = profile();
+      container = const profile();
     } else if (currentPage == DrawerSections.loyaltyprogram) {
-      container = loyality();
+      container = const loyality();
     } else if (currentPage == DrawerSections.paymentmethord) {
-      container = paymentmethord();
+      container = const paymentmethord();
     } else if (currentPage == DrawerSections.trackyourride) {
-      container = TrackingPage();
+      container = const TrackingPage();
     } else if (currentPage == DrawerSections.setting) {
-      container = Setting();
+      container = const Setting();
     } else if (currentPage == DrawerSections.helpandsupport) {
-      container = helpandsupport();
+      container = const helpandsupport();
     } else if (currentPage == DrawerSections.appreport) {
-      container = appreport();
+      container = const appreport();
     } else if (currentPage == DrawerSections.promodcode) {
-      container = promodcode();
+      container = const promodcode();
     } else if (currentPage == DrawerSections.shareapp) {
-      container = ShareApp();
+      container = const ShareApp();
     }
     else if (currentPage == DrawerSections.logout) {
-      container = Logout();
+      container = const Logout();
     }
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-
         elevation: 0,
         backgroundColor: Colors.transparent,
         iconTheme: const IconThemeData(
@@ -168,13 +166,11 @@ class _HomePageState extends State<HomePage> {
       body: container,
       endDrawer: Drawer(
         child: SingleChildScrollView(
-          child: Container(
-            child: Column(
-              children: [
-                MyHeaderDrawer(),
-                MyDrawerList(),
-              ],
-            ),
+          child: Column(
+            children: [
+              const MyHeaderDrawer(),
+              MyDrawerList(),
+            ],
           ),
         ),
       ),
@@ -269,7 +265,6 @@ class _HomePageState extends State<HomePage> {
             else if (id == 11) {
               Get.toNamed("/ShareApp", arguments: ['parameter1', 'parameter2']);
             }
-
             else if (id == 12) {
               Get.toNamed("/Logout", arguments: ['parameter1', 'parameter2']);
             }

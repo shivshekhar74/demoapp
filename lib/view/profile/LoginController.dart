@@ -10,41 +10,35 @@ class LoginController extends GetxController {
   var items = [].obs;
   var isLoading = false.obs;
 
-  ///****Validation****//
-  RxString password = "".obs;
-  RxString emailID = "".obs;
+  void nextClick( BuildContext context,emailID, password) {
 
-  void nextClick( BuildContext context,emailIdvalue, password_value) {
-    emailID.value = emailIdvalue;
-    password.value = password_value;
-
-    if (emailIdvalue == "") {
+    if (emailID == "") {
       validationAlert("Email id cannot be blank");
       return;
     }
-    bool check = isEmail(emailIdvalue);
+    bool check = isEmail(emailID);
     if (!check) {
       validationAlert("Please enter valid email id");
       return;
     }
 
-    if (password_value == "") {
+    if (password == "") {
       validationAlert("Password cannot be blank");
       return;
     }
 
-    loginDriver(context,emailIdvalue, password_value);
+    loginDriver(context,emailID, password);
 
   }
 
-  void forgotPassword(emailIdvalue) {
-    emailID.value = emailIdvalue;
+  void forgotPassword(emailID) {
 
-    if (emailIdvalue == "") {
+
+    if (emailID == "") {
       validationAlert("Email id cannot be blank");
       return;
     }
-    bool check = isEmail(emailIdvalue);
+    bool check = isEmail(emailID);
     if (!check) {
       validationAlert("Please enter valid email id");
       return;
@@ -63,17 +57,12 @@ class LoginController extends GetxController {
     super.dispose();
   }
 
-  Future<void> loginDriver(
-      BuildContext context,
-    String email,
-    String password_value,
-  ) async {
+  Future<void> loginDriver(BuildContext context, String emailID, String password) async {
     try {
       isLoading(true);
-      var jsonResponse;
       Map data = {
-        "email": email,
-        "password": password_value,
+        "email": emailID,
+        "password": password,
       };
       var url = ApiConstants.custumerlogin;
       String body = json.encode(data);
@@ -81,10 +70,8 @@ class LoginController extends GetxController {
           body: body, headers: {'Content-Type': 'application/json'});
 
       if (response.statusCode == 200) {
-        jsonResponse = json.decode(response.body.toString());
-        String jsonTutorial = jsonEncode(jsonResponse);
-        var respo = jsonDecode(jsonTutorial);
-        String status = respo['status'].toString();
+       var result = json.decode(response.body.toString());
+        String status = result['status'].toString();
 
         if (status == "404") {
           Get.showSnackbar(
@@ -102,7 +89,7 @@ class LoginController extends GetxController {
               duration: Duration(seconds: 3),
             ),
           );
-          String uid = respo['uid'].toString();
+          String uid = result['uid'].toString();
           SharedPref.setcustmerid(int.parse(uid));
           Navigator.of(context) .pushNamedAndRemoveUntil("/navmain", (route) => false);
 

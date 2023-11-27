@@ -26,7 +26,7 @@ class _SendFeedbackPageState extends State<paymentmethord> {
         ),
         // the App.build method, and use it to set our appbar title.
         title: const Text(
-          "Payment Methords",
+          "Payment Methods",
           textAlign: TextAlign.left,
           style: TextStyle(
               color: Colors.black,
@@ -79,7 +79,7 @@ class _SendFeedbackPageState extends State<paymentmethord> {
                                       fontFamily: "FontMain"),
                                 ),
                                 const Text(
-                                  "Availabe Bailance",
+                                  "Available Balance",
                                   textAlign: TextAlign.left,
                                   style: TextStyle(
                                       color: Colors.white,
@@ -171,9 +171,9 @@ class _SendFeedbackPageState extends State<paymentmethord> {
                                       ),
                                     ],
                                   ),
-                                  child: Row(
+                                  child: const Row(
                                     children: [
-                                      const SizedBox(
+                                      SizedBox(
                                         width: 20,
                                       ),
                                         Icon(
@@ -182,7 +182,7 @@ class _SendFeedbackPageState extends State<paymentmethord> {
                                         color: Colors.white,
                                         size: 20,
                                       ),
-                                      const SizedBox(
+                                      SizedBox(
                                         width: 20,
                                       ),
                                       Expanded(
@@ -202,7 +202,7 @@ class _SendFeedbackPageState extends State<paymentmethord> {
                                           ),
                                         ),
                                       ),
-                                      const SizedBox(
+                                      SizedBox(
                                         width: 10,
                                       ),
                                     ],
@@ -214,7 +214,7 @@ class _SendFeedbackPageState extends State<paymentmethord> {
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Expanded(
+                                    const Expanded(
                                       flex: 2,
                                       child: Text("Promo Code",
                                         textAlign: TextAlign.left,
@@ -271,9 +271,9 @@ class _SendFeedbackPageState extends State<paymentmethord> {
 
                                       Get.toNamed("/promodcode", arguments: ['parameter1', 'parameter2']);
                                     },
-                                    child: Row(
+                                    child: const Row(
                                       children: [
-                                        const SizedBox(
+                                        SizedBox(
                                           width: 20,
                                         ),
                                         Icon(
@@ -282,7 +282,7 @@ class _SendFeedbackPageState extends State<paymentmethord> {
                                           color: Colors.white,
                                           size: 20,
                                         ),
-                                        const SizedBox(
+                                        SizedBox(
                                           width: 20,
                                         ),
                                         Expanded(
@@ -302,7 +302,7 @@ class _SendFeedbackPageState extends State<paymentmethord> {
                                             ),
                                           ),
                                         ),
-                                        const SizedBox(
+                                        SizedBox(
                                           width: 10,
                                         ),
                                       ],

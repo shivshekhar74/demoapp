@@ -307,8 +307,7 @@ class _Home1 extends State<Home1> {
                                                                         .location
                                                                         .toString(),
                                                                 style: const TextStyle(
-                                                                    color: Colors
-                                                                        .white,
+                                                                    color: Colors.yellow,
                                                                     fontSize:
                                                                         12,
                                                                     fontFamily:
@@ -317,7 +316,7 @@ class _Home1 extends State<Home1> {
                                                             },
                                                           ),
                                                           trailing: const Icon(
-                                                              Icons.search),
+                                                              Icons.clear,color: Colors.yellow,),
                                                           dense: true,
                                                         )),
                                                   ),
@@ -430,8 +429,7 @@ class _Home1 extends State<Home1> {
                                                                         .Desti_location
                                                                         .toString(),
                                                                 style: const TextStyle(
-                                                                    color: Colors
-                                                                        .white,
+                                                                    color: Colors.yellow,
                                                                     fontSize:
                                                                         12,
                                                                     fontFamily:
@@ -440,7 +438,7 @@ class _Home1 extends State<Home1> {
                                                             },
                                                           ),
                                                           trailing: const Icon(
-                                                              Icons.search),
+                                                            Icons.clear,color: Colors.yellow,),
                                                           dense: true,
                                                         )),
                                                   ),
