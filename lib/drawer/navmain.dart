@@ -164,7 +164,6 @@ class _HomePageState extends State<HomePage> {
           color: Colors.white,
         ),
         actions:  [
-
           Builder(
             builder: (context) => IconButton(
               icon: const CircleAvatar(
@@ -178,8 +177,6 @@ class _HomePageState extends State<HomePage> {
               tooltip: MaterialLocalizations.of(context).openAppDrawerTooltip,
             ),
           )
-
-
         ],
       ),
 
