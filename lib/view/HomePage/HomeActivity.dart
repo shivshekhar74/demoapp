@@ -67,12 +67,20 @@ class Home1 extends StatefulWidget {
 
   @override
   _Home1 createState() => _Home1();
+
 }
 
 class _Home1 extends State<Home1> {
   @override
   void initState() {
     super.initState();
+    setState(() {
+      final HomeController HomeController_obj = Get.put(HomeController());
+      HomeController_obj.addCustomIcon();
+      HomeController_obj.fetchData();
+      HomeController_obj.getAddressFromLatLng(lattidude, longitude);
+    });
+
   }
 
   @override
@@ -90,7 +98,6 @@ class _Home1 extends State<Home1> {
     );
 
     return Scaffold(
-
       body: SingleChildScrollView(
         child: Column(
           children: [
@@ -217,6 +224,7 @@ class _Home1 extends State<Home1> {
                                                 var place =
                                                     await PlacesAutocomplete
                                                         .show(
+                                                         logo: const Text(""),
                                                             context: context,
                                                             apiKey:
                                                                 googleApikey,
@@ -251,9 +259,7 @@ class _Home1 extends State<Home1> {
                                                   final plist =
                                                       GoogleMapsPlaces(
                                                     apiKey: googleApikey,
-                                                    apiHeaders:
-                                                        await GoogleApiHeaders()
-                                                            .getHeaders(),
+                                                    apiHeaders: await const GoogleApiHeaders().getHeaders(),
                                                     //from google_api_headers package
                                                   );
                                                   String placeid =
@@ -332,6 +338,7 @@ class _Home1 extends State<Home1> {
                                                 var place =
                                                     await PlacesAutocomplete
                                                         .show(
+                                                           logo: const Text(""),
                                                             context: context,
                                                             apiKey:
                                                                 googleApikey,

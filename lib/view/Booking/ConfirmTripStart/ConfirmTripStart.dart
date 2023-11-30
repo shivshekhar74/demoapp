@@ -215,6 +215,7 @@ class _EndRides extends State<ConfirmTripStart> {
                     });
                   },
                 ),
+
                 // todo : info card
                 Align(
                   alignment: Alignment.bottomCenter,

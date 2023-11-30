@@ -52,7 +52,6 @@ class RateAndReviewController extends GetxController {
 
       };
       var url=ApiConstants.addRate;
-
       String body = json.encode(data);
       var response = await http.post(Uri.parse(url),
           body: body, headers: {'Content-Type': 'application/json'});

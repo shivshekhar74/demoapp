@@ -1,5 +1,6 @@
 
 import 'dart:convert';
+import 'package:demoapp/Getx/api/NavigationService.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:slider_button/slider_button.dart';
@@ -19,132 +20,173 @@ class _EventsPageState extends State<FindDriver> {
   @override
   void initState() {
     super.initState();
-
     final wsUrl = Uri.parse('wss://ridewithlex.com:7070');
     var channel = WebSocketChannel.connect(wsUrl);
     channel.stream.listen((message) {
       var jsonResponse = json.decode(message);
-      var response = jsonResponse['response'];
+      var response = jsonResponse['response'].toString().trim();
+      print("response"+response.toString());
       if (response == "requestBookingAccepted_resp") {
         Get.toNamed("/ConfirmTripStart", arguments: {
           'data': jsonResponse['data'],
         });
       }
+     if(response == "driverBidBookingRequest_resp"){
+        var data                  = jsonResponse['data'];
+        print("dataserver"+data.toString());
+        if(data.toString()!="[]") {
+          alert(data);
+        }
+      }
+    });
 
-      else if(response == "driverBidBookingRequest_resp"){
-        var data = jsonResponse['data'];
-        var BidAmmount = data['bid_amount'].toString();
-        var  previous_booking_id =  data['previous_booking_id'].toString();
+  }
+  void alert(var data){
+    print("dataserver"+data.toString());
+    if(data.toString()!="[]") {
+      var BidAmmount = data['bid_amount'].toString();
+      var bid_id = data['bid_id'].toString();
+      var previous_booking_id = data['previous_booking_id'].toString();
 
-        if(oneTimeView==false) {
-          oneTimeView=true;
-          Get.dialog(
-            Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 40),
-                  child: Container(
-                    decoration: const BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.all(
-                        Radius.circular(20),
-                      ),
+      if (oneTimeView == false) {
+        oneTimeView = true;
+        Get.dialog(
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 40),
+                child: Container(
+                  decoration: const BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.all(
+                      Radius.circular(20),
                     ),
-                    child: Padding(
-                      padding: const EdgeInsets.all(20.0),
-                      child: Material(
-                        child: Column(
-                          children: [
-                            const SizedBox(height: 10),
-                            const Text(
-                              "Bid Request From Driver",
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                  color: Color(0xff222b38),
-                                  fontWeight: FontWeight.w500,
-                                  fontSize: 17),
-                            ),
-                            const SizedBox(height: 15),
-                            Text(
-                              "CHF $BidAmmount",
-                              textAlign: TextAlign.center,
-                            ),
-                            const Text(
-                              "Are you sure want to accept ",
-                              textAlign: TextAlign.center,
-                            ),
-                            const SizedBox(height: 20),
-                            //Buttons
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: ElevatedButton(
-                                    style: ElevatedButton.styleFrom(
-                                      minimumSize: const Size(0, 45),
-                                      primary: Colors.amber,
-                                      onPrimary: const Color(0xFFFFFFFF),
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(8),
-                                      ),
-                                    ),
-                                    onPressed: () {
-                                      Navigator.of(context).pop();
-                                      oneTimeView=false;
-                                    },
-                                    child: const Text(
-                                      'NO',
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(20.0),
+                    child: Material(
+                      child: Column(
+                        children: [
+                          const SizedBox(height: 10),
+                          const Text(
+                            "Bid Request From Driver",
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                                color: Color(0xff222b38),
+                                fontWeight: FontWeight.w500,
+                                fontSize: 17),
+                          ),
+                          const SizedBox(height: 15),
+                          Text(
+                            "CHF $BidAmmount",
+                            textAlign: TextAlign.center,
+                          ),
+                          const Text(
+                            "Are you sure want to accept ",
+                            textAlign: TextAlign.center,
+                          ),
+                          const SizedBox(height: 20),
+                          //Buttons
+                          Row(
+                            children: [
+                              Expanded(
+                                child: ElevatedButton(
+                                  style: ElevatedButton.styleFrom(
+                                    minimumSize: const Size(0, 45),
+                                    primary: Colors.amber,
+                                    onPrimary: const Color(0xFFFFFFFF),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(
+                                          8),
                                     ),
                                   ),
-                                ),
-                                const SizedBox(width: 10),
-                                Expanded(
-                                  child: ElevatedButton(
-                                    style: ElevatedButton.styleFrom(
-                                      minimumSize: const Size(0, 45),
-                                      primary: Colors.amber,
-                                      onPrimary: const Color(0xFFFFFFFF),
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(8),
-                                      ),
-                                    ),
-                                    onPressed: () {
-                                      var jsonString = {
-                                        "request": "driverBidBookingAccepted",
-                                        "data": {"bid_id": BidAmmount}
-                                      };
-                                      String convertedJsonStr = json.encode(
-                                          jsonString);
-                                      final wsUrl = Uri.parse(
-                                          'wss://ridewithlex.com:7070');
-                                      channel = WebSocketChannel.connect(wsUrl);
-                                      channel.sink.add(convertedJsonStr);
-                                      channel.stream.listen((message) {});
-                                      Navigator.of(context).pop();
-                                    },
-                                    child: const Text(
-                                      'YES',
-                                    ),
+                                  onPressed: () {
+                                    Navigator.of(NavigationService.navigatorKey.currentContext!).pop();
+                                    oneTimeView = false;
+
+                                    var jsonString = {
+                                      "request": "driverBidBookingRejected",
+                                      "data": {"bid_id": bid_id}
+                                    };
+                                    String convertedJsonStr = json.encode(jsonString);
+                                    final wsUrl = Uri.parse('wss://ridewithlex.com:7070');
+                                    var channel = WebSocketChannel.connect(wsUrl);
+                                    channel = WebSocketChannel.connect(wsUrl);
+                                    channel.sink.add(convertedJsonStr);
+                                    channel.stream.listen((message) {
+                                      var jsonResponse = json.decode(message);
+                                      var response = jsonResponse['response'].toString().trim();
+                                      print("response"+response.toString());
+                                      if (response == "requestBookingAccepted_resp") {
+                                        Get.toNamed("/ConfirmTripStart", arguments: {
+                                          'data': jsonResponse['data'],
+                                        });
+                                      }
+                                      if(response == "driverBidBookingRequest_resp"){
+                                        var data                  = jsonResponse['data'];
+                                        print("dataserver"+data.toString());
+                                        if(data.toString()!="[]") {
+                                          alert(data);
+                                        }
+                                      }
+
+
+                                    });
+
+                                  },
+                                  child: const Text(
+                                    'NO',
                                   ),
                                 ),
-                              ],
-                            ),
-                          ],
-                        ),
+                              ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: ElevatedButton(
+                                  style: ElevatedButton.styleFrom(
+                                    minimumSize: const Size(0, 45),
+                                    primary: Colors.amber,
+                                    onPrimary: const Color(0xFFFFFFFF),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(
+                                          8),
+                                    ),
+                                  ),
+                                  onPressed: () {
+                                    var jsonString = {
+                                      "request": "driverBidBookingAccepted",
+                                      "data": {"bid_id": bid_id}
+                                    };
+                                    String convertedJsonStr = json.encode(
+                                        jsonString);
+
+                                    final wsUrl = Uri.parse(
+                                        'wss://ridewithlex.com:7070');
+                                    var channel = WebSocketChannel.connect(wsUrl);
+                                    channel = WebSocketChannel.connect(wsUrl);
+                                    channel.sink.add(convertedJsonStr);
+                                    channel.stream.listen((message) {});
+                                    Navigator.of(NavigationService.navigatorKey.currentContext!).pop();
+                                  },
+                                  child: const Text(
+                                    'YES',
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
                       ),
                     ),
                   ),
                 ),
-              ],
-            ),
-          );
-        }
+              ),
+            ],
+          ),
+        );
       }
-
-
-    });
+    }
   }
-
   @override
   void dispose() {
     super.dispose();
@@ -210,7 +252,7 @@ class _EventsPageState extends State<FindDriver> {
                       child: SliderButton(
                         action: () {
                           ///Do something here
-                          Navigator.of(context).pop();
+                          Navigator.of(NavigationService.navigatorKey.currentContext!).pop();
                         },
                         label: const Text(
                           "Slide to cancel ",
