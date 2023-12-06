@@ -1,0 +1,39 @@
+
+import 'package:get/get.dart';
+
+class BidingListController extends GetxController {
+  var items = [].obs;
+  var bid_idDATA = [].obs;
+  var isLoading = false.obs;
+
+  @override
+  void onInit() {
+    super.onInit();
+    var data = Get.arguments['data'] ?? "";
+    if (data != "") {
+    var bid_amount = data["bid_amount"].toString();
+    var bid_id = data["bid_id"].toString();
+     items.add(bid_amount);
+     bid_idDATA.add(bid_id);
+    }
+
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+  }
+
+}
+
+void validationAlert(String mgs) {
+  Get.showSnackbar(
+    GetSnackBar(
+      message: mgs,
+      duration: const Duration(seconds: 3),
+    ),
+  );
+  return;
+}
+
+

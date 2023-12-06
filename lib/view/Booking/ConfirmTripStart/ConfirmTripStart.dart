@@ -13,10 +13,10 @@ class ConfirmTripStart extends StatefulWidget {
   const ConfirmTripStart({super.key});
 
   @override
-  _EndRides createState() => _EndRides();
+  _ConfirmTripStart createState() => _ConfirmTripStart();
 }
 
-class _EndRides extends State<ConfirmTripStart> {
+class _ConfirmTripStart extends State<ConfirmTripStart> {
   Future<bool> _onPop() async {
     final shouldPop = await showDialog<bool>(
       context: context,

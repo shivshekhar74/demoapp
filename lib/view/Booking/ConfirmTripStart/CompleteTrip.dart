@@ -10,22 +10,22 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
 class CompleteTrip extends StatefulWidget {
+  const CompleteTrip({super.key});
+
   @override
-  _EndRides createState() => _EndRides();
+  _CompleteTrip createState() => _CompleteTrip();
 }
 
-class _EndRides extends State<CompleteTrip> {
+class _CompleteTrip extends State<CompleteTrip> {
   GoogleMapController? mapController; //contrller for Google map
   PolylinePoints polylinePoints = PolylinePoints();
 
   String googleAPiKey = ApiConstants.googleApi;
 
   Set<Marker> markers = Set(); //markers for google map
-  Map<PolylineId, Polyline> polylines = {}; //polylines to show direction
-
+  Map<PolylineId, Polyline> polylines = {}; //poly-lines to show direction
   LatLng startLocation = LatLng(pickulattidude, pickulongitude);
   LatLng endLocation = LatLng(droplattidude, droplongitude);
-
   double distance = 0.0;
 
   @override
@@ -42,7 +42,6 @@ class _EndRides extends State<CompleteTrip> {
       ),
       icon: BitmapDescriptor.defaultMarker, //Icon for Marker
     ));
-
     markers.add(Marker(
       //add distination location marker
       markerId: MarkerId(endLocation.toString()),
@@ -54,7 +53,6 @@ class _EndRides extends State<CompleteTrip> {
       ),
       icon: BitmapDescriptor.defaultMarker, //Icon for Marker
     ));
-
     getDirections(); //fetch direction polylines from Google API
     final wsUrl = Uri.parse('wss://ridewithlex.com:7070');
     var channel = WebSocketChannel.connect(wsUrl);
@@ -135,7 +133,6 @@ class _EndRides extends State<CompleteTrip> {
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
     final ConfirmTripStartController ConfirmTripStartControllerobj = Get.put(ConfirmTripStartController());
-
     return Scaffold(
         extendBodyBehindAppBar: true,
         appBar: AppBar(

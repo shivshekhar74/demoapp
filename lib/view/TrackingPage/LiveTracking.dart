@@ -79,7 +79,7 @@ class _LiveTracking extends State<LiveTracking> {
                     Center(
                       child: Container(
                         height: size.height * 0.55,
-                        decoration: BoxDecoration(
+                        decoration: const BoxDecoration(
                           color: Colors.black,
                           borderRadius: BorderRadius.only(topRight: Radius.circular(30),topLeft:  Radius.circular(30)),
                         ),

@@ -25,7 +25,7 @@ class ConfirmTripStartController extends GetxController {
   void onInit() {
     super.onInit();
     var data = Get.arguments['data'] ?? "";
-    if (data != "") {
+    if (data != null && data.toString().isNotEmpty && data.toString() != "[]") {
       customer_name = data['driver_details']["full_name"].toString();
       phone = data['driver_details']["phone"].toString();
       distance = data["distance"].toString();

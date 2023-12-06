@@ -13,10 +13,10 @@ class ConfirmPickup extends StatefulWidget {
   const ConfirmPickup({super.key});
 
   @override
-  _SendFeedbackPageState createState() => _SendFeedbackPageState();
+  _ConfirmPickupState createState() => _ConfirmPickupState();
 }
 
-class _SendFeedbackPageState extends State<ConfirmPickup> {
+class _ConfirmPickupState extends State<ConfirmPickup> {
   GoogleMapController? mapController; //contrller for Google map
   PolylinePoints polylinePoints = PolylinePoints();
 
@@ -158,7 +158,6 @@ class _SendFeedbackPageState extends State<ConfirmPickup> {
       appBar: AppBar(
         elevation: 0,
         backgroundColor: Colors.transparent,
-        // backgroundColor: orange_box_backgound_color,
         centerTitle: true,
         iconTheme: const IconThemeData(
           color: Colors.black,

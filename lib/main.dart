@@ -13,6 +13,7 @@ import 'package:demoapp/view/Booking/ConfirmTripStart/ConfirmTripStart.dart';
 import 'package:demoapp/view/ConfirmPickup/ConfirmPickup.dart';
 import 'package:demoapp/view/ConfirmPickup/FindDriver.dart';
 import 'package:demoapp/view/ContactUs/ContactUs.dart';
+import 'package:demoapp/view/DynamicallyBids/BidingList.dart';
 import 'package:demoapp/view/HomePage/HomeActivity.dart';
 import 'package:demoapp/view/Loyalti/loyality.dart';
 import 'package:demoapp/view/RateReview/RateAndReview.dart';
@@ -43,7 +44,6 @@ class MyHttpOverrides extends HttpOverrides{
       ..badCertificateCallback = (X509Certificate cert, String host, int port)=> true;
   }
 }
-
 void main() async {
   InitControllers().initialize();
   WidgetsFlutterBinding.ensureInitialized();
@@ -55,7 +55,6 @@ void main() async {
   });
 
 }
-
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
@@ -96,10 +95,11 @@ class MyApp extends StatelessWidget {
         GetPage(name: "/LoginPage", page: () => const LoginPage()),
         GetPage(name: "/Account_view", page: () => const Account_view()),
         GetPage(name: "/ConfirmTripStart", page: () => const ConfirmTripStart()),
-        GetPage(name: "/CompleteTrip", page: () => CompleteTrip()),
+        GetPage(name: "/CompleteTrip", page: () => const CompleteTrip()),
         GetPage(name: "/profile", page: () => const profile()),
         GetPage(name: "/TopicChoose", page: () => const TopicChoose()),
         GetPage(name: "/WelcomeLogin", page: () => const WelcomeLogin()),
+        GetPage(name: "/BidingList", page: () => const BidingList()),
       ],
     );
   }

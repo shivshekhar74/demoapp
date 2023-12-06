@@ -1,6 +1,6 @@
-
 import 'dart:convert';
 import 'package:demoapp/Getx/api/NavigationService.dart';
+import 'package:demoapp/view/DynamicallyBids/BidingListController.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:slider_button/slider_button.dart';
@@ -15,42 +15,58 @@ class FindDriver extends StatefulWidget {
 }
 
 class _EventsPageState extends State<FindDriver> {
-  bool oneTimeView =false;
-
+  bool oneTimeView = false;
+  var channel = WebSocketChannel.connect(Uri.parse('wss://ridewithlex.com:7070'));
   @override
   void initState() {
     super.initState();
-    final wsUrl = Uri.parse('wss://ridewithlex.com:7070');
-    var channel = WebSocketChannel.connect(wsUrl);
+
+    // channel.stream.
     channel.stream.listen((message) {
       var jsonResponse = json.decode(message);
       var response = jsonResponse['response'].toString().trim();
-      print("response"+response.toString());
+
       if (response == "requestBookingAccepted_resp") {
         Get.toNamed("/ConfirmTripStart", arguments: {
           'data': jsonResponse['data'],
         });
       }
-     if(response == "driverBidBookingRequest_resp"){
-        var data                  = jsonResponse['data'];
-        print("dataserver"+data.toString());
-        if(data.toString()!="[]") {
-          alert(data);
+      if (response == "driverBidBookingRequest_resp") {
+        var data = jsonResponse['data'];
+        if (data != null && data.toString().isNotEmpty && data.toString() != "[]") {
+          if (oneTimeView == false) {
+            oneTimeView = true;
+            Get.toNamed("/BidingList", arguments: {
+              'data': jsonResponse['data'],
+            });
+          } else {
+            if (data != "") {
+              final BidingListController BidingListControllerobj =
+              Get.put(BidingListController());
+              var bid_amount = data["bid_amount"].toString();
+              BidingListControllerobj.items.addAll([bid_amount]);
+              var bid_id = data["bid_id"].toString();
+              BidingListControllerobj.bid_idDATA.addAll([bid_id]);
+
+            }
+          }
         }
       }
     });
-
   }
-  void alert(var data){
-    print("dataserver"+data.toString());
-    if(data.toString()!="[]") {
+
+  void alert(var data) {
+    print("dataserver" + data.toString());
+    if (data.toString() != "[]") {
       var BidAmmount = data['bid_amount'].toString();
       var bid_id = data['bid_id'].toString();
+      print("bid_id" + bid_id);
       var previous_booking_id = data['previous_booking_id'].toString();
-
       if (oneTimeView == false) {
+        print("tttime" + false.toString());
         oneTimeView = true;
         Get.dialog(
+          barrierDismissible: false,
           Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -97,43 +113,38 @@ class _EventsPageState extends State<FindDriver> {
                                     primary: Colors.amber,
                                     onPrimary: const Color(0xFFFFFFFF),
                                     shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(
-                                          8),
+                                      borderRadius: BorderRadius.circular(8),
                                     ),
                                   ),
                                   onPressed: () {
-                                    Navigator.of(NavigationService.navigatorKey.currentContext!).pop();
+                                    Navigator.of(NavigationService
+                                            .navigatorKey.currentContext!)
+                                        .pop();
                                     oneTimeView = false;
 
                                     var jsonString = {
                                       "request": "driverBidBookingRejected",
                                       "data": {"bid_id": bid_id}
                                     };
-                                    String convertedJsonStr = json.encode(jsonString);
-                                    final wsUrl = Uri.parse('wss://ridewithlex.com:7070');
-                                    var channel = WebSocketChannel.connect(wsUrl);
+                                    String convertedJsonStr =
+                                        json.encode(jsonString);
+                                    final wsUrl =
+                                        Uri.parse('wss://ridewithlex.com:7070');
+                                    var channel =
+                                        WebSocketChannel.connect(wsUrl);
                                     channel = WebSocketChannel.connect(wsUrl);
                                     channel.sink.add(convertedJsonStr);
                                     channel.stream.listen((message) {
                                       var jsonResponse = json.decode(message);
-                                      var response = jsonResponse['response'].toString().trim();
-                                      print("response"+response.toString());
-                                      if (response == "requestBookingAccepted_resp") {
-                                        Get.toNamed("/ConfirmTripStart", arguments: {
-                                          'data': jsonResponse['data'],
-                                        });
+                                      var response = jsonResponse['response']
+                                          .toString()
+                                          .trim();
+                                      if (response ==
+                                          "driverBidBookingRequest_resp") {
+                                        validationAlert(
+                                            " Bid Has Been Rejected");
                                       }
-                                      if(response == "driverBidBookingRequest_resp"){
-                                        var data                  = jsonResponse['data'];
-                                        print("dataserver"+data.toString());
-                                        if(data.toString()!="[]") {
-                                          alert(data);
-                                        }
-                                      }
-
-
                                     });
-
                                   },
                                   child: const Text(
                                     'NO',
@@ -148,8 +159,7 @@ class _EventsPageState extends State<FindDriver> {
                                     primary: Colors.amber,
                                     onPrimary: const Color(0xFFFFFFFF),
                                     shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(
-                                          8),
+                                      borderRadius: BorderRadius.circular(8),
                                     ),
                                   ),
                                   onPressed: () {
@@ -157,16 +167,19 @@ class _EventsPageState extends State<FindDriver> {
                                       "request": "driverBidBookingAccepted",
                                       "data": {"bid_id": bid_id}
                                     };
-                                    String convertedJsonStr = json.encode(
-                                        jsonString);
+                                    String convertedJsonStr =
+                                        json.encode(jsonString);
 
-                                    final wsUrl = Uri.parse(
-                                        'wss://ridewithlex.com:7070');
-                                    var channel = WebSocketChannel.connect(wsUrl);
+                                    final wsUrl =
+                                        Uri.parse('wss://ridewithlex.com:7070');
+                                    var channel =
+                                        WebSocketChannel.connect(wsUrl);
                                     channel = WebSocketChannel.connect(wsUrl);
                                     channel.sink.add(convertedJsonStr);
                                     channel.stream.listen((message) {});
-                                    Navigator.of(NavigationService.navigatorKey.currentContext!).pop();
+                                    Navigator.of(NavigationService
+                                            .navigatorKey.currentContext!)
+                                        .pop();
                                   },
                                   child: const Text(
                                     'YES',
@@ -187,9 +200,11 @@ class _EventsPageState extends State<FindDriver> {
       }
     }
   }
+
   @override
   void dispose() {
     super.dispose();
+    channel.sink.close(status.goingAway);
   }
 
   @override
@@ -213,7 +228,8 @@ class _EventsPageState extends State<FindDriver> {
               children: [
                 Container(
                   margin: const EdgeInsets.only(top: 80),
-                  child: const Text("Searching...",
+                  child: const Text(
+                    "Searching...",
                     textAlign: TextAlign.left,
                     style: TextStyle(
                         color: Colors.black,
@@ -224,7 +240,8 @@ class _EventsPageState extends State<FindDriver> {
                 ),
                 Container(
                   margin: const EdgeInsets.only(top: 10),
-                  child: const Text("It will take some time",
+                  child: const Text(
+                    "It will take some time",
                     textAlign: TextAlign.left,
                     style: TextStyle(
                         color: Colors.black,
@@ -251,13 +268,21 @@ class _EventsPageState extends State<FindDriver> {
                     child: Center(
                       child: SliderButton(
                         action: () {
+                          Navigator.of(NavigationService
+                                  .navigatorKey.currentContext!)
+                              .pop();
+                          oneTimeView = true;
+
                           ///Do something here
-                          Navigator.of(NavigationService.navigatorKey.currentContext!).pop();
+                          ///
+                          Navigator.of(NavigationService
+                                  .navigatorKey.currentContext!)
+                              .pop();
                         },
                         label: const Text(
                           "Slide to cancel ",
                           style: TextStyle(
-                              color:Colors.black87,
+                              color: Colors.black87,
                               fontWeight: FontWeight.bold,
                               fontFamily: "FontMain",
                               fontSize: 15),
@@ -278,6 +303,15 @@ class _EventsPageState extends State<FindDriver> {
             )
           ],
         ));
-
   }
+}
+
+void validationAlert(String mgs) {
+  Get.showSnackbar(
+    GetSnackBar(
+      message: mgs,
+      duration: const Duration(seconds: 3),
+    ),
+  );
+  return;
 }
