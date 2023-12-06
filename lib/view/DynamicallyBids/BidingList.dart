@@ -15,16 +15,23 @@ class BidingList extends StatefulWidget {
 }
 
 class _BidingList extends State<BidingList> {
-  final BidingListController BidingListControllerobj = Get.put(BidingListController());
-  var channel = WebSocketChannel.connect(Uri.parse('wss://ridewithlex.com:7070'));
+  final BidingListController BidingListControllerobj =
+      Get.put(BidingListController());
+  var channel =
+      WebSocketChannel.connect(Uri.parse('wss://ridewithlex.com:7070'));
+
   @override
   void initState() {
     super.initState();
   }
+
   @override
   void dispose() {
     super.dispose();
     channel.sink.close(status.goingAway);
+    BidingListControllerobj.items.clear();
+    BidingListControllerobj.bid_idDATA.clear();
+
   }
 
   @override
@@ -165,17 +172,14 @@ class _BidingList extends State<BidingList> {
                                                                           .center,
                                                                   style: TextStyle(
                                                                       color: Colors
-                                                                          .white,
+                                                                          .white54,
                                                                       fontWeight:
                                                                           FontWeight
                                                                               .w500,
                                                                       fontSize:
                                                                           14),
                                                                 ),
-                                                                Text(
-                                                                  BidingListControllerobj
-                                                                          .items[
-                                                                      index],
+                                                                Text("Bid "+ BidingListControllerobj.items[index],
                                                                   style:
                                                                       const TextStyle(
                                                                     color: Colors
@@ -192,42 +196,86 @@ class _BidingList extends State<BidingList> {
                                                               ],
                                                             ),
                                                             const Spacer(),
-                                                            GestureDetector(
-                                                              onTap: () {
-                                                                var bid= BidingListControllerobj.bid_idDATA[index].toString().trim();
-                                                                print(bid+"jfjjfjf");
-                                                                var jsonString = {
-                                                                  "request": "driverBidBookingAccepted",
-                                                                  "data": {"bid_id":bid }
-                                                                };
-                                                                String convertedJsonStr = json.encode(jsonString);
-                                                                channel.sink.add(convertedJsonStr);
+                                                            TextButton(
 
-                                                                channel.stream.listen((message) {
+                                                                style: ButtonStyle(
 
-                                                                  confirm(message);
+                                                                  foregroundColor: MaterialStateProperty.all<
+                                                                          Color>(
+                                                                      Colors
+                                                                          .yellow
+                                                                          .shade400),
+                                                                  overlayColor:
+                                                                      MaterialStateProperty
+                                                                          .resolveWith<
+                                                                              Color?>(
+                                                                    (Set<MaterialState>
+                                                                        states) {
+                                                                      if (states
+                                                                          .contains(
+                                                                              MaterialState.hovered)) {
+                                                                        return Colors
+                                                                            .yellow
+                                                                            .withOpacity(0.04);
+                                                                      }
+                                                                      if (states.contains(MaterialState
+                                                                              .focused) ||
+                                                                          states
+                                                                              .contains(MaterialState.pressed)) {
+                                                                        return Colors
+                                                                            .yellow
+                                                                            .withOpacity(0.12);
+                                                                      }
+                                                                      return null; // Defer to the widget's default.
+                                                                    },
+                                                                  ),
+                                                                ),
 
-
-                                                                });
-
-                                                              },
-                                                              child: const Text(
-                                                                "ACCEPT",
-                                                                textAlign:
-                                                                    TextAlign
-                                                                        .center,
-                                                                style: TextStyle(
-                                                                    color: Colors
-                                                                        .white70,
-                                                                    fontSize:
-                                                                        14,
-                                                                    fontWeight:
-                                                                        FontWeight
-                                                                            .bold,
-                                                                    fontFamily:
-                                                                        "FontMain"),
-                                                              ),
-                                                            )
+                                                                onPressed: () {
+                                                                  var bid = BidingListControllerobj
+                                                                      .bid_idDATA[
+                                                                          index]
+                                                                      .toString()
+                                                                      .trim();
+                                                                  print("${bid}jfjjfjf");
+                                                                  var jsonString =
+                                                                      {
+                                                                    "request":
+                                                                        "driverBidBookingAccepted",
+                                                                    "data": {
+                                                                      "bid_id":
+                                                                          bid
+                                                                    }
+                                                                  };
+                                                                  String
+                                                                      convertedJsonStr =
+                                                                      json.encode(
+                                                                          jsonString);
+                                                                  channel.sink.add(
+                                                                      convertedJsonStr);
+                                                                  channel.stream
+                                                                      .listen(
+                                                                          (message) {
+                                                                    confirm(
+                                                                        message);
+                                                                  });
+                                                                },
+                                                                child: Text(
+                                                                  "ACCEPT",
+                                                                  textAlign:
+                                                                      TextAlign
+                                                                          .center,
+                                                                  style: TextStyle(
+                                                                      color: Colors
+                                                                          .yellow.shade800,
+                                                                      fontSize:
+                                                                          14,
+                                                                      fontWeight:
+                                                                          FontWeight
+                                                                              .bold,
+                                                                      fontFamily:
+                                                                          "FontMain"),
+                                                                )),
                                                           ],
                                                         ),
                                                       ),
@@ -252,24 +300,17 @@ class _BidingList extends State<BidingList> {
       ),
     );
   }
-  void confirm(var message){
+
+  void confirm(var message) {
     var jsonResponse = json.decode(message);
     var response = jsonResponse['response'].toString().trim();
-    print("fffff="+response);
-    print("fffff="+jsonResponse['data'].toString());
     var data = jsonResponse['data'];
     if (data != null && data.toString().isNotEmpty && data.toString() != "[]") {
-      print("nnnnn="+jsonResponse['data'].toString());
       if (response == "driverBidBookingAccepted_resp") {
-        print("-----------");
-        print("$data-----------");
-        print("$response-----------");
         Get.toNamed("/ConfirmTripStart", arguments: {
-        'data': jsonResponse['data'],
-      });
+          'data': jsonResponse['data'],
+        });
       }
     }
-
   }
 }
-

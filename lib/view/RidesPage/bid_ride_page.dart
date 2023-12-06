@@ -1,4 +1,5 @@
 import 'package:demoapp/Controller/RidesController.dart';
+import 'package:demoapp/view/ConfirmPickup/ConfirmPickupController.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -264,7 +265,11 @@ class BidARidesPage extends StatelessWidget {
                           borderRadius: BorderRadius.circular(20),
                         ),
                         onPressed: () {
-                          Get.toNamed("/ConfirmPickup", arguments: [ Get.find<RidesController>().slierCount.value.toInt().round(), 'parameter2']);
+                          final ConfirmPickupController ConfirmPickupControllerobj = Get.put(ConfirmPickupController());
+                          ConfirmPickupControllerobj.allData();
+                          ConfirmPickupControllerobj.price = Get.find<RidesController>().slierCount.value.toInt().round().toString();
+                          print("hhhhhh"+Get.find<RidesController>().slierCount.value.toString());
+                          Get.toNamed("/ConfirmPickup", arguments: ['parameter2']);
                         },
                         child: const Text(
                           "NEXT",

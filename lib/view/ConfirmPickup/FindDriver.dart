@@ -17,6 +17,7 @@ class FindDriver extends StatefulWidget {
 class _EventsPageState extends State<FindDriver> {
   bool oneTimeView = false;
   var channel = WebSocketChannel.connect(Uri.parse('wss://ridewithlex.com:7070'));
+
   @override
   void initState() {
     super.initState();
@@ -36,6 +37,8 @@ class _EventsPageState extends State<FindDriver> {
         if (data != null && data.toString().isNotEmpty && data.toString() != "[]") {
           if (oneTimeView == false) {
             oneTimeView = true;
+            print("dgdgg");
+
             Get.toNamed("/BidingList", arguments: {
               'data': jsonResponse['data'],
             });
@@ -47,6 +50,8 @@ class _EventsPageState extends State<FindDriver> {
               BidingListControllerobj.items.addAll([bid_amount]);
               var bid_id = data["bid_id"].toString();
               BidingListControllerobj.bid_idDATA.addAll([bid_id]);
+              print("gggggg");
+
 
             }
           }
@@ -205,6 +210,7 @@ class _EventsPageState extends State<FindDriver> {
   void dispose() {
     super.dispose();
     channel.sink.close(status.goingAway);
+
   }
 
   @override

@@ -11,6 +11,7 @@ class BidingListController extends GetxController {
     super.onInit();
     var data = Get.arguments['data'] ?? "";
     if (data != "") {
+
     var bid_amount = data["bid_amount"].toString();
     var bid_id = data["bid_id"].toString();
      items.add(bid_amount);
@@ -22,6 +23,8 @@ class BidingListController extends GetxController {
   @override
   void dispose() {
     super.dispose();
+    items.clear();
+    bid_idDATA.clear();
   }
 
 }

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:demoapp/Controller/BookingController.dart';
 import 'package:demoapp/Controller/HomeController.dart';
 import 'package:demoapp/Getx/api/ApiConstants.dart';
 import 'package:demoapp/SharedPref.dart';
@@ -53,16 +54,28 @@ class ConfirmPickupController extends GetxController {
     }
   }
 
-  @override
-  void onInit() {
+  allData()  {
+
     PostPickupLocation = Get.find<HomeController>().PostPickupLocation.toString();
     PostDestiLocation  = Get.find<HomeController>().PostDestiLocation.toString();
     categoryId         = Get.find<HomeController>().categoryId.toString();
     carcategoryname    = Get.find<HomeController>().carcategoryname.toString();
     carcategorphoto    = Get.find<HomeController>().carcategorphoto.toString();
-    price              = argumentData[0].toString();
+   // price              = Get.find<RidesController>().slierCount.value.toInt().round().toString();
 
+  }
+
+
+  @override
+  void onInit() {
     super.onInit();
+    PostPickupLocation = Get.find<HomeController>().PostPickupLocation.toString();
+    PostDestiLocation  = Get.find<HomeController>().PostDestiLocation.toString();
+    categoryId         = Get.find<HomeController>().categoryId.toString();
+    carcategoryname    = Get.find<HomeController>().carcategoryname.toString();
+    carcategorphoto    = Get.find<HomeController>().carcategorphoto.toString();
+    print("ffefefer"+price);
+
   }
 
   Future<void> postbookingdata(
@@ -125,6 +138,5 @@ class ConfirmPickupController extends GetxController {
       isLoading(false);
     }
   }
-
 
 }

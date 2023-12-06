@@ -35,7 +35,6 @@ class RidesControllerPast extends GetxController implements GetxService {
 
   fetchData(int count) async {
     int uid = await SharedPref.getcustmerid();
-
     try {
       isLoading(true);
       Map data = {
