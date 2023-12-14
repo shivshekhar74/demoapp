@@ -16,7 +16,7 @@ class ConfirmTripStartController extends GetxController {
   var channel;
   var jsonString;
   var jsonResponse,driveTime="";
-  var car_model="",car_no="",rating="";
+  var car_model="",car_no="",rating="",previous_booking_id="";
 
   ///****Validation****//
   RxString password = "".obs;
@@ -30,6 +30,7 @@ class ConfirmTripStartController extends GetxController {
       phone = data['driver_details']["phone"].toString();
       distance = data["distance"].toString();
       previous_booking_idshow = data["previous_booking_id"].toString();
+      previous_booking_id = data["previous_booking_id"].toString();
       d_idshow = data["d_id"].toString();
       drivernameShow = customer_name;
       phoneshow = phone;

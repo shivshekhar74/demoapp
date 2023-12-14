@@ -31,6 +31,7 @@ class _BidingList extends State<BidingList> {
     channel.sink.close(status.goingAway);
     BidingListControllerobj.items.clear();
     BidingListControllerobj.bid_idDATA.clear();
+    BidingListControllerobj.previous_booking_idData.clear();
 
   }
 
@@ -232,32 +233,17 @@ class _BidingList extends State<BidingList> {
                                                                 ),
 
                                                                 onPressed: () {
-                                                                  var bid = BidingListControllerobj
-                                                                      .bid_idDATA[
-                                                                          index]
-                                                                      .toString()
-                                                                      .trim();
+                                                                  var bid = BidingListControllerobj.bid_idDATA[index].toString().trim();
                                                                   print("${bid}jfjjfjf");
-                                                                  var jsonString =
-                                                                      {
-                                                                    "request":
-                                                                        "driverBidBookingAccepted",
-                                                                    "data": {
-                                                                      "bid_id":
-                                                                          bid
-                                                                    }
-                                                                  };
-                                                                  String
-                                                                      convertedJsonStr =
-                                                                      json.encode(
-                                                                          jsonString);
-                                                                  channel.sink.add(
-                                                                      convertedJsonStr);
-                                                                  channel.stream
-                                                                      .listen(
-                                                                          (message) {
-                                                                    confirm(
-                                                                        message);
+                                                                  var jsonString = {
+                                                                    "request": "driverBidBookingAccepted",
+                                                                    "data": {"bid_id": bid}};
+                                                                  String convertedJsonStr = json.encode(jsonString);
+                                                                  channel.sink.add(convertedJsonStr);
+                                                                  channel.stream.listen((message) {
+                                                                    confirm(message
+
+                                                                    );
                                                                   });
                                                                 },
                                                                 child: Text(
@@ -296,6 +282,58 @@ class _BidingList extends State<BidingList> {
               ),
             ),
           ),
+          Container(
+            margin: EdgeInsets.only(top: size.height * 0.4),
+            child: Align(
+              alignment: Alignment.center,
+              child: MaterialButton(
+                color: const Color(0xFFf8c102),
+                height: 45,
+                minWidth: size.width * 0.5,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                onPressed: () {
+                  print("fffrfrt${BidingListControllerobj.previous_booking_idData.toString()}");
+                  var jsonString = {
+                    "request": "requestBookingCancelled",
+                    "data": {"prev_booking_id": BidingListControllerobj.previous_booking_idData[0].toString()}
+                  };
+                  String convertedJsonStr =
+                  json.encode(jsonString);
+                  final wsUrl =
+                  Uri.parse('wss://ridewithlex.com:7070');
+                  var channel =
+                  WebSocketChannel.connect(wsUrl);
+                  channel = WebSocketChannel.connect(wsUrl);
+                  channel.sink.add(convertedJsonStr);
+                  channel.stream.listen((message) {
+                    var jsonResponse = json.decode(message);
+                    var response = jsonResponse['response'].toString().trim();
+                    if (response == "requestBookingCancelled_resp") {
+                      BidingListControllerobj.previous_booking_idData.clear();
+                      BidingListControllerobj.bid_idDATA.clear();
+                      BidingListControllerobj.items.clear();
+                      Navigator.of(context) .pushNamedAndRemoveUntil("/navmain", (route) => false);
+                    }
+                  });
+
+
+
+                },
+                child: const Text(
+                  "Cancel",
+                  textAlign: TextAlign.left,
+                  style: TextStyle(
+                    color: Colors.black,
+                    fontSize: 16,
+                    fontFamily: "FontMain",
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ),
+          ),
         ],
       ),
     );
@@ -307,6 +345,9 @@ class _BidingList extends State<BidingList> {
     var data = jsonResponse['data'];
     if (data != null && data.toString().isNotEmpty && data.toString() != "[]") {
       if (response == "driverBidBookingAccepted_resp") {
+        BidingListControllerobj.previous_booking_idData.clear();
+        BidingListControllerobj.bid_idDATA.clear();
+        BidingListControllerobj.items.clear();
         Get.toNamed("/ConfirmTripStart", arguments: {
           'data': jsonResponse['data'],
         });

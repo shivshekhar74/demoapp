@@ -1,4 +1,5 @@
 
+import 'dart:convert';
 import 'dart:math';
 import 'package:demoapp/Getx/api/ApiConstants.dart';
 import 'package:demoapp/constants.dart';
@@ -8,6 +9,7 @@ import 'package:flutter_phone_direct_caller/flutter_phone_direct_caller.dart';
 import 'package:flutter_polyline_points/flutter_polyline_points.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:web_socket_channel/web_socket_channel.dart';
 
 class ConfirmTripStart extends StatefulWidget {
   const ConfirmTripStart({super.key});
@@ -450,10 +452,26 @@ class _ConfirmTripStart extends State<ConfirmTripStart> {
                                               flex: 1,
                                               child: GestureDetector(
                                                 onTap: () {
-                                                  Get.toNamed("/HomeActivity", arguments: [
-                                                    'parameter1',
-                                                    'parameter2'
-                                                  ]);
+                                                  var jsonString = {
+                                                    "request": "requestBookingCancelled",
+                                                    "data": {"prev_booking_id": ConfirmTripStartControllerobj.previous_booking_id.toString()}
+                                                  };
+                                                  String convertedJsonStr = json.encode(jsonString);
+                                                  final wsUrl =
+                                                  Uri.parse('wss://ridewithlex.com:7070');
+                                                  var channel =
+                                                  WebSocketChannel.connect(wsUrl);
+                                                  channel = WebSocketChannel.connect(wsUrl);
+                                                  channel.sink.add(convertedJsonStr);
+                                                  channel.stream.listen((message) {
+                                                    var jsonResponse = json.decode(message);
+                                                    var response = jsonResponse['response'].toString().trim();
+                                                    if (response == "requestBookingCancelled_resp") {
+
+                                                      Navigator.of(context) .pushNamedAndRemoveUntil("/navmain", (route) => false);
+                                                    }
+                                                  });
+
                                                 },
                                                 child: const Row(
                                                   children: [

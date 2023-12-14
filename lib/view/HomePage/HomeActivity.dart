@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:demoapp/Controller/HomeController.dart';
@@ -6,6 +7,7 @@ import 'package:demoapp/Getx/api/ApiConstants.dart';
 import 'package:demoapp/constants.dart';
 import 'package:demoapp/view/RidesPage/RidesPage.dart';
 import 'package:demoapp/view/profile/Account_view.dart';
+import 'package:diacritic/diacritic.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -245,19 +247,14 @@ class _Home1 extends State<Home1> {
                                                             });
 
                                                 if (place != null) {
-                                                  HomeController_obj
-                                                          .location.value =
-                                                      place.description
-                                                          .toString();
-                                                  HomeController_obj
-                                                          .PostPickupLocation
-                                                          .value =
-                                                      place.description
-                                                          .toString();
+                                                  HomeController_obj.location.value = place.description.toString();
+                                                  HomeController_obj.PostPickupLocation.value =place.description.toString();
+
+                                                  print("jcsjcj"+removeDiacritics(place.description.toString()));
+
 
                                                   //form google_maps_webservice package
-                                                  final plist =
-                                                      GoogleMapsPlaces(
+                                                  final plist = GoogleMapsPlaces(
                                                     apiKey: googleApikey,
                                                     apiHeaders: await const GoogleApiHeaders().getHeaders(),
                                                     //from google_api_headers package
@@ -301,16 +298,9 @@ class _Home1 extends State<Home1> {
                                                         title: Obx(
                                                           () {
                                                             return Text(
-                                                              Get.find<HomeController>()
-                                                                          .location
-                                                                          .toString()
-                                                                          .length >
-                                                                      60
-                                                                  ? '${Get.find<HomeController>().location.toString().substring(0, 60)}...'
-                                                                  : Get.find<
-                                                                          HomeController>()
-                                                                      .location
-                                                                      .toString(),
+                                                              removeDiacritics(Get.find<HomeController>().location.toString().length > 60
+                                                                  ? "${Get.find<HomeController>().location.toString().substring(0, 60)}..."
+                                                                  : Get.find<HomeController>().location.toString()),
                                                               style: const TextStyle(
                                                                   color: yellow_box_color,
                                                                   fontSize:
@@ -347,6 +337,7 @@ class _Home1 extends State<Home1> {
                                                             types: [],
                                                             strictbounds:
                                                                 false,
+
                                                             components: [
                                                               Component(
                                                                   Component
@@ -374,9 +365,7 @@ class _Home1 extends State<Home1> {
                                                   final plist =
                                                       GoogleMapsPlaces(
                                                     apiKey: googleApikey,
-                                                    apiHeaders:
-                                                        await const GoogleApiHeaders()
-                                                            .getHeaders(),
+                                                    apiHeaders: await const GoogleApiHeaders().getHeaders(),
                                                     //from google_api_headers package
                                                   );
                                                   String placeid =
@@ -423,23 +412,26 @@ class _Home1 extends State<Home1> {
                                                       child: ListTile(
                                                         title: Obx(
                                                           () {
-                                                            return Text(
-                                                              Get.find<HomeController>()
-                                                                          .Desti_location
-                                                                          .toString()
-                                                                          .length >
-                                                                      60
+                                                            return RichText(
+                                                              text: TextSpan(
+                                                                text:
+                                                                removeDiacritics( Get.find<HomeController>()
+                                                                  .Desti_location
+                                                                  .toString()
+                                                                  .length >
+                                                                  60
                                                                   ? '${Get.find<HomeController>().Desti_location.toString().substring(0, 60)}...'
                                                                   : Get.find<
-                                                                          HomeController>()
-                                                                      .Desti_location
-                                                                      .toString(),
+                                                                  HomeController>()
+                                                                  .Desti_location
+                                                                  .toString()),
                                                               style: const TextStyle(
                                                                   color: yellow_box_color,
                                                                   fontSize:
-                                                                      12,
+                                                                  12,
                                                                   fontFamily:
-                                                                      "FontMain"),
+                                                                  "FontMain")
+                                                              ),
                                                             );
                                                           },
                                                         ),

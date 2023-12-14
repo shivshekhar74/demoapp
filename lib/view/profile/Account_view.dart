@@ -334,7 +334,7 @@ class _profileState extends State<Account_view> {
               child: Obx(() {
                 return AccountViewControllerobj.isLoading.value
                     ? const Center()
-                    : AccountViewControllerobj.UserData_obj?.data.profileImage==""
+                    : AccountViewControllerobj.UserData_obj!.data.isNull
                     ? const Center()
                     : Column(
                   children: [
