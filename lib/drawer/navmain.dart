@@ -128,15 +128,23 @@ class _HomePageState extends State<HomePage> {
 
     if (currentPage == DrawerSections.Home) {
       container = const HomeActivity();
-    } else if (currentPage == DrawerSections.myrides) {
+    }
+    else if (currentPage == DrawerSections.myrides) {
       container = const RidesPage();
-    } else if (currentPage == DrawerSections.bookforfuture) {
-      container = const BidARidesPage();
-    } else if (currentPage == DrawerSections.profile) {
+    }
+
+    else if (currentPage == DrawerSections.profile) {
       container = const profile();
-    } else if (currentPage == DrawerSections.loyaltyprogram) {
+    }
+
+    else if (currentPage == DrawerSections.bookforfuture) {
+      container = const BidARidesPage();
+    }
+    else if (currentPage == DrawerSections.loyaltyprogram) {
       container = const loyality();
-    } else if (currentPage == DrawerSections.paymentmethord) {
+    }
+
+    else if (currentPage == DrawerSections.paymentmethord) {
       container = const paymentmethord();
     } else if (currentPage == DrawerSections.trackyourride) {
       container = const TrackingPage();
@@ -204,27 +212,32 @@ class _HomePageState extends State<HomePage> {
         children: [
           menuItem(1, "Home", Icons.home,
               currentPage == DrawerSections.Home ? true : false),
+
           menuItem(2, "My Rides", Icons.car_repair,
               currentPage == DrawerSections.myrides ? true : false),
-          menuItem(3, "Book For Future", Icons.car_crash_sharp,
+
+          menuItem(3, "My Profile", Icons.person,
+              currentPage == DrawerSections.profile? true : false),
+
+          menuItem(4, "Book For Future", Icons.car_crash_sharp,
               currentPage == DrawerSections.bookforfuture ? true : false),
-          menuItem(4, "Loyalty Program", Icons.loyalty_rounded,
+          menuItem(5, "Loyalty Program", Icons.loyalty_rounded,
               currentPage == DrawerSections.loyaltyprogram ? true : false),
-          menuItem(5, "Payment Methods", Icons.payment_outlined,
+          menuItem(6, "Payment Methods", Icons.payment_outlined,
               currentPage == DrawerSections.paymentmethord ? true : false),
-          menuItem(6, "Track Your Ride", Icons.payment_outlined,
+          menuItem(7, "Track Your Ride", Icons.payment_outlined,
               currentPage == DrawerSections.trackyourride ? true : false),
-          menuItem(7, "Setting", Icons.settings_applications_sharp,
+          menuItem(8, "Setting", Icons.settings_applications_sharp,
               currentPage == DrawerSections.setting ? true : false),
-          menuItem(8, "Help & Support", Icons.help,
+          menuItem(9, "Help & Support", Icons.help,
               currentPage == DrawerSections.helpandsupport ? true : false),
-          menuItem(9, "App Report", Icons.report,
+          menuItem(10, "App Report", Icons.report,
               currentPage == DrawerSections.appreport ? true : false),
-          menuItem(10, "Promo Code", Icons.local_offer_sharp,
+          menuItem(11, "Promo Code", Icons.local_offer_sharp,
               currentPage == DrawerSections.promodcode ? true : false),
-          menuItem(11, "Share App", Icons.share,
+          menuItem(12, "Share App", Icons.share,
               currentPage == DrawerSections.shareapp ? true : false),
-          menuItem(12, "Log Out", Icons.logout,
+          menuItem(13, "Log Out", Icons.logout,
               currentPage == DrawerSections.logout ? true : false),
           Padding(
             padding: const EdgeInsets.all(8.0),
@@ -262,28 +275,33 @@ class _HomePageState extends State<HomePage> {
               Get.toNamed("/RidesPage",
                   arguments: ['parameter1', 'parameter2']);
             } else if (id == 3) {
+              Get.toNamed("/UpdateProfile", arguments: ['parameter1', 'parameter2']);
+            }
+            else if (id == 4) {
               Get.toNamed("/bookforfuture", arguments: ['parameter1', 'parameter2']);
-            }  else if (id == 4) {
+            }
+
+            else if (id == 5) {
               Get.toNamed("/loyality", arguments: ['parameter1', 'parameter2']);
-            } else if (id == 5) {
+            } else if (id == 6) {
               Get.toNamed("/paymentmethord",
                   arguments: ['parameter1', 'parameter2']);
-            } else if (id == 6) {
-              Get.toNamed("/TrackingPage", arguments: ['parameter1', 'parameter2']);
             } else if (id == 7) {
-              Get.toNamed("/Setting", arguments: ['parameter1', 'parameter2']);
+              Get.toNamed("/TrackingPage", arguments: ['parameter1', 'parameter2']);
             } else if (id == 8) {
-              Get.toNamed("/ContactUs", arguments: ['parameter1', 'parameter2']);
+              Get.toNamed("/Setting", arguments: ['parameter1', 'parameter2']);
             } else if (id == 9) {
+              Get.toNamed("/ContactUs", arguments: ['parameter1', 'parameter2']);
+            } else if (id == 10) {
               Get.toNamed("/TopicChoose", arguments: ['parameter1', 'parameter2']);
             }
-            else if (id == 10) {
+            else if (id == 11) {
               Get.toNamed("/promodcode", arguments: ['parameter1', 'parameter2']);
             }
-            else if (id == 11) {
+            else if (id == 12) {
               Get.toNamed("/ShareApp", arguments: ['parameter1', 'parameter2']);
             }
-            else if (id == 12) {
+            else if (id == 13) {
               Get.toNamed("/Logout", arguments: ['parameter1', 'parameter2']);
             }
           });
