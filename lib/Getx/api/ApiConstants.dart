@@ -7,7 +7,6 @@ class ApiConstants {
 
   static String countrycodeD = 'CH';
 
-
   static String LexbaseUrl = 'https://ridewithlex.com/api/';
   static String img_baseurl = 'https://ridewithlex.com/public/uploads/car_image/';
   static String Lexregister = LexbaseUrl+'register';

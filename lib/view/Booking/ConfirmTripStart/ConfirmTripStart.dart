@@ -1,4 +1,3 @@
-
 import 'dart:convert';
 import 'dart:math';
 import 'package:demoapp/Getx/api/ApiConstants.dart';
@@ -10,6 +9,9 @@ import 'package:flutter_polyline_points/flutter_polyline_points.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
+import 'dart:async';
+import 'dart:typed_data';
+import 'package:location/location.dart' as location;
 
 class ConfirmTripStart extends StatefulWidget {
   const ConfirmTripStart({super.key});
@@ -19,6 +21,7 @@ class ConfirmTripStart extends StatefulWidget {
 }
 
 class _ConfirmTripStart extends State<ConfirmTripStart> {
+
   Future<bool> _onPop() async {
     final shouldPop = await showDialog<bool>(
       context: context,
@@ -65,96 +68,95 @@ class _ConfirmTripStart extends State<ConfirmTripStart> {
     );
     return shouldPop!;
   }
-
-  GoogleMapController? mapController; //contrller for Google map
-  PolylinePoints polylinePoints = PolylinePoints();
-
-  String googleAPiKey = ApiConstants.googleApi;
-
-  Set<Marker> markers = Set(); //markers for google map
-  Map<PolylineId, Polyline> polylines = {}; //polylines to show direction
-
   LatLng startLocation = LatLng(pickulattidude, pickulongitude);
   LatLng endLocation = LatLng(droplattidude, droplongitude);
-  double distance = 0.0;
+  GoogleMapController? mapController;
+  String googleApikey = ApiConstants.googleApi; //contrller for Google map
+  LatLng? curretnLatLng;
+  LatLng? initialLatLng;
+  LatLng destLatLng = LatLng(droplattidude, droplongitude);
+  StreamSubscription? _locationSubscription;
+
+  getCurrentPosition() async {
+    try {
+      final wsUrl = Uri.parse('wss://ridewithlex.com:7070');
+      var channel = WebSocketChannel.connect(wsUrl);
+      channel.stream.listen((message) async {
+        var jsonResponse = json.decode(message);
+        var response = jsonResponse['response'];
+        if (response == "webSocketTransfer_resp") {
+          var confirm_booking = jsonResponse['data']["confirm_booking_id"].toString();
+          var lat = jsonResponse['data']["lat"].toString();
+          var long = jsonResponse['data']["long"].toString();
+          validationAlert(lat.toString());
+          Uint8List imageData = await getMarker();
+          updateMarkerAndCircle(double.parse(lat),double.parse(long), imageData);
+
+        }
+      });
+
+      // initializing marker image
+      Uint8List imageData = await getMarker();
+      updateMarkerAndCircle(pickulattidude,pickulongitude, imageData);
+      // draw polygon
+        initialLatLng = LatLng(pickulattidude,pickulongitude);
+        setState(() {});
+        print("destLatLng $destLatLng  ");
+        getPolyLine(
+            initialLatLng:
+                LatLng(pickulattidude, pickulongitude),
+            destLatLng: destLatLng);
+
+
+    } catch (e, s) {
+      print("Exception occured : $e stack is : $s");
+    }
+  }
+
+  Marker? marker;
+  Future<Uint8List> getMarker() async {
+    ByteData byteData =
+        await DefaultAssetBundle.of(context).load("assets/images/livecar.jpg");
+    return byteData.buffer.asUint8List();
+  }
+
+  void updateMarkerAndCircle(double latitude,double longitude, Uint8List imageData) {
+    LatLng latlng = LatLng(latitude, longitude);
+    setState(() {
+      marker = Marker(
+          markerId: const MarkerId("current location"),
+          position: latlng,
+          draggable: false,
+          rotation: 0.5,
+          zIndex: 2,
+          flat: true,
+          anchor: const Offset(0.5, 0.5),
+          icon: BitmapDescriptor.fromBytes(imageData));
+    });
+    }
+  List<LatLng> polyLineCord = [];
+
+  getPolyLine({required LatLng initialLatLng, required LatLng destLatLng}) async {
+    PolylinePoints polylinePoints = PolylinePoints();
+    PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
+        googleApikey,
+        PointLatLng(initialLatLng.latitude, initialLatLng.longitude),
+        PointLatLng(destLatLng.latitude, destLatLng.longitude));
+
+    if (result.points.isNotEmpty) {
+      print("result ${result}");
+      result.points.forEach((PointLatLng latLng) {
+        polyLineCord.add(LatLng(latLng.latitude, latLng.longitude));
+      });
+    }
+    setState(() {});
+  }
 
   @override
   void initState() {
     super.initState();
-    markers.add(Marker(
-      //add start location marker
-      markerId: MarkerId(startLocation.toString()),
-      position: startLocation, //position of marker
-      infoWindow: const InfoWindow(
-        //popup info
-        title: 'Starting Point ',
-        snippet: 'Start Marker',
-      ),
-      icon: BitmapDescriptor.defaultMarker, //Icon for Marker
-    ));
-    markers.add(Marker(
-      //add distination location marker
-      markerId: MarkerId(endLocation.toString()),
-      position: endLocation, //position of marker
-      infoWindow: const InfoWindow(
-        //popup info
-        title: 'Destination Point ',
-        snippet: 'Destination Marker',
-      ),
-      icon: BitmapDescriptor.defaultMarker, //Icon for Marker
-    ));
-    getDirections(); //fetch direction poly-lines from Google API
-
+    getCurrentPosition();
     super.initState();
-  }
-
-  getDirections() async {
-    List<LatLng> polylineCoordinates = [];
-
-    PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
-      googleAPiKey,
-      PointLatLng(startLocation.latitude, startLocation.longitude),
-      PointLatLng(endLocation.latitude, endLocation.longitude),
-      // travelMode: TravelMode.driving,
-    );
-
-    if (result.points.isNotEmpty) {
-      result.points.forEach((PointLatLng point) {
-        polylineCoordinates.add(LatLng(point.latitude, point.longitude));
-      });
-    } else {
-      print(result.errorMessage);
-    }
-
-    //polulineCoordinates is the List of longitute and latidtude.
-    double totalDistance = 0;
-    for (var i = 0; i < polylineCoordinates.length - 1; i++) {
-      totalDistance += calculateDistance(
-          polylineCoordinates[i].latitude,
-          polylineCoordinates[i].longitude,
-          polylineCoordinates[i + 1].latitude,
-          polylineCoordinates[i + 1].longitude);
-    }
-    print(totalDistance);
-
-    setState(() {
-      distance = totalDistance;
-    });
-
-    //add to the list of poly line coordinates
-    addPolyLine(polylineCoordinates);
-  }
-
-  addPolyLine(List<LatLng> polylineCoordinates) {
-    PolylineId id = const PolylineId("poly");
-    Polyline polyline = Polyline(
-      polylineId: id,
-      color: Colors.deepPurpleAccent,
-      points: polylineCoordinates,
-      width: 8,
-    );
-    polylines[id] = polyline;
-    setState(() {});
   }
 
   double calculateDistance(lat1, lon1, lat2, lon2) {
@@ -169,8 +171,7 @@ class _ConfirmTripStart extends State<ConfirmTripStart> {
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
 
-    final ConfirmTripStartController ConfirmTripStartControllerobj =
-        Get.put(ConfirmTripStartController());
+    final ConfirmTripStartController ConfirmTripStartControllerobj = Get.put(ConfirmTripStartController());
     return WillPopScope(
         onWillPop: _onPop,
         child: Scaffold(
@@ -192,7 +193,6 @@ class _ConfirmTripStart extends State<ConfirmTripStart> {
                     fontWeight: FontWeight.bold),
               ),
             ),
-
             body: Stack(
               children: [
                 GoogleMap(
@@ -200,15 +200,38 @@ class _ConfirmTripStart extends State<ConfirmTripStart> {
                   zoomGesturesEnabled: true,
                   //enable Zoom in, out on map
                   initialCameraPosition: CameraPosition(
-                    //innital position in map
-                    target: startLocation, //initial position
+                    target: initialLatLng ?? destLatLng,
+                    //initial position
                     zoom: 14.0, //initial zoom level
                   ),
-                  markers: markers,
+                  markers: {
+                    marker != null
+                        ? marker!
+                        : Marker(
+                            markerId: const MarkerId("currentlocation"),
+                            position: initialLatLng ?? destLatLng),
+                    Marker(
+                        markerId: const MarkerId("destinations"),
+                        position: destLatLng),
+                    Marker(
+                        markerId: const MarkerId("source"),
+                        position: initialLatLng ?? destLatLng),
+                  },
+                  // myLocationEnabled: true,
+
                   //markers to show on map
-                  polylines: Set<Polyline>.of(polylines.values),
+                  // polylines: Set<Polyline>.of(
+                  //     LiveTrackingControllerobj.polylines.values),
                   //polylines
-                  mapType: MapType.normal,
+                  // todo: polyline on map
+                  polylines: {
+                    Polyline(
+                        polylineId: const PolylineId("route"),
+                        width: 5,
+                        points: polyLineCord,
+                        color: blue_textColor)
+                  },
+                  mapType: MapType.terrain,
                   //map type
                   onMapCreated: (controller) {
                     //method called when map is created
@@ -224,9 +247,10 @@ class _ConfirmTripStart extends State<ConfirmTripStart> {
                   child: Padding(
                     padding: const EdgeInsets.all(15.0),
                     child: Container(
-                      // height: 100,
+                        // height: 100,
                         margin: const EdgeInsets.only(bottom: 60),
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 10),
                         decoration: BoxDecoration(
                           color: Colors.black,
                           borderRadius: BorderRadius.circular(20),
@@ -240,9 +264,10 @@ class _ConfirmTripStart extends State<ConfirmTripStart> {
                                 Column(children: [
                                   Container(
                                     margin: const EdgeInsets.all(10),
-                                    child:  Row(
+                                    child: Row(
                                       mainAxisAlignment: MainAxisAlignment.end,
-                                      crossAxisAlignment: CrossAxisAlignment.center,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
                                       mainAxisSize: MainAxisSize.max,
                                       children: [
                                         const Text(
@@ -272,7 +297,8 @@ class _ConfirmTripStart extends State<ConfirmTripStart> {
                                   Column(
                                     children: [
                                       Row(
-                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
                                         children: [
                                           Row(
                                             children: [
@@ -281,78 +307,125 @@ class _ConfirmTripStart extends State<ConfirmTripStart> {
                                                   Center(
                                                     child: CircleAvatar(
                                                       radius: 32.0,
-                                                      backgroundImage: NetworkImage(
+                                                      backgroundImage:
+                                                          NetworkImage(
                                                         profile_imageShow,
                                                       ),
                                                     ),
                                                   ),
                                                   Padding(
-                                                    padding: const EdgeInsets.all(5),
+                                                    padding:
+                                                        const EdgeInsets.all(5),
                                                     child: Column(
                                                       children: [
                                                         Row(
                                                           crossAxisAlignment:
-                                                          CrossAxisAlignment.start,
+                                                              CrossAxisAlignment
+                                                                  .start,
                                                           mainAxisAlignment:
-                                                          MainAxisAlignment.start,
+                                                              MainAxisAlignment
+                                                                  .start,
                                                           children: [
                                                             Text(
                                                               ConfirmTripStartControllerobj
                                                                   .customer_name,
-                                                              style: const TextStyle(
+                                                              style:
+                                                                  const TextStyle(
                                                                 fontSize: 18,
-                                                                fontFamily: "FontMain",
-                                                                color: Color(0xffffffff),
-                                                                fontWeight: FontWeight.bold,
+                                                                fontFamily:
+                                                                    "FontMain",
+                                                                color: Color(
+                                                                    0xffffffff),
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .bold,
                                                               ),
                                                             ),
                                                             Container(
-                                                              margin:  const EdgeInsets.only(top: 8,left: 10),
-                                                              child:  Row(
+                                                              margin:
+                                                                  const EdgeInsets
+                                                                      .only(
+                                                                      top: 8,
+                                                                      left: 10),
+                                                              child: Row(
                                                                 children: [
-                                                                  const Icon(Icons.star,
+                                                                  const Icon(
+                                                                      Icons
+                                                                          .star,
                                                                       size: 15,
-                                                                      color: Colors.amber),
+                                                                      color: Colors
+                                                                          .amber),
                                                                   Text(
-                                                                    ConfirmTripStartControllerobj.rating=="null"? "1":ConfirmTripStartControllerobj.rating,
-                                                                    style: const TextStyle(
-                                                                      fontSize: 11,
-                                                                      fontFamily: "FontMain",
-                                                                      color: Colors.amber,
-                                                                      fontWeight: FontWeight.bold,
+                                                                    ConfirmTripStartControllerobj.rating ==
+                                                                            "null"
+                                                                        ? "1"
+                                                                        : ConfirmTripStartControllerobj
+                                                                            .rating,
+                                                                    style:
+                                                                        const TextStyle(
+                                                                      fontSize:
+                                                                          11,
+                                                                      fontFamily:
+                                                                          "FontMain",
+                                                                      color: Colors
+                                                                          .amber,
+                                                                      fontWeight:
+                                                                          FontWeight
+                                                                              .bold,
                                                                     ),
                                                                   ),
                                                                 ],
                                                               ),
                                                             ),
-
                                                           ],
                                                         ),
                                                         Container(
-                                                          margin:  const EdgeInsets.only(top: 3),
-                                                          child:  Row(
-                                                            crossAxisAlignment: CrossAxisAlignment.start,
-                                                            mainAxisAlignment: MainAxisAlignment.start,
+                                                          margin:
+                                                              const EdgeInsets
+                                                                  .only(top: 3),
+                                                          child: Row(
+                                                            crossAxisAlignment:
+                                                                CrossAxisAlignment
+                                                                    .start,
+                                                            mainAxisAlignment:
+                                                                MainAxisAlignment
+                                                                    .start,
                                                             children: [
                                                               Container(
-                                                                margin:  const EdgeInsets.only(top: 5),
+                                                                margin:
+                                                                    const EdgeInsets
+                                                                        .only(
+                                                                        top: 5),
                                                                 child: Text(
-                                                                  ConfirmTripStartControllerobj.car_model,
-                                                                  style: const TextStyle(
-                                                                    fontSize: 13,
-                                                                    fontFamily: "FontMain",
-                                                                    color: Colors.white,
+                                                                  ConfirmTripStartControllerobj
+                                                                      .car_model,
+                                                                  style:
+                                                                      const TextStyle(
+                                                                    fontSize:
+                                                                        13,
+                                                                    fontFamily:
+                                                                        "FontMain",
+                                                                    color: Colors
+                                                                        .white,
                                                                   ),
                                                                 ),
                                                               ),
-                                                              const SizedBox(width: 3,),
+                                                              const SizedBox(
+                                                                width: 3,
+                                                              ),
                                                               Text(
-                                                                ConfirmTripStartControllerobj.car_no,
-                                                                style: const TextStyle(
+                                                                ConfirmTripStartControllerobj
+                                                                    .car_no,
+                                                                style:
+                                                                    const TextStyle(
                                                                   fontSize: 16,
-                                                                  fontFamily: "FontMain",
-                                                                  color: Colors.amber,
-                                                                  fontWeight: FontWeight.bold,
+                                                                  fontFamily:
+                                                                      "FontMain",
+                                                                  color: Colors
+                                                                      .amber,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .bold,
                                                                 ),
                                                               ),
                                                             ],
@@ -380,14 +453,16 @@ class _ConfirmTripStart extends State<ConfirmTripStart> {
                                           ),
                                         ],
                                       ),
-
                                     ],
                                   ),
                                   Padding(
-                                    padding: const EdgeInsets.only(top: 5, left: 20),
+                                    padding:
+                                        const EdgeInsets.only(top: 5, left: 20),
                                     child: Column(
-                                      mainAxisAlignment: MainAxisAlignment.start,
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
                                         const Text(
                                           "Please confirm pickup",
@@ -408,13 +483,16 @@ class _ConfirmTripStart extends State<ConfirmTripStart> {
                                               flex: 1,
                                               child: GestureDetector(
                                                 onTap: () async {
-                                                  FlutterPhoneDirectCaller.callNumber(
-                                                      ConfirmTripStartControllerobj.phone);
+                                                  FlutterPhoneDirectCaller
+                                                      .callNumber(
+                                                          ConfirmTripStartControllerobj
+                                                              .phone);
                                                 },
                                                 child: const Row(
                                                   children: [
                                                     Icon(Icons.call,
-                                                        size: 15, color: Colors.amber),
+                                                        size: 15,
+                                                        color: Colors.amber),
                                                     Text(
                                                       "  Call",
                                                       textAlign: TextAlign.left,
@@ -422,7 +500,8 @@ class _ConfirmTripStart extends State<ConfirmTripStart> {
                                                         color: Colors.white,
                                                         fontSize: 12,
                                                         fontFamily: "FontMain",
-                                                        fontWeight: FontWeight.bold,
+                                                        fontWeight:
+                                                            FontWeight.bold,
                                                       ),
                                                     ),
                                                   ],
@@ -434,7 +513,8 @@ class _ConfirmTripStart extends State<ConfirmTripStart> {
                                               child: Row(
                                                 children: [
                                                   Icon(Icons.chat,
-                                                      size: 15, color: Colors.amber),
+                                                      size: 15,
+                                                      color: Colors.amber),
                                                   Text(
                                                     "  Chat",
                                                     textAlign: TextAlign.left,
@@ -442,7 +522,8 @@ class _ConfirmTripStart extends State<ConfirmTripStart> {
                                                       color: Colors.white,
                                                       fontSize: 12,
                                                       fontFamily: "FontMain",
-                                                      fontWeight: FontWeight.bold,
+                                                      fontWeight:
+                                                          FontWeight.bold,
                                                     ),
                                                   ),
                                                 ],
@@ -453,30 +534,49 @@ class _ConfirmTripStart extends State<ConfirmTripStart> {
                                               child: GestureDetector(
                                                 onTap: () {
                                                   var jsonString = {
-                                                    "request": "requestBookingCancelled",
-                                                    "data": {"prev_booking_id": ConfirmTripStartControllerobj.previous_booking_id.toString()}
+                                                    "request":
+                                                        "requestBookingCancelled",
+                                                    "data": {
+                                                      "prev_booking_id":
+                                                          ConfirmTripStartControllerobj
+                                                              .previous_booking_id
+                                                              .toString()
+                                                    }
                                                   };
-                                                  String convertedJsonStr = json.encode(jsonString);
-                                                  final wsUrl =
-                                                  Uri.parse('wss://ridewithlex.com:7070');
+                                                  String convertedJsonStr =
+                                                      json.encode(jsonString);
+                                                  final wsUrl = Uri.parse(
+                                                      'wss://ridewithlex.com:7070');
                                                   var channel =
-                                                  WebSocketChannel.connect(wsUrl);
-                                                  channel = WebSocketChannel.connect(wsUrl);
-                                                  channel.sink.add(convertedJsonStr);
-                                                  channel.stream.listen((message) {
-                                                    var jsonResponse = json.decode(message);
-                                                    var response = jsonResponse['response'].toString().trim();
-                                                    if (response == "requestBookingCancelled_resp") {
-
-                                                      Navigator.of(context) .pushNamedAndRemoveUntil("/navmain", (route) => false);
+                                                      WebSocketChannel.connect(
+                                                          wsUrl);
+                                                  channel =
+                                                      WebSocketChannel.connect(
+                                                          wsUrl);
+                                                  channel.sink
+                                                      .add(convertedJsonStr);
+                                                  channel.stream
+                                                      .listen((message) {
+                                                    var jsonResponse =
+                                                        json.decode(message);
+                                                    var response =
+                                                        jsonResponse['response']
+                                                            .toString()
+                                                            .trim();
+                                                    if (response ==
+                                                        "requestBookingCancelled_resp") {
+                                                      Navigator.of(context)
+                                                          .pushNamedAndRemoveUntil(
+                                                              "/navmain",
+                                                              (route) => false);
                                                     }
                                                   });
-
                                                 },
                                                 child: const Row(
                                                   children: [
                                                     Icon(Icons.cancel,
-                                                        size: 15, color: Colors.amber),
+                                                        size: 15,
+                                                        color: Colors.amber),
                                                     Text(
                                                       "  Cancel",
                                                       textAlign: TextAlign.left,
@@ -484,7 +584,8 @@ class _ConfirmTripStart extends State<ConfirmTripStart> {
                                                         color: Colors.white,
                                                         fontSize: 12,
                                                         fontFamily: "FontMain",
-                                                        fontWeight: FontWeight.bold,
+                                                        fontWeight:
+                                                            FontWeight.bold,
                                                       ),
                                                     ),
                                                   ],
@@ -510,7 +611,10 @@ class _ConfirmTripStart extends State<ConfirmTripStart> {
                                       ),
                                       onPressed: () {
                                         Get.toNamed("/CompleteTrip",
-                                            arguments: ['parameter1', 'parameter2']);
+                                            arguments: [
+                                              'parameter1',
+                                              'parameter2'
+                                            ]);
                                       },
                                       child: const Text(
                                         "CONFIRM TRIP START",
@@ -545,8 +649,14 @@ class _ConfirmTripStart extends State<ConfirmTripStart> {
                 )
               ],
             )));
-
-
-
+  }
+  void validationAlert(String mgs) {
+    Get.showSnackbar(
+      GetSnackBar(
+        message: mgs,
+        duration: const Duration(seconds: 3),
+      ),
+    );
+    return;
   }
 }
