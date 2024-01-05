@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:demoapp/Getx/api/ApiConstants.dart';
+import 'package:demoapp/SharedPref.dart';
 import 'package:demoapp/constants.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
@@ -62,6 +63,10 @@ class ConfirmTripStartController extends GetxController {
         return;
       } else {
         if (response == "driverStartTrip_resp") {
+
+          sendNotificationForCust("Trip started by driver");
+
+
           Get.toNamed("/CompleteTrip", arguments: ['parameter1', 'parameter2']);
         }
       }
@@ -110,6 +115,31 @@ class ConfirmTripStartController extends GetxController {
   @override
   void dispose() {
     super.dispose();
+  }
+
+  Future<void> sendNotificationForCust(String mgs) async {
+    int uid = await SharedPref.getcustmerid();
+    try {
+      Map data = {
+        "uid": uid,
+        "message": mgs,
+      };
+      var url = ApiConstants.pushNotificationCustomer;
+      String body = json.encode(data);
+      var response = await http.post(Uri.parse(url),
+          body: body, headers: {'Content-Type': 'application/json'});
+
+      if (response.statusCode == 200) {
+        var jsonResponse = json.decode(response.body.toString());
+        String jsonTutorial = jsonEncode(jsonResponse);
+      }
+    } catch (e) {
+      GetSnackBar(
+        title: "Error",
+        message: 'Error while getting data is $e',
+        duration: const Duration(seconds: 3),
+      );
+    } finally {}
   }
 }
 

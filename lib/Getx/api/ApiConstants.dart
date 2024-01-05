@@ -32,4 +32,8 @@ class ApiConstants {
   static String trackRide = LexbaseUrl+'trackRide';
   static String explainBrief = LexbaseUrl+'explainBrief';
   static String addSupport = LexbaseUrl+'addSupport';
+  static String updateTokenCustomer = LexbaseUrl+'updateTokenCustomer';
+
+  static String pushNotificationCustomer = LexbaseUrl + 'pushNotificationCustomer';
+
 }

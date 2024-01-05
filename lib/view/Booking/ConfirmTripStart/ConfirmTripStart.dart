@@ -88,7 +88,7 @@ class _ConfirmTripStart extends State<ConfirmTripStart> {
           var confirm_booking = jsonResponse['data']["confirm_booking_id"].toString();
           var lat = jsonResponse['data']["lat"].toString();
           var long = jsonResponse['data']["long"].toString();
-          validationAlert(lat.toString());
+         // validationAlert(lat.toString());
           Uint8List imageData = await getMarker();
           updateMarkerAndCircle(double.parse(lat),double.parse(long), imageData);
 

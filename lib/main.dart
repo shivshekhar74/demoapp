@@ -1,5 +1,10 @@
 
+import 'dart:convert';
+
+import 'package:demoapp/Getx/api/ApiConstants.dart';
 import 'package:demoapp/Getx/api/NavigationService.dart';
+import 'package:demoapp/NotificationServices.dart';
+import 'package:demoapp/SharedPref.dart';
 import 'package:demoapp/drawer/Logout.dart';
 import 'package:demoapp/drawer/helpandsupport.dart';
 import 'package:demoapp/drawer/navmain.dart';
@@ -36,7 +41,7 @@ import 'package:get/get.dart';
 import 'init.dart';
 import 'view/RidesPage/bid_ride_page.dart';
 import 'dart:io';
-
+import 'package:http/http.dart' as http;
 class MyHttpOverrides extends HttpOverrides{
   @override
   HttpClient createHttpClient(SecurityContext? context){
@@ -49,11 +54,71 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
   HttpOverrides.global = MyHttpOverrides();
+
+  NotificationServices NotificationServic = NotificationServices();
+  NotificationServic.requestnotificationPersmission();
+  // NotificationServic.istokenRefres();
+  NotificationServic.firebaseInit();
+
+  NotificationServic.getdevicetoken().then((value) {
+    print(value);
+    updateTocken(value.toString());
+
+  });
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp])
       .then((_) {
     runApp(const MyApp());
   });
 
+  sendNotificationForCust("Trip ended by driver");
+}
+Future<void> updateTocken(String fcm_token) async {
+  try {
+    int uid = await SharedPref.getcustmerid();
+    Map data = {
+      "uid": uid,
+      "fcm_token": fcm_token,
+    };
+    var url = ApiConstants.updateTokenCustomer;
+    String body = json.encode(data);
+    var response = await http.post(Uri.parse(url),
+        body: body, headers: {'Content-Type': 'application/json'});
+
+    if (response.statusCode == 200) {
+      var jsonResponse = json.decode(response.body.toString());
+      String jsonTutorial = jsonEncode(jsonResponse);
+    }
+  } catch (e) {
+    GetSnackBar(
+      title: "Error",
+      message: 'Error while getting data is $e',
+      duration: const Duration(seconds: 3),
+    );
+  } finally {}
+}
+Future<void> sendNotificationForCust(String mgs) async {
+  int uid = await SharedPref.getcustmerid();
+  try {
+    Map data = {
+      "uid": uid,
+      "message": mgs,
+    };
+    var url = ApiConstants.pushNotificationCustomer;
+    String body = json.encode(data);
+    var response = await http.post(Uri.parse(url),
+        body: body, headers: {'Content-Type': 'application/json'});
+
+    if (response.statusCode == 200) {
+      var jsonResponse = json.decode(response.body.toString());
+      String jsonTutorial = jsonEncode(jsonResponse);
+    }
+  } catch (e) {
+    GetSnackBar(
+      title: "Error",
+      message: 'Error while getting data is $e',
+      duration: const Duration(seconds: 3),
+    );
+  } finally {}
 }
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -103,4 +168,6 @@ class MyApp extends StatelessWidget {
       ],
     );
   }
+
+
 }

@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:math';
 import 'package:demoapp/Getx/api/ApiConstants.dart';
+import 'package:demoapp/SharedPref.dart';
 import 'package:demoapp/constants.dart';
 import 'package:demoapp/view/Booking/ConfirmTripStart/ConfirmTripStartController.dart';
 import 'package:flutter/material.dart';
@@ -8,6 +9,7 @@ import 'package:flutter_polyline_points/flutter_polyline_points.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
+import 'package:http/http.dart' as http;
 
 class CompleteTrip extends StatefulWidget {
   const CompleteTrip({super.key});
@@ -64,14 +66,41 @@ class _CompleteTrip extends State<CompleteTrip> {
       if (data == "[]") {
         return;
       } else {
-        if (response == "driverEndTrip_resp") {Get.toNamed("/RateAndReview",  arguments: {'data': jsonResponse['data']});
+        if (response == "driverEndTrip_resp") {
+          sendNotificationForCust("Trip ended by driver");
+          Get.toNamed("/RateAndReview",  arguments: {'data': jsonResponse['data']});
+
+
         }
       }
     });
 
     super.initState();
   }
+  Future<void> sendNotificationForCust(String mgs) async {
+    int uid = await SharedPref.getcustmerid();
+    try {
+      Map data = {
+        "uid": uid,
+        "message": mgs,
+      };
+      var url = ApiConstants.pushNotificationCustomer;
+      String body = json.encode(data);
+      var response = await http.post(Uri.parse(url),
+          body: body, headers: {'Content-Type': 'application/json'});
 
+      if (response.statusCode == 200) {
+        var jsonResponse = json.decode(response.body.toString());
+        String jsonTutorial = jsonEncode(jsonResponse);
+      }
+    } catch (e) {
+      GetSnackBar(
+        title: "Error",
+        message: 'Error while getting data is $e',
+        duration: const Duration(seconds: 3),
+      );
+    } finally {}
+  }
   getDirections() async {
     List<LatLng> polylineCoordinates = [];
 

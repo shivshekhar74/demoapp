@@ -33,6 +33,8 @@ class _SplashScreenState extends State<SplashScreen> {
     print(value);
 
     });
+
+
     getLocation();
     SharedPref.getcustmerid().then((value) {
       if(value==0){
